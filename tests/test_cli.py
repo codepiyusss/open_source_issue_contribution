@@ -208,6 +208,18 @@ def test_no_command_shows_error(capsys):
     assert "usage" in captured.err.lower()
 
 
+@pytest.mark.parametrize("flag", ["-v", "--verbose"])
+def test_verbose_without_command_shows_usage_error(capsys, flag):
+    with pytest.raises(SystemExit) as exc_info:
+        main([flag])
+
+    assert exc_info.value.code == 2
+
+    captured = capsys.readouterr()
+    assert "usage" in captured.err.lower()
+    assert captured.out == ""
+
+
 def test_help_shows_examples(capsys):
     parser = build_parser()
 
