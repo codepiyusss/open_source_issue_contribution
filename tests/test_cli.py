@@ -6,6 +6,15 @@ from fixit.cli import main
 from fixit.cli import build_parser
 
 
+def test_password_excludes_ambiguous_characters(capsys):
+    result = main(["password", "--length", "500", "--exclude-ambiguous", "--symbols"])
+    password = capsys.readouterr().out.rstrip("\n")
+
+    assert result == 0
+    assert len(password) == 500
+    assert set(password).isdisjoint("0Oo1lI")
+
+
 def test_version(capsys):
     try:
         main(["--version"])

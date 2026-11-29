@@ -1,10 +1,16 @@
 import random
 import string
 
-def generate(length=8, use_digits=True, use_symbols=True):
+def generate(length=8, use_digits=True, use_symbols=True, exclude_ambiguous=False):
+    """Generate a password, optionally excluding visually ambiguous characters."""
     letter_pool = string.ascii_letters
     digit_pool = string.digits if use_digits else ""
     symbol_pool = string.punctuation if use_symbols else ""
+
+    if exclude_ambiguous:
+        ambiguous = str.maketrans("", "", "0Oo1lI")
+        letter_pool = letter_pool.translate(ambiguous)
+        digit_pool = digit_pool.translate(ambiguous)
 
     # Pick 1 guaranteed character from each active required pool
     required_chars = [random.choice(letter_pool)]
