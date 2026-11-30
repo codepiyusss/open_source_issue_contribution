@@ -417,6 +417,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.command is not None:
             logger.debug("running command %s", args.command)
 
+        if args.command is None:
+            parser.print_usage(sys.stderr)
+            parser.exit(2)
+
         if args.command == "shell":
             from fixit.shell import run_shell
 
