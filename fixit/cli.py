@@ -281,7 +281,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="enable verbose logging",
     )
-    sub = parser.add_subparsers(dest="command")
+    sub = parser.add_subparsers(dest="command", required=True)
 
     wc = sub.add_parser("wc", help="count words, lines and characters")
     wc.add_argument("text", nargs="?")
@@ -401,10 +401,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if argv is None:
         argv = sys.argv[1:]
 
-    if not argv:
-        parser.print_usage(sys.stderr)
-        parser.exit(2)
-
     try:
         args = parser.parse_args(argv)
         if args.command is None:
@@ -418,8 +414,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             force=True,
         )
 
-        if args.command is not None:
-            logger.debug("running command %s", args.command)
+        logger.debug("running command %s", args.command)
 
         if args.command is None:
             parser.print_usage(sys.stderr)
