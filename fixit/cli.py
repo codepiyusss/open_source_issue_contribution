@@ -21,6 +21,7 @@ from fixit import (
     hashing,
     jsonfmt,
     lorem,
+    morse,
     password,
     primes,
     roman,
@@ -53,11 +54,15 @@ def run_wc(args: argparse.Namespace) -> None:
         raise ValueError("Error: provide text or use --file")
 
     if not args.json:
-        print(
-            f"words={wordcount.count_words(text)} "
-            f"lines={wordcount.count_lines(text)} "
-            f"chars={wordcount.count_chars(text)}"
-        )
+        show_all = not (args.words or args.lines or args.chars)
+        parts = []
+        if show_all or args.words:
+            parts.append(f"words={wordcount.count_words(text)}")
+        if show_all or args.lines:
+            parts.append(f"lines={wordcount.count_lines(text)}")
+        if show_all or args.chars:
+            parts.append(f"chars={wordcount.count_chars(text)}")
+        print(" ".join(parts))
     else:
         print(wordcount.prepare_json(text))
 
@@ -71,7 +76,13 @@ def run_convert(args: argparse.Namespace) -> None:
 
 
 def run_password(args: argparse.Namespace) -> None:
-    print(password.generate(args.length, use_symbols=args.symbols))
+    print(
+        password.generate(
+            args.length,
+            use_symbols=args.symbols,
+            exclude_ambiguous=args.exclude_ambiguous,
+        )
+    )
 
 
 def run_uuid(args: argparse.Namespace) -> None:
@@ -199,6 +210,15 @@ def run_age(args: argparse.Namespace) -> None:
     """Print the age in completed years for a birth date."""
     print(dates.age_in_years(args.birth))
 
+def run_morse(args: argparse.Namespace) -> None:
+    try:
+        if args.decode:
+            print(morse.decode(args.text))
+        else:
+            print(morse.encode(args.text))
+    except ValueError as exc:
+        raise ValueError(str(exc)) from exc
+
 COMMAND_TABLE = {
     "wc": run_wc,
     "convert": run_convert,
@@ -222,6 +242,7 @@ COMMAND_TABLE = {
     "hash": run_hash,
     "days-until": run_days_until,
     "age": run_age,
+    "morse": run_morse,
 
 }
 
@@ -260,12 +281,15 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="enable verbose logging",
     )
-    sub = parser.add_subparsers(dest="command")
+    sub = parser.add_subparsers(dest="command", required=True)
 
     wc = sub.add_parser("wc", help="count words, lines and characters")
     wc.add_argument("text", nargs="?")
     wc.add_argument("--file", type=Path, help="read text from a file")
     wc.add_argument("--json", action="store_true", help="output counts as JSON")
+    wc.add_argument("--words", action="store_true", help="show only the word count")
+    wc.add_argument("--lines", action="store_true", help="show only the line count")
+    wc.add_argument("--chars", action="store_true", help="show only the character count")
 
     cv = sub.add_parser("convert", help="convert units")
     cv.add_argument("value", type=finite_float)
@@ -277,6 +301,11 @@ def build_parser() -> argparse.ArgumentParser:
     pw = sub.add_parser("password", help="generate a password")
     pw.add_argument("--length", type=int, default=12)
     pw.add_argument("--symbols", action="store_true")
+    pw.add_argument(
+        "--exclude-ambiguous",
+        action="store_true",
+        help="exclude visually similar characters (0, O, o, 1, l, I)",
+    )
 
     uid = sub.add_parser("uuid", help="generate UUIDs")
     uid.add_argument("--count", type=int, default=1)
@@ -354,6 +383,10 @@ def build_parser() -> argparse.ArgumentParser:
     age_parser = sub.add_parser("age", help="calculate age from a birth date")
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
 
+    morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
+    morse_parser.add_argument("text", help="text or Morse code to process")
+    morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
     return parser
 
 
@@ -368,12 +401,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if argv is None:
         argv = sys.argv[1:]
 
-    if not argv:
-        parser.print_help()
-        return 0
-
     try:
         args = parser.parse_args(argv)
+        if args.command is None:
+            parser.print_usage(sys.stderr)
+            sys.exit(2)
+
         logging.basicConfig(
             level=logging.DEBUG if args.verbose else logging.WARNING,
             format="%(levelname)s: %(message)s",
@@ -381,8 +414,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             force=True,
         )
 
-        if args.command is not None:
-            logger.debug("running command %s", args.command)
+        logger.debug("running command %s", args.command)
+
+        if args.command is None:
+            parser.print_usage(sys.stderr)
+            parser.exit(2)
 
         if args.command == "shell":
             from fixit.shell import run_shell

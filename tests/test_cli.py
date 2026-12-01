@@ -6,6 +6,15 @@ from fixit.cli import main
 from fixit.cli import build_parser
 
 
+def test_password_excludes_ambiguous_characters(capsys):
+    result = main(["password", "--length", "500", "--exclude-ambiguous", "--symbols"])
+    password = capsys.readouterr().out.rstrip("\n")
+
+    assert result == 0
+    assert len(password) == 500
+    assert set(password).isdisjoint("0Oo1lI")
+
+
 def test_version(capsys):
     try:
         main(["--version"])
@@ -58,6 +67,41 @@ def test_wc_file_not_found(capsys):
 
     assert result == 1
     assert "missing_file.txt" in capsys.readouterr().err
+
+def test_wc_words_flag(capsys):
+    result = main(["wc", "hello world", "--words"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "words=2"
+
+
+def test_wc_lines_flag(capsys):
+    result = main(["wc", "one\ntwo\nthree", "--lines"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "lines=3"
+
+
+def test_wc_chars_flag(capsys):
+    result = main(["wc", "hello world", "--chars"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "chars=11"
+
+
+def test_wc_multiple_flags_keep_fixed_order(capsys):
+    result = main(["wc", "hello world", "--chars", "--words"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "words=2 chars=11"
+
+
+def test_wc_default_prints_all_counts(capsys):
+    result = main(["wc", "hello world"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "words=2 lines=1 chars=11"
+
 
 def test_wc_json_output(capsys):
     result = main(["wc", "a b", "--json"])
@@ -161,6 +205,28 @@ def test_without_verbose_does_not_log_debug(capsys):
     assert result == 0
     assert captured.out.strip() == "words=2 lines=1 chars=11"
     assert "DEBUG" not in captured.err
+
+
+def test_no_command_shows_error(capsys):
+    with pytest.raises(SystemExit) as exc_info:
+        main([])
+
+    assert exc_info.value.code == 2
+
+    captured = capsys.readouterr()
+    assert "usage" in captured.err.lower()
+
+
+@pytest.mark.parametrize("flag", ["-v", "--verbose"])
+def test_verbose_without_command_shows_usage_error(capsys, flag):
+    with pytest.raises(SystemExit) as exc_info:
+        main([flag])
+
+    assert exc_info.value.code == 2
+
+    captured = capsys.readouterr()
+    assert "usage" in captured.err.lower()
+    assert captured.out == ""
 
 
 def test_help_shows_examples(capsys):
