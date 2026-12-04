@@ -28,6 +28,16 @@ def test_palindrome_command(capsys):
     assert capsys.readouterr().out.strip() == "True"
 
 @pytest.mark.parametrize(
+    ("number", "expected"),
+    [("29", "29 is prime"), ("1", "1 is not prime")],
+)
+def test_prime_command(capsys, number, expected):
+    result = main(["prime", number])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == expected
+
+@pytest.mark.parametrize(
     ("style", "expected"),
     [
         ("snake", "hello_world"),

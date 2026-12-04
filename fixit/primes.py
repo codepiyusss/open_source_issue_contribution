@@ -13,18 +13,24 @@ def is_prime(number: int) -> bool:
     if number < 2:
         return False
 
-    if number == 2:
+    if number in (2, 3):
         return True
 
-    if number % 2 == 0:
+    if number % 2 == 0 or number % 3 == 0:
         return False
 
-    divisor = 3
+    divisor = 5
 
     while divisor * divisor <= number:
         if number % divisor == 0:
             return False
 
-        divisor += 2
+        second_divisor = divisor + 2
+
+        if second_divisor * second_divisor <= number:
+            if number % second_divisor == 0:
+                return False
+
+        divisor += 6
 
     return True
