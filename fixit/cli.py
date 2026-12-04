@@ -101,6 +101,11 @@ def run_palindrome(args: argparse.Namespace) -> None:
     print(textutils.is_palindrome(args.text))
 
 
+def run_anagram(args: argparse.Namespace) -> None:
+    """Print whether the two given words or phrases are anagrams."""
+    print(textutils.is_anagram(args.first, args.second))
+
+
 def run_reverse(args: argparse.Namespace) -> None:
     print(textutils.reverse_words(args.text))
 
@@ -226,6 +231,7 @@ COMMAND_TABLE = {
     "uuid": run_uuid,
     "json": run_json,
     "palindrome": run_palindrome,
+    "anagram": run_anagram,
     "reverse": run_reverse,
     "slugify": run_slugify,
     "case": run_case,
@@ -315,6 +321,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     pal = sub.add_parser("palindrome", help="check if text is a palindrome")
     pal.add_argument("text")
+
+    ana = sub.add_parser(
+        "anagram", help="check if two words or phrases are anagrams"
+    )
+    ana.add_argument("first", help="first word or phrase")
+    ana.add_argument("second", help="second word or phrase")
 
     rw = sub.add_parser("reverse", help="reverse the words in a sentence")
     rw.add_argument("text")

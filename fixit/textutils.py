@@ -22,6 +22,23 @@ def reverse_words(text: str) -> str:
     return " ".join(reversed(text.split()))
 
 
+def is_anagram(first: str, second: str) -> bool:
+    """Check whether two words or phrases are anagrams of each other.
+
+    Case and spaces are ignored, so phrases with different spacing match.
+
+    Example:
+        is_anagram("listen", "silent") returns True.
+        is_anagram("Dormitory", "dirty room") returns True.
+        is_anagram("hello", "world") returns False.
+    """
+
+    def letters(text: str) -> list:
+        return sorted(ch for ch in text.lower() if not ch.isspace())
+
+    return letters(first) == letters(second)
+
+
 def slugify(text: str) -> str:
     """Convert text into a URL-friendly slug.
 

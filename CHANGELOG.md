@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `uuid` command to generate UUIDs (`--count`).
+- `anagram` command to check if two words or phrases are anagrams (ignores case and spaces).
 - `slugify` command to turn text into a URL-friendly slug.
 - `case` command to convert text between `snake`, `kebab`, `camel` and `pascal` naming.
 - `top-words` command to show the most frequent words (`--n`).
