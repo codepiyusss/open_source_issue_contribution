@@ -13,6 +13,7 @@ from fixit import (
     __version__,
     bases,
     coin,
+    color,
     convert,
     dates,
     dice,
@@ -219,6 +220,23 @@ def run_morse(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
 
+
+def run_color(args: argparse.Namespace) -> None:
+    """Convert colors between RGB, HSV, HSL and hex."""
+    if args.action == "hex2rgb":
+
+        print(*color.hex_to_rgb(args.values[0]))
+        return
+
+    r, g, b = (int(v) for v in args.values)
+    if args.action == "rgb2hex":
+        print(color.rgb_to_hex(r, g, b))
+    elif args.action == "rgb2hsv":
+        print(*color.rgb_to_hsv(r, g, b))
+    elif args.action == "rgb2hsl":
+        print(*color.rgb_to_hsl(r, g, b))
+
+
 COMMAND_TABLE = {
     "wc": run_wc,
     "convert": run_convert,
@@ -243,7 +261,7 @@ COMMAND_TABLE = {
     "days-until": run_days_until,
     "age": run_age,
     "morse": run_morse,
-
+    "color": run_color,
 }
 
 def finite_float(value: str) -> float:
@@ -386,6 +404,10 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    col = sub.add_parser("color", help="convert colors between RGB, HSV, HSL and hex")
+    col.add_argument("action", choices=["rgb2hsv", "rgb2hsl", "rgb2hex", "hex2rgb"])
+    col.add_argument("values", nargs="+", help="three RGB numbers (0-255), or one hex color")
 
     return parser
 
