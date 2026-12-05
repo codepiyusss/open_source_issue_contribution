@@ -20,16 +20,16 @@ jobs:
       - name: Greet First-Time Contributor
         uses: actions/first-interaction@v3.1.0
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
 
-          issue-message: |
+          issue_message: |
             Welcome @${{ github.actor }}!
 
             Thank you for opening your first issue. We're excited to have you here.
 
             Please read our [CONTRIBUTING.md](https://github.com/${{ github.repository }}/blob/main/CONTRIBUTING.md) for guidelines on how to contribute.
 
-          pr-message: |
+          pr_message: |
             Welcome @${{ github.actor }}!
 
             Thank you for your first Pull Request! We're excited to have your contribution.
