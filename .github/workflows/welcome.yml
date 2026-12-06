@@ -1,5 +1,4 @@
-
-name: Welcome First-Time Contributors
+name: Thank Contributors
 
 on:
   issues:
@@ -12,28 +11,25 @@ permissions:
   pull-requests: write
 
 jobs:
-  welcome:
-    name: Greet New Contributors
+  thank-contributor:
+    name: Thank the author
     runs-on: ubuntu-latest
-
     steps:
-      - name: Greet First-Time Contributor
-        uses: actions/first-interaction@v3.1.0
+      - name: Post a thank-you comment
+        uses: actions/github-script@v7
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const isPullRequest = context.eventName === 'pull_request_target';
+            const kind = isPullRequest ? 'pull request' : 'issue';
+            const message = [
+              `Thank you for opening this ${kind}, @${context.actor}!`,
+              '',
+              `We appreciate your contribution to **${context.repo.owner}/${context.repo.repo}**. A maintainer will review it soon.`
+            ].join('\n');
 
-          issue-message: |
-            Welcome @${{ github.actor }}!
-
-            Thank you for opening your first issue. We're excited to have you here.
-
-            Please read our [CONTRIBUTING.md](https://github.com/${{ github.repository }}/blob/main/CONTRIBUTING.md) for guidelines on how to contribute.
-
-          pr-message: |
-            Welcome @${{ github.actor }}!
-
-            Thank you for your first Pull Request! We're excited to have your contribution.
-
-            Please ensure your PR description includes `Closes #<issue_number>` and that all CI checks are passing.
-
-            For more details, check out our [CONTRIBUTING.md](https://github.com/${{ github.repository }}/blob/main/CONTRIBUTING.md).
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: message
+            });
