@@ -42,6 +42,10 @@ def _is_leap_year(year: int) -> bool:
     return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
 
 
+def is_leap_year(year: int) -> bool:
+    """Return True if year is a leap year, False otherwise."""
+    return _is_leap_year(year)
+
 
 def days_until(target_date: str, today: Optional[Union[date, str]] = None) -> int:
     """Return the number of days from today until target_date (YYYY-MM-DD)."""
