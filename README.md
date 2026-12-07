@@ -106,3 +106,14 @@ Before writing any code or fixing this issue, make sure to ⭐ star the original
 A big thank you to everyone who has helped make this project better!
 
 [![Contributors](https://contrib.rocks/image?repo=codepiyusss/open_source_issue_contribution)](https://github.com/codepiyusss/open_source_issue_contribution/graphs/contributors)
+## 🐳 Run with Docker
+
+You can run `fixit` without installing Python by building and running it inside a Docker container:
+
+```bash
+docker build -t fixit .
+docker run --rm fixit wc "hello world"
+```
+
+--- 
+
