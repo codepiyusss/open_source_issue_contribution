@@ -3,6 +3,8 @@
 Thanks for helping! This guide walks you through your first pull request.
 
 ## 1. Find an issue
+
+For guidance on how to review pull requests, please check our [Reviewing Guide](docs/REVIEWING.md).
 - Browse [open issues](../../issues) and filter by `good first issue`.
 - Comment on the issue to claim it. Wait for a maintainer to assign it to you.
 - One person per issue. If there is no activity for 5 days, it may be reassigned.
