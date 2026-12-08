@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Post a thank-you comment
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const isPullRequest = context.eventName === 'pull_request_target';
