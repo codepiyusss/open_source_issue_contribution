@@ -151,11 +151,11 @@ def run_roman(args: argparse.Namespace) -> None:
 def run_leap_year(args: argparse.Namespace) -> None:
     try:
         year = int(args.year)
-        is_leap = (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
-        if is_leap:
-            print(f"{year} is a leap year.")
+        result = dates.is_leap_year(year)
+        if result:
+            print("True")
         else:
-            print(f"{year} is not a leap year.")
+            print("False")
     except ValueError as exc:
         raise ValueError(f"Invalid year: {args.year}") from exc
 
