@@ -231,6 +231,41 @@ def run_morse(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
 
+
+COMMAND_DESCRIPTIONS = {
+    "age": "calculate age from a birth date",
+    "anagram": "check if two words or phrases are anagrams",
+    "base": "show a non-negative integer in binary, octal and hex",
+    "bmi": "calculate Body Mass Index",
+    "case": "convert text between naming conventions",
+    "coin": "flip a coin",
+    "convert": "convert units",
+    "days-until": "count the days until a date",
+    "dice": "roll dice using NdM notation",
+    "fizzbuzz": "print FizzBuzz sequence up to n",
+    "hash": "print the hash of a text",
+    "json": "pretty-print JSON",
+    "leap-year": "check if a year is a leap year",
+    "list": "list every command with a short description",
+    "lorem": "generate lorem ipsum text",
+    "morse": "encode or decode Morse code",
+    "palindrome": "check if text is a palindrome",
+    "password": "generate a password",
+    "prime": "check whether a number is prime",
+    "reverse": "reverse the words in a sentence",
+    "roman": "convert numbers and Roman numerals",
+    "slugify": "convert text into a URL-friendly slug",
+    "top-words": "show the most frequent words",
+    "uuid": "generate UUIDs",
+    "wc": "count words, lines and characters",
+}
+
+
+def run_list(args: argparse.Namespace) -> None:
+    """Print every command in alphabetical order with its description."""
+    for name in sorted(COMMAND_DESCRIPTIONS):
+        print(f"{name}: {COMMAND_DESCRIPTIONS[name]}")
+
 COMMAND_TABLE = {
     "wc": run_wc,
     "convert": run_convert,
@@ -256,6 +291,7 @@ COMMAND_TABLE = {
     "days-until": run_days_until,
     "age": run_age,
     "morse": run_morse,
+    "list": run_list,
 
 }
 
@@ -406,6 +442,8 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    lst = sub.add_parser("list", help="list every command with a short description")
 
     return parser
 
