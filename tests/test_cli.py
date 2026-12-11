@@ -250,3 +250,32 @@ def test_help_shows_examples(capsys):
     captured = capsys.readouterr()
     assert "Examples" in captured.out
     assert "fixit wc" in captured.out
+def test_help_shows_examples(capsys):
+    parser = build_parser()
+
+    with pytest.raises(SystemExit) as exc_info:
+        parser.parse_args(["--help"])
+
+    assert exc_info.value.code == 0
+
+    captured = capsys.readouterr()
+    assert "Examples" in captured.out
+    assert "fixit wc" in captured.out
+
+
+def test_list_prints_known_commands(capsys):
+    result = main(["list"])
+
+    assert result == 0
+    out = capsys.readouterr().out
+    for name in ("anagram", "palindrome", "wc"):
+        assert f"{name}: " in out
+
+
+def test_list_is_sorted_alphabetically(capsys):
+    result = main(["list"])
+
+    assert result == 0
+    names = [line.split(":")[0] for line in capsys.readouterr().out.splitlines()]
+    assert names == sorted(names)
+    assert len(names) >= 10
