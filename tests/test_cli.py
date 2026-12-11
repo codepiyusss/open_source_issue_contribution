@@ -250,3 +250,24 @@ def test_help_shows_examples(capsys):
     captured = capsys.readouterr()
     assert "Examples" in captured.out
     assert "fixit wc" in captured.out
+
+
+def test_factorial_command(capsys):
+    result = main(["factorial", "5"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "120"
+
+
+def test_factorial_command_zero(capsys):
+    result = main(["factorial", "0"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "1"
+
+
+def test_factorial_command_rejects_negative(capsys):
+    result = main(["factorial", "-3"])
+
+    assert result == 1
+    assert "non-negative" in capsys.readouterr().err

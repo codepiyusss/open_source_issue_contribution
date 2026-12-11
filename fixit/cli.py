@@ -22,6 +22,7 @@ from fixit import (
     jsonfmt,
     lorem,
     morse,
+    numbers,
     password,
     primes,
     roman,
@@ -224,6 +225,13 @@ def run_morse(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
 
+
+def run_factorial(args: argparse.Namespace) -> None:
+    try:
+        print(numbers.factorial(args.n))
+    except ValueError as exc:
+        raise ValueError(str(exc)) from exc
+
 COMMAND_TABLE = {
     "wc": run_wc,
     "convert": run_convert,
@@ -249,6 +257,7 @@ COMMAND_TABLE = {
     "days-until": run_days_until,
     "age": run_age,
     "morse": run_morse,
+    "factorial": run_factorial,
 
 }
 
@@ -399,6 +408,9 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    fact = sub.add_parser("factorial", help="calculate the factorial of a number")
+    fact.add_argument("n", type=int, help="non-negative integer (max 1000)")
 
     return parser
 
