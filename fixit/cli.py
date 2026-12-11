@@ -97,8 +97,15 @@ def run_json(args: argparse.Namespace) -> None:
         raise ValueError(f"Error: invalid JSON - {e}")
 
 
+def read_text_arg(text: str) -> str:
+    """Resolve a text argument, reading from stdin when it is '-'."""
+    if text == "-":
+        return sys.stdin.read().rstrip("\r\n")
+    return text
+
+
 def run_palindrome(args: argparse.Namespace) -> None:
-    print(textutils.is_palindrome(args.text))
+    print(textutils.is_palindrome(read_text_arg(args.text)))
 
 
 def run_anagram(args: argparse.Namespace) -> None:
@@ -107,7 +114,7 @@ def run_anagram(args: argparse.Namespace) -> None:
 
 
 def run_reverse(args: argparse.Namespace) -> None:
-    print(textutils.reverse_words(args.text))
+    print(textutils.reverse_words(read_text_arg(args.text)))
 
 
 def run_top_words(args: argparse.Namespace) -> None:
