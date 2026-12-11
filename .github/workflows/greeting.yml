@@ -1,0 +1,77 @@
+name: Greeting
+
+# Posts a friendly comment when someone opens an issue or a pull request.
+# It only posts a comment. It never checks out or runs code from a pull request,
+# which is what makes pull_request_target safe to use here.
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post greeting
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const sender = context.payload.sender;
+            const owner = context.repo.owner;
+
+            // Do not greet bots (for example Dependabot) or the maintainer.
+            if (sender.type === 'Bot' || sender.login.toLowerCase() === owner.toLowerCase()) {
+              return;
+            }
+
+            const isPR = context.eventName === 'pull_request_target';
+            const item = isPR ? context.payload.pull_request : context.payload.issue;
+            const firstTime = ['FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR'].includes(item.author_association);
+            const base = `https://github.com/${owner}/${context.repo.repo}/blob/main`;
+
+            let body;
+            if (isPR) {
+              body = [
+                `Hi @${sender.login}, thank you for your pull request!`,
+                '',
+                firstTime
+                  ? 'This looks like your first contribution here. Welcome, and well done for getting this far. Every maintainer and contributor started exactly where you are now.'
+                  : 'Thanks for contributing again, we are glad to see you back.',
+                '',
+                'What happens next:',
+                '- A maintainer will review your changes, usually within a few days.',
+                '- Please make sure your description contains `Closes #<issue number>` so the issue is linked.',
+                '- If a check shows a red cross, do not worry. This is normal on a first try. Open the failed step to read the error, fix it and push again, or ask here and we will help.',
+                firstTime ? '- Because this is your first pull request, a maintainer may need to click "Approve and run workflows" before the checks start. Please be patient.' : '',
+                '',
+                `Helpful links: [CONTRIBUTING.md](${base}/CONTRIBUTING.md) and [Code of Conduct](${base}/CODE_OF_CONDUCT.md).`,
+              ].filter((line, i, all) => line !== '' || all[i - 1] !== '').join('\n');
+            } else {
+              body = [
+                `Hi @${sender.login}, thank you for opening this issue!`,
+                '',
+                firstTime
+                  ? 'This is your first issue here, welcome!'
+                  : 'Thanks for helping to improve this project.',
+                '',
+                'What happens next:',
+                '- A maintainer will take a look and reply soon.',
+                '- If you want to work on this yourself, say so in a comment and wait to be assigned.',
+                '- Looking for something to do? Browse the issues with the `good first issue` label.',
+                '',
+                `Helpful links: [CONTRIBUTING.md](${base}/CONTRIBUTING.md) and [Code of Conduct](${base}/CODE_OF_CONDUCT.md).`,
+              ].join('\n');
+            }
+
+            await github.rest.issues.createComment({
+              owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
