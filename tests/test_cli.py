@@ -1,3 +1,4 @@
+import io
 import json
 
 import pytest
@@ -83,6 +84,24 @@ def test_wc_words_flag(capsys):
 
     assert result == 0
     assert capsys.readouterr().out.strip() == "words=2"
+
+
+def test_palindrome_reads_stdin_when_text_is_dash(capsys, monkeypatch):
+    monkeypatch.setattr("sys.stdin", io.StringIO("racecar\n"))
+
+    result = main(["palindrome", "-"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "True"
+
+
+def test_reverse_reads_stdin_when_text_is_dash(capsys, monkeypatch):
+    monkeypatch.setattr("sys.stdin", io.StringIO("hello world\n"))
+
+    result = main(["reverse", "-"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "world hello"
 
 
 def test_wc_lines_flag(capsys):
