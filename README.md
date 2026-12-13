@@ -50,6 +50,16 @@ fixit reverse "open source is fun"
 
 Some of these will give you wrong answers. That is the point. 😉
 
+### Tab completion (bash)
+
+Print a bash completion script and load it into the current shell:
+
+```bash
+eval "$(fixit completion bash)"
+```
+
+To load it in every new shell, add that line to your `~/.bashrc`. Then `fixit <Tab>` completes the command names.
+
 ## 🗂 Issue labels
 
 | Label | Meaning |

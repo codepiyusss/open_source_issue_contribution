@@ -22,14 +22,17 @@ from fixit import (
     jsonfmt,
     lorem,
     morse,
+    numbers,
     password,
     primes,
     roman,
+    shopping,
     textutils,
     wordcount,
     wordtools,
 )
 
+from fixit.completion import bash_completion_script
 from fixit.dates import days_until
 
 logger = logging.getLogger(__name__)
@@ -238,6 +241,15 @@ def run_morse(args: argparse.Namespace) -> None:
         raise ValueError(str(exc)) from exc
 
 
+def run_tip(args: argparse.Namespace) -> None:
+    """Print the tip, total and per-person share for a bill."""
+    result = shopping.split_bill(args.amount, args.percent, args.people)
+    print(
+        f"tip={result['tip']} total={result['total']} "
+        f"per_person={result['per_person']}"
+    )
+
+
 COMMAND_DESCRIPTIONS = {
     "acronym": "build an acronym from a phrase",
     "age": "calculate age from a birth date",
@@ -246,10 +258,12 @@ COMMAND_DESCRIPTIONS = {
     "bmi": "calculate Body Mass Index",
     "case": "convert text between naming conventions",
     "coin": "flip a coin",
+    "completion": "print a shell completion script",
     "convert": "convert units",
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
     "fizzbuzz": "print FizzBuzz sequence up to n",
+    "gcd": "greatest common divisor and least common multiple of two numbers",
     "hash": "print the hash of a text",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
@@ -260,6 +274,7 @@ COMMAND_DESCRIPTIONS = {
     "password": "generate a password",
     "prime": "check whether a number is prime",
     "reverse": "reverse the words in a sentence",
+    "tip": "split a bill with a tip between people",
     "roman": "convert numbers and Roman numerals",
     "slugify": "convert text into a URL-friendly slug",
     "top-words": "show the most frequent words",
@@ -272,6 +287,16 @@ def run_list(args: argparse.Namespace) -> None:
     """Print every command in alphabetical order with its description."""
     for name in sorted(COMMAND_DESCRIPTIONS):
         print(f"{name}: {COMMAND_DESCRIPTIONS[name]}")
+
+
+def run_completion(args: argparse.Namespace) -> None:
+    """Print a shell completion script listing every fixit command."""
+    subparsers = next(
+        action
+        for action in build_parser()._actions
+        if isinstance(action, argparse._SubParsersAction)
+    )
+    print(bash_completion_script(list(subparsers.choices)), end="")
 
 COMMAND_TABLE = {
     "acronym": run_acronym,
@@ -294,13 +319,15 @@ COMMAND_TABLE = {
     "dice": run_dice,
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
+    "gcd": run_gcd,
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
     "age": run_age,
     "morse": run_morse,
+    "tip": run_tip,
     "list": run_list,
-
+    "completion": run_completion,
 }
 
 def finite_float(value: str) -> float:
@@ -427,6 +454,12 @@ def build_parser() -> argparse.ArgumentParser:
     fb = sub.add_parser("fizzbuzz", help="print FizzBuzz sequence up to n")
     fb.add_argument("n", type=int, help="upper limit (must be at least 1)")
 
+    gcd_parser = sub.add_parser(
+        "gcd", help="greatest common divisor and least common multiple of two numbers"
+    )
+    gcd_parser.add_argument("a", type=int, help="first positive integer")
+    gcd_parser.add_argument("b", type=int, help="second positive integer")
+
     base = sub.add_parser(
         "base", help="show a non-negative integer in binary, octal and hex"
     )
@@ -455,6 +488,9 @@ def build_parser() -> argparse.ArgumentParser:
     acr.add_argument("phrase", help="phrase to abbreviate, such as 'portable network graphics'")
 
     lst = sub.add_parser("list", help="list every command with a short description")
+
+    comp = sub.add_parser("completion", help="print a shell completion script")
+    comp.add_argument("shell", choices=["bash"], help="shell to generate a script for")
 
     return parser
 
