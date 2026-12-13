@@ -194,6 +194,20 @@ def run_acronym(args: argparse.Namespace) -> None:
     print(acronym)
 
 
+def run_armstrong(args: argparse.Namespace) -> None:
+    """Check if a number is an Armstrong number (narcissistic number)."""
+    number = args.number
+    if number < 0:
+        raise ValueError("number must be non-negative")
+    digits = [int(d) for d in str(number)]
+    power = len(digits)
+    armstrong_sum = sum(d ** power for d in digits)
+    if armstrong_sum == number:
+        print(f"{number} is an Armstrong number")
+    else:
+        print(f"{number} is not an Armstrong number")
+
+
 def run_lorem(args: argparse.Namespace) -> None:
     print(lorem.generate(args.words))
 
@@ -274,6 +288,7 @@ COMMAND_DESCRIPTIONS = {
     "acronym": "generate an acronym from a phrase",
     "age": "calculate age from a birth date",
     "anagram": "check if two words or phrases are anagrams",
+    "armstrong": "check if a number is an Armstrong number",
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
     "case": "convert text between naming conventions",
@@ -309,6 +324,7 @@ def run_list(args: argparse.Namespace) -> None:
 COMMAND_TABLE = {
     "about": run_about,
     "acronym": run_acronym,
+    "armstrong": run_armstrong,
     "collatz": run_collatz,
     "wc": run_wc,
     "convert": run_convert,
@@ -491,6 +507,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     acronym = sub.add_parser("acronym", help="generate an acronym from a phrase")
     acronym.add_argument("text", help="phrase to convert to acronym")
+
+    armstrong = sub.add_parser("armstrong", help="check if a number is an Armstrong number")
+    armstrong.add_argument("number", type=int, help="number to check")
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
