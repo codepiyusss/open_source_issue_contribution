@@ -170,6 +170,30 @@ def run_leap_year(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(f"Invalid year: {args.year}") from exc
 
+
+def run_collatz(args: argparse.Namespace) -> None:
+    """Print the Collatz sequence starting from n."""
+    n = args.n
+    if n < 1:
+        raise ValueError("n must be at least 1")
+    sequence = []
+    while n != 1:
+        sequence.append(str(n))
+        if n % 2 == 0:
+            n = n // 2
+        else:
+            n = 3 * n + 1
+    sequence.append("1")
+    print(" -> ".join(sequence))
+
+
+def run_acronym(args: argparse.Namespace) -> None:
+    """Generate an acronym from a phrase."""
+    words = args.text.split()
+    acronym = "".join(word[0].upper() for word in words if word)
+    print(acronym)
+
+
 def run_lorem(args: argparse.Namespace) -> None:
     print(lorem.generate(args.words))
 
@@ -247,11 +271,13 @@ def run_morse(args: argparse.Namespace) -> None:
 
 COMMAND_DESCRIPTIONS = {
     "about": "show information about fixit",
+    "acronym": "generate an acronym from a phrase",
     "age": "calculate age from a birth date",
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
     "case": "convert text between naming conventions",
+    "collatz": "print Collatz sequence for a positive integer",
     "coin": "flip a coin",
     "convert": "convert units",
     "days-until": "count the days until a date",
@@ -282,6 +308,8 @@ def run_list(args: argparse.Namespace) -> None:
 
 COMMAND_TABLE = {
     "about": run_about,
+    "acronym": run_acronym,
+    "collatz": run_collatz,
     "wc": run_wc,
     "convert": run_convert,
     "password": run_password,
@@ -457,6 +485,12 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    collatz = sub.add_parser("collatz", help="print Collatz sequence for a positive integer")
+    collatz.add_argument("n", type=int, help="starting number (must be at least 1)")
+
+    acronym = sub.add_parser("acronym", help="generate an acronym from a phrase")
+    acronym.add_argument("text", help="phrase to convert to acronym")
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
