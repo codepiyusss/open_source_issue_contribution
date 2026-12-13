@@ -219,6 +219,25 @@ def run_factorial(args: argparse.Namespace) -> None:
     print(result)
 
 
+def run_charfreq(args: argparse.Namespace) -> None:
+    """Show character frequency in text."""
+    text = args.text
+    if args.ignore_case:
+        text = text.lower()
+    from collections import Counter
+    freq = Counter(text)
+    for char, count in sorted(freq.items()):
+        display = repr(char) if char in " \t\n\r" else char
+        print(f"{display}: {count}")
+
+
+def run_calendar(args: argparse.Namespace) -> None:
+    """Print a calendar for a month."""
+    import calendar
+    cal = calendar.TextCalendar()
+    print(cal.formatmonth(args.year, args.month))
+
+
 def run_lorem(args: argparse.Namespace) -> None:
     print(lorem.generate(args.words))
 
@@ -306,6 +325,8 @@ COMMAND_DESCRIPTIONS = {
     "collatz": "print Collatz sequence for a positive integer",
     "coin": "flip a coin",
     "convert": "convert units",
+    "charfreq": "show character frequency in text",
+    "calendar": "print a calendar for a month",
     "factorial": "compute the factorial of a non-negative integer",
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
@@ -339,6 +360,8 @@ COMMAND_TABLE = {
     "armstrong": run_armstrong,
     "collatz": run_collatz,
     "factorial": run_factorial,
+    "charfreq": run_charfreq,
+    "calendar": run_calendar,
     "wc": run_wc,
     "convert": run_convert,
     "password": run_password,
@@ -526,6 +549,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     fact = sub.add_parser("factorial", help="compute the factorial of a non-negative integer")
     fact.add_argument("n", type=int, help="non-negative integer")
+
+    charfreq = sub.add_parser("charfreq", help="show character frequency in text")
+    charfreq.add_argument("text", help="text to analyze")
+    charfreq.add_argument("--ignore-case", action="store_true", help="treat uppercase and lowercase as the same")
+
+    cal = sub.add_parser("calendar", help="print a calendar for a month")
+    cal.add_argument("month", type=int, help="month (1-12)")
+    cal.add_argument("year", type=int, help="year (e.g. 2024)")
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
