@@ -39,6 +39,10 @@ CONVERSIONS = {
     "k2c": convert.kelvin_to_celsius,
     "km2mi": convert.km_to_miles,
     "mi2km": convert.miles_to_km,
+    "kmh2ms": convert.kmh_to_ms,
+    "ms2kmh": convert.ms_to_kmh,
+    "kmh2mph": convert.kmh_to_mph,
+    "mph2kmh": convert.mph_to_kmh,
 }
 
 
@@ -204,6 +208,15 @@ def run_base(args: argparse.Namespace) -> None:
     print(bases.to_bases(args.number))
 
 
+def run_about(args: argparse.Namespace) -> None:
+    """Show information about fixit."""
+    from fixit import __version__
+    print(f"fixit version {__version__}")
+    print("A tiny command-line toolbox for practicing open source contributions.")
+    print("Commands: fixit list")
+    print("Repository: https://github.com/WhitneyTheByteWiz/open_source_issue_contribution")
+
+
 def run_hash(args: argparse.Namespace) -> None:
     """Print the hex digest of the given text."""
     print(hashing.hash_text(args.text, args.algo))
@@ -233,6 +246,7 @@ def run_morse(args: argparse.Namespace) -> None:
 
 
 COMMAND_DESCRIPTIONS = {
+    "about": "show information about fixit",
     "age": "calculate age from a birth date",
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
@@ -267,6 +281,7 @@ def run_list(args: argparse.Namespace) -> None:
         print(f"{name}: {COMMAND_DESCRIPTIONS[name]}")
 
 COMMAND_TABLE = {
+    "about": run_about,
     "wc": run_wc,
     "convert": run_convert,
     "password": run_password,
@@ -444,6 +459,8 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
 
     lst = sub.add_parser("list", help="list every command with a short description")
+
+    ab = sub.add_parser("about", help="show information about fixit")
 
     return parser
 

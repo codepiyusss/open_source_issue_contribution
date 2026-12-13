@@ -1,6 +1,5 @@
 """Small text helpers."""
 import re
-from hypothesis import given, strategies as st
 def is_palindrome(text: str) -> bool:
     """Check whether text reads the same forwards and backwards.
 
