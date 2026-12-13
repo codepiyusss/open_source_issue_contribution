@@ -208,6 +208,17 @@ def run_armstrong(args: argparse.Namespace) -> None:
         print(f"{number} is not an Armstrong number")
 
 
+def run_factorial(args: argparse.Namespace) -> None:
+    """Compute the factorial of a non-negative integer."""
+    n = args.n
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    print(result)
+
+
 def run_lorem(args: argparse.Namespace) -> None:
     print(lorem.generate(args.words))
 
@@ -295,6 +306,7 @@ COMMAND_DESCRIPTIONS = {
     "collatz": "print Collatz sequence for a positive integer",
     "coin": "flip a coin",
     "convert": "convert units",
+    "factorial": "compute the factorial of a non-negative integer",
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
     "fizzbuzz": "print FizzBuzz sequence up to n",
@@ -326,6 +338,7 @@ COMMAND_TABLE = {
     "acronym": run_acronym,
     "armstrong": run_armstrong,
     "collatz": run_collatz,
+    "factorial": run_factorial,
     "wc": run_wc,
     "convert": run_convert,
     "password": run_password,
@@ -510,6 +523,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     armstrong = sub.add_parser("armstrong", help="check if a number is an Armstrong number")
     armstrong.add_argument("number", type=int, help="number to check")
+
+    fact = sub.add_parser("factorial", help="compute the factorial of a non-negative integer")
+    fact.add_argument("n", type=int, help="non-negative integer")
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
