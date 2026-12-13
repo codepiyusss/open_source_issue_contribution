@@ -29,6 +29,7 @@ from fixit import (
     shopping,
     textutils,
     wordcount,
+    wordtools,
 )
 
 from fixit.completion import bash_completion_script
@@ -232,6 +233,11 @@ def run_gcd(args: argparse.Namespace) -> None:
     print(f"gcd={divisor} lcm={multiple}")
 
 
+def run_acronym(args: argparse.Namespace) -> None:
+    """Print the acronym of the given phrase."""
+    print(wordtools.acronym(args.phrase))
+
+
 def run_morse(args: argparse.Namespace) -> None:
     try:
         if args.decode:
@@ -252,6 +258,7 @@ def run_tip(args: argparse.Namespace) -> None:
 
 
 COMMAND_DESCRIPTIONS = {
+    "acronym": "build an acronym from a phrase",
     "age": "calculate age from a birth date",
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
@@ -299,6 +306,7 @@ def run_completion(args: argparse.Namespace) -> None:
     print(bash_completion_script(list(subparsers.choices)), end="")
 
 COMMAND_TABLE = {
+    "acronym": run_acronym,
     "wc": run_wc,
     "convert": run_convert,
     "password": run_password,
@@ -482,6 +490,9 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    acr = sub.add_parser("acronym", help="build an acronym from a phrase")
+    acr.add_argument("phrase", help="phrase to abbreviate, such as 'portable network graphics'")
 
     tip = sub.add_parser("tip", help="split a bill with a tip between people")
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
