@@ -22,6 +22,7 @@ from fixit import (
     jsonfmt,
     lorem,
     morse,
+    numbers,
     password,
     primes,
     roman,
@@ -223,6 +224,13 @@ def run_age(args: argparse.Namespace) -> None:
     """Print the age in completed years for a birth date."""
     print(dates.age_in_years(args.birth))
 
+
+def run_gcd(args: argparse.Namespace) -> None:
+    """Print the greatest common divisor and least common multiple."""
+    divisor, multiple = numbers.gcd_lcm(args.a, args.b)
+    print(f"gcd={divisor} lcm={multiple}")
+
+
 def run_morse(args: argparse.Namespace) -> None:
     try:
         if args.decode:
@@ -253,6 +261,7 @@ COMMAND_DESCRIPTIONS = {
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
     "fizzbuzz": "print FizzBuzz sequence up to n",
+    "gcd": "greatest common divisor and least common multiple of two numbers",
     "hash": "print the hash of a text",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
@@ -297,6 +306,7 @@ COMMAND_TABLE = {
     "dice": run_dice,
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
+    "gcd": run_gcd,
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
@@ -430,6 +440,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     fb = sub.add_parser("fizzbuzz", help="print FizzBuzz sequence up to n")
     fb.add_argument("n", type=int, help="upper limit (must be at least 1)")
+
+    gcd_parser = sub.add_parser(
+        "gcd", help="greatest common divisor and least common multiple of two numbers"
+    )
+    gcd_parser.add_argument("a", type=int, help="first positive integer")
+    gcd_parser.add_argument("b", type=int, help="second positive integer")
 
     base = sub.add_parser(
         "base", help="show a non-negative integer in binary, octal and hex"
