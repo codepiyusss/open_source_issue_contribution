@@ -31,6 +31,7 @@ from fixit import (
     wordcount,
 )
 
+from fixit.completion import bash_completion_script
 from fixit.dates import days_until
 
 logger = logging.getLogger(__name__)
@@ -257,6 +258,7 @@ COMMAND_DESCRIPTIONS = {
     "bmi": "calculate Body Mass Index",
     "case": "convert text between naming conventions",
     "coin": "flip a coin",
+    "completion": "print a shell completion script",
     "convert": "convert units",
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
@@ -286,6 +288,16 @@ def run_list(args: argparse.Namespace) -> None:
     for name in sorted(COMMAND_DESCRIPTIONS):
         print(f"{name}: {COMMAND_DESCRIPTIONS[name]}")
 
+
+def run_completion(args: argparse.Namespace) -> None:
+    """Print a shell completion script listing every fixit command."""
+    subparsers = next(
+        action
+        for action in build_parser()._actions
+        if isinstance(action, argparse._SubParsersAction)
+    )
+    print(bash_completion_script(list(subparsers.choices)), end="")
+
 COMMAND_TABLE = {
     "wc": run_wc,
     "convert": run_convert,
@@ -314,7 +326,7 @@ COMMAND_TABLE = {
     "morse": run_morse,
     "tip": run_tip,
     "list": run_list,
-
+    "completion": run_completion,
 }
 
 def finite_float(value: str) -> float:
@@ -477,6 +489,9 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
 
     lst = sub.add_parser("list", help="list every command with a short description")
+
+    comp = sub.add_parser("completion", help="print a shell completion script")
+    comp.add_argument("shell", choices=["bash"], help="shell to generate a script for")
 
     return parser
 
