@@ -25,6 +25,7 @@ from fixit import (
     password,
     primes,
     roman,
+    shopping,
     textutils,
     wordcount,
 )
@@ -232,6 +233,15 @@ def run_morse(args: argparse.Namespace) -> None:
         raise ValueError(str(exc)) from exc
 
 
+def run_tip(args: argparse.Namespace) -> None:
+    """Print the tip, total and per-person share for a bill."""
+    result = shopping.split_bill(args.amount, args.percent, args.people)
+    print(
+        f"tip={result['tip']} total={result['total']} "
+        f"per_person={result['per_person']}"
+    )
+
+
 COMMAND_DESCRIPTIONS = {
     "age": "calculate age from a birth date",
     "anagram": "check if two words or phrases are anagrams",
@@ -253,6 +263,7 @@ COMMAND_DESCRIPTIONS = {
     "password": "generate a password",
     "prime": "check whether a number is prime",
     "reverse": "reverse the words in a sentence",
+    "tip": "split a bill with a tip between people",
     "roman": "convert numbers and Roman numerals",
     "slugify": "convert text into a URL-friendly slug",
     "top-words": "show the most frequent words",
@@ -291,6 +302,7 @@ COMMAND_TABLE = {
     "days-until": run_days_until,
     "age": run_age,
     "morse": run_morse,
+    "tip": run_tip,
     "list": run_list,
 
 }
@@ -442,6 +454,11 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    tip = sub.add_parser("tip", help="split a bill with a tip between people")
+    tip.add_argument("amount", type=finite_float, help="bill amount before tip")
+    tip.add_argument("--percent", type=finite_float, default=10, help="tip percentage (default: 10)")
+    tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
