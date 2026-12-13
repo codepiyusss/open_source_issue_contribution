@@ -226,6 +226,13 @@ def run_age(args: argparse.Namespace) -> None:
     """Print the age in completed years for a birth date."""
     print(dates.age_in_years(args.birth))
 
+
+def run_gcd(args: argparse.Namespace) -> None:
+    """Print the greatest common divisor and least common multiple."""
+    divisor, multiple = numbers.gcd_lcm(args.a, args.b)
+    print(f"gcd={divisor} lcm={multiple}")
+
+
 def run_acronym(args: argparse.Namespace) -> None:
     """Print the acronym of the given phrase."""
     print(wordtools.acronym(args.phrase))
@@ -486,6 +493,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     acr = sub.add_parser("acronym", help="build an acronym from a phrase")
     acr.add_argument("phrase", help="phrase to abbreviate, such as 'portable network graphics'")
+
+    tip = sub.add_parser("tip", help="split a bill with a tip between people")
+    tip.add_argument("amount", type=finite_float, help="bill amount before tip")
+    tip.add_argument("--percent", type=finite_float, default=10, help="tip percentage (default: 10)")
+    tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
