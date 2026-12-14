@@ -233,6 +233,11 @@ def run_gcd(args: argparse.Namespace) -> None:
     print(f"gcd={divisor} lcm={multiple}")
 
 
+def run_collatz(args: argparse.Namespace) -> None:
+    """Print the Collatz sequence of a positive integer."""
+    print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
+
+
 def run_morse(args: argparse.Namespace) -> None:
     try:
         if args.decode:
@@ -260,6 +265,7 @@ COMMAND_DESCRIPTIONS = {
     "case": "convert text between naming conventions",
     "coin": "flip a coin",
     "completion": "print a shell completion script",
+    "collatz": "print the Collatz sequence of a positive integer",
     "convert": "convert units",
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
@@ -327,6 +333,7 @@ COMMAND_TABLE = {
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
     "gcd": run_gcd,
+    "collatz": run_collatz,
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
@@ -469,6 +476,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     gcd_parser.add_argument("a", type=int, help="first positive integer")
     gcd_parser.add_argument("b", type=int, help="second positive integer")
+
+    collatz_parser = sub.add_parser(
+        "collatz", help="print the Collatz sequence of a positive integer"
+    )
+    collatz_parser.add_argument("n", type=int, help="starting positive integer")
 
     base = sub.add_parser(
         "base", help="show a non-negative integer in binary, octal and hex"

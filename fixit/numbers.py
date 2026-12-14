@@ -1,7 +1,7 @@
 """Greatest common divisor and least common multiple helpers."""
 
 import math
-from typing import Tuple
+from typing import List, Tuple
 
 
 def _check_positive(*values: int) -> None:
@@ -29,3 +29,26 @@ def gcd_lcm(a: int, b: int) -> Tuple[int, int]:
     _check_positive(a, b)
     divisor = math.gcd(a, b)
     return divisor, a // divisor * b
+
+
+def collatz_sequence(n: int) -> List[int]:
+    """Return the Collatz sequence starting at ``n`` and ending at 1.
+
+    Even numbers are divided by 2 and odd numbers are multiplied by 3 and
+    increased by 1, until the value reaches 1.
+
+    Args:
+        n: Starting positive integer.
+
+    Returns:
+        A list of integers beginning with ``n`` and ending with ``1``.
+
+    Raises:
+        ValueError: If ``n`` is not a positive integer.
+    """
+    _check_positive(n)
+    sequence = [n]
+    while n != 1:
+        n = n // 2 if n % 2 == 0 else 3 * n + 1
+        sequence.append(n)
+    return sequence
