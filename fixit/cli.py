@@ -43,6 +43,9 @@ CONVERSIONS = {
     "k2c": convert.kelvin_to_celsius,
     "km2mi": convert.km_to_miles,
     "mi2km": convert.miles_to_km,
+    "kmh2ms": convert.kmh_to_ms,
+    "ms2kmh": convert.ms_to_kmh,
+    "kmh2mph": convert.kmh_to_mph,
 }
 
 

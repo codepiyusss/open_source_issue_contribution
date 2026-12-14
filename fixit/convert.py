@@ -89,3 +89,30 @@ def lbs_to_kg(lbs: float) -> float:
         lbs_to_kg(2.20462) returns approximately 1.
     """
     return lbs / LBS_PER_KG
+
+
+def kmh_to_ms(kmh: float) -> float:
+    """Convert kilometres per hour to metres per second.
+
+    Example:
+        kmh_to_ms(36) returns 10.
+    """
+    return kmh / 3.6
+
+
+def ms_to_kmh(ms: float) -> float:
+    """Convert metres per second to kilometres per hour.
+
+    Example:
+        ms_to_kmh(10) returns 36.
+    """
+    return ms * 3.6
+
+
+def kmh_to_mph(kmh: float) -> float:
+    """Convert kilometres per hour to miles per hour.
+
+    Example:
+        kmh_to_mph(1) returns approximately 0.621371.
+    """
+    return kmh * 0.621371
