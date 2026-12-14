@@ -28,6 +28,7 @@ from fixit import (
     roman,
     rot13,
     shopping,
+    stats,
     textutils,
     wordcount,
     wordtools,
@@ -165,6 +166,12 @@ def run_roman(args: argparse.Namespace) -> None:
         raise ValueError(str(exc)) from exc
 
 
+def run_stats(args: argparse.Namespace) -> None:
+    """Print the mean, median and mode of the given numbers."""
+    mean, median, mode = stats.describe(args.numbers)
+    print(f"mean={mean} median={median} mode={mode}")
+
+
 def run_rot13(args: argparse.Namespace) -> None:
     """Print the text with every letter shifted by 13 places."""
     print(rot13.rot13(args.text))
@@ -295,6 +302,7 @@ COMMAND_DESCRIPTIONS = {
     "tip": "split a bill with a tip between people",
     "roman": "convert numbers and Roman numerals",
     "rot13": "shift every letter by 13 places",
+    "stats": "show mean, median and mode of numbers",
     "slugify": "convert text into a URL-friendly slug",
     "top-words": "show the most frequent words",
     "unique": "remove repeated words, keeping the first occurrence",
@@ -338,6 +346,7 @@ COMMAND_TABLE = {
     "unique": run_unique,
     "roman": run_roman,
     "rot13": run_rot13,
+    "stats": run_stats,
     "leap-year": run_leap_year,
     "prime": run_prime,
     "lorem": run_lorem,
@@ -464,6 +473,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     rot = sub.add_parser("rot13", help="shift every letter by 13 places")
     rot.add_argument("text", help="text to shift")
+
+    st = sub.add_parser("stats", help="show mean, median and mode of numbers")
+    st.add_argument("numbers", nargs="+", help="one or more numbers")
 
     ly = sub.add_parser("leap-year", help="check if a year is a leap year")
     ly.add_argument("year")
