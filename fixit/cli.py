@@ -26,6 +26,7 @@ from fixit import (
     password,
     primes,
     roman,
+    rot13,
     shopping,
     textutils,
     wordcount,
@@ -159,6 +160,13 @@ def run_roman(args: argparse.Namespace) -> None:
         print(roman.to_roman(number))
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
+
+
+def run_rot13(args: argparse.Namespace) -> None:
+    """Print the text with every letter shifted by 13 places."""
+    print(rot13.rot13(args.text))
+
+
 def run_leap_year(args: argparse.Namespace) -> None:
     try:
         year = int(args.year)
@@ -283,6 +291,7 @@ COMMAND_DESCRIPTIONS = {
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
     "roman": "convert numbers and Roman numerals",
+    "rot13": "shift every letter by 13 places",
     "slugify": "convert text into a URL-friendly slug",
     "top-words": "show the most frequent words",
     "unique": "remove repeated words, keeping the first occurrence",
@@ -325,6 +334,7 @@ COMMAND_TABLE = {
     "top-words": run_top_words,
     "unique": run_unique,
     "roman": run_roman,
+    "rot13": run_rot13,
     "leap-year": run_leap_year,
     "prime": run_prime,
     "lorem": run_lorem,
@@ -448,6 +458,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
+
+    rot = sub.add_parser("rot13", help="shift every letter by 13 places")
+    rot.add_argument("text", help="text to shift")
 
     ly = sub.add_parser("leap-year", help="check if a year is a leap year")
     ly.add_argument("year")
