@@ -6,7 +6,10 @@ from fixit.convert import (
     fahrenheit_to_celsius,
     kelvin_to_celsius,
     km_to_miles,
+    kmh_to_mph,
+    kmh_to_ms,
     miles_to_km,
+    ms_to_kmh,
 )
 
 
@@ -58,6 +61,21 @@ def test_c_to_k_below_absolute_zero_raises():
 def test_k_to_c_negative_raises():
     with pytest.raises(ValueError):
         kelvin_to_celsius(-1)
+
+
+def test_kmh_to_ms():
+    assert kmh_to_ms(36) == pytest.approx(10)
+    assert kmh_to_ms(0) == pytest.approx(0)
+
+
+def test_ms_to_kmh():
+    assert ms_to_kmh(10) == pytest.approx(36)
+    assert ms_to_kmh(0) == pytest.approx(0)
+
+
+def test_kmh_to_mph():
+    assert kmh_to_mph(1) == pytest.approx(0.621371)
+    assert kmh_to_mph(100) == pytest.approx(62.1371)
 
 
 def test_temperature_conversions_reject_below_absolute_zero_and_accept_boundary():
