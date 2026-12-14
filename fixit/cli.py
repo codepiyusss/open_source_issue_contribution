@@ -29,6 +29,7 @@ from fixit import (
     shopping,
     textutils,
     wordcount,
+    wordtools,
 )
 
 from fixit.completion import bash_completion_script
@@ -278,9 +279,15 @@ COMMAND_DESCRIPTIONS = {
     "roman": "convert numbers and Roman numerals",
     "slugify": "convert text into a URL-friendly slug",
     "top-words": "show the most frequent words",
+    "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
 }
+
+
+def run_unique(args: argparse.Namespace) -> None:
+    """Print the text with repeated words removed."""
+    print(wordtools.remove_duplicate_words(args.text))
 
 
 def run_list(args: argparse.Namespace) -> None:
@@ -310,6 +317,7 @@ COMMAND_TABLE = {
     "slugify": run_slugify,
     "case": run_case,
     "top-words": run_top_words,
+    "unique": run_unique,
     "roman": run_roman,
     "leap-year": run_leap_year,
     "prime": run_prime,
@@ -427,6 +435,9 @@ def build_parser() -> argparse.ArgumentParser:
     top.add_argument(
         "--n", type=int, default=3, help="number of words to show (default: 3)"
     )
+
+    uq = sub.add_parser("unique", help="remove repeated words, keeping the first occurrence")
+    uq.add_argument("text")
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
