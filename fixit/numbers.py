@@ -52,3 +52,27 @@ def collatz_sequence(n: int) -> List[int]:
         n = n // 2 if n % 2 == 0 else 3 * n + 1
         sequence.append(n)
     return sequence
+
+
+def is_armstrong(n: int) -> bool:
+    """Return True if ``n`` is an Armstrong number.
+
+    An Armstrong number equals the sum of its digits, each raised to the
+    power of the number of digits (for example 153 = 1**3 + 5**3 + 3**3).
+
+    Args:
+        n: A non-negative integer.
+
+    Returns:
+        ``True`` if ``n`` is an Armstrong number, otherwise ``False``.
+
+    Raises:
+        ValueError: If ``n`` is not a non-negative integer.
+    """
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
+        raise ValueError(
+            f"Error: number must be a non-negative integer, got {n!r}"
+        )
+    digits = str(n)
+    power = len(digits)
+    return sum(int(digit) ** power for digit in digits) == n

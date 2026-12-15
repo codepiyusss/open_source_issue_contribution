@@ -251,6 +251,11 @@ def run_gcd(args: argparse.Namespace) -> None:
     print(f"gcd={divisor} lcm={multiple}")
 
 
+def run_armstrong(args: argparse.Namespace) -> None:
+    """Print True if the number is an Armstrong number, otherwise False."""
+    print(numbers.is_armstrong(args.number))
+
+
 def run_collatz(args: argparse.Namespace) -> None:
     """Print the Collatz sequence of a positive integer."""
     print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
@@ -278,6 +283,7 @@ def run_tip(args: argparse.Namespace) -> None:
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "age": "calculate age from a birth date",
+    "armstrong": "check whether a non-negative integer is an Armstrong number",
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
@@ -374,6 +380,7 @@ COMMAND_TABLE = {
     "fizzbuzz": run_fizzbuzz,
     "gcd": run_gcd,
     "collatz": run_collatz,
+    "armstrong": run_armstrong,
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
@@ -533,6 +540,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     gcd_parser.add_argument("a", type=int, help="first positive integer")
     gcd_parser.add_argument("b", type=int, help="second positive integer")
+
+    armstrong_parser = sub.add_parser(
+        "armstrong", help="check whether a non-negative integer is an Armstrong number"
+    )
+    armstrong_parser.add_argument("number", type=int, help="non-negative integer")
 
     collatz_parser = sub.add_parser(
         "collatz", help="print the Collatz sequence of a positive integer"
