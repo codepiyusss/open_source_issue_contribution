@@ -3,6 +3,7 @@
 import argparse
 import logging
 import math
+import platform
 import sys
 import uuid
 from collections.abc import Sequence
@@ -275,6 +276,7 @@ def run_tip(args: argparse.Namespace) -> None:
 
 
 COMMAND_DESCRIPTIONS = {
+    "about": "show the fixit version, Python version and repository URL",
     "age": "calculate age from a birth date",
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
@@ -327,6 +329,16 @@ def run_list(args: argparse.Namespace) -> None:
         print(f"{name}: {COMMAND_DESCRIPTIONS[name]}")
 
 
+REPO_URL = "https://github.com/codepiyusss/open_source_issue_contribution"
+
+
+def run_about(args: argparse.Namespace) -> None:
+    """Print the fixit version, the Python version and the repository URL."""
+    print(f"fixit {__version__}")
+    print(f"Python {platform.python_version()}")
+    print(f"Repository: {REPO_URL}")
+
+
 def run_completion(args: argparse.Namespace) -> None:
     """Print a shell completion script listing every fixit command."""
     subparsers = next(
@@ -369,6 +381,7 @@ COMMAND_TABLE = {
     "morse": run_morse,
     "tip": run_tip,
     "list": run_list,
+    "about": run_about,
     "completion": run_completion,
 }
 
@@ -556,6 +569,10 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
 
     lst = sub.add_parser("list", help="list every command with a short description")
+
+    sub.add_parser(
+        "about", help="show the fixit version, Python version and repository URL"
+    )
 
     comp = sub.add_parser("completion", help="print a shell completion script")
     comp.add_argument("shell", choices=["bash"], help="shell to generate a script for")
