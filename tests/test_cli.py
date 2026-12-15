@@ -282,6 +282,20 @@ def test_help_shows_examples(capsys):
     assert "fixit wc" in captured.out
 
 
+def test_about_prints_version_python_and_repo(capsys):
+    import platform
+
+    from fixit import __version__
+
+    result = main(["about"])
+    lines = capsys.readouterr().out.splitlines()
+
+    assert result == 0
+    assert lines[0] == f"fixit {__version__}"
+    assert lines[1] == f"Python {platform.python_version()}"
+    assert lines[2].startswith("Repository: https://github.com/")
+
+
 def test_list_prints_known_commands(capsys):
     result = main(["list"])
 

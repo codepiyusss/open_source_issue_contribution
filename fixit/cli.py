@@ -3,6 +3,7 @@
 import argparse
 import logging
 import math
+import platform
 import sys
 import uuid
 from collections.abc import Sequence
@@ -13,6 +14,7 @@ from fixit import (
     __version__,
     bases,
     coin,
+    colors,
     convert,
     dates,
     dice,
@@ -276,6 +278,7 @@ def run_tip(args: argparse.Namespace) -> None:
 
 
 COMMAND_DESCRIPTIONS = {
+    "about": "show the fixit version, Python version and repository URL",
     "age": "calculate age from a birth date",
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
@@ -300,15 +303,22 @@ COMMAND_DESCRIPTIONS = {
     "prime": "check whether a number is prime",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
+    "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
     "rot13": "shift every letter by 13 places",
     "stats": "show mean, median and mode of numbers",
     "slugify": "convert text into a URL-friendly slug",
+    "sort-words": "sort the words of a sentence",
     "top-words": "show the most frequent words",
     "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
 }
+
+
+def run_sort_words(args: argparse.Namespace) -> None:
+    """Print the words of the text in sorted order."""
+    print(wordtools.sort_words(args.text, by_length=args.by_length, reverse=args.reverse))
 
 
 def run_unique(args: argparse.Namespace) -> None:
@@ -320,6 +330,16 @@ def run_list(args: argparse.Namespace) -> None:
     """Print every command in alphabetical order with its description."""
     for name in sorted(COMMAND_DESCRIPTIONS):
         print(f"{name}: {COMMAND_DESCRIPTIONS[name]}")
+
+
+REPO_URL = "https://github.com/codepiyusss/open_source_issue_contribution"
+
+
+def run_about(args: argparse.Namespace) -> None:
+    """Print the fixit version, the Python version and the repository URL."""
+    print(f"fixit {__version__}")
+    print(f"Python {platform.python_version()}")
+    print(f"Repository: {REPO_URL}")
 
 
 def run_completion(args: argparse.Namespace) -> None:
@@ -343,8 +363,10 @@ COMMAND_TABLE = {
     "slugify": run_slugify,
     "case": run_case,
     "top-words": run_top_words,
+    "sort-words": run_sort_words,
     "unique": run_unique,
     "roman": run_roman,
+    "color": run_color,
     "rot13": run_rot13,
     "stats": run_stats,
     "leap-year": run_leap_year,
@@ -363,6 +385,7 @@ COMMAND_TABLE = {
     "morse": run_morse,
     "tip": run_tip,
     "list": run_list,
+    "about": run_about,
     "completion": run_completion,
 }
 
@@ -445,6 +468,13 @@ def build_parser() -> argparse.ArgumentParser:
     rw = sub.add_parser("reverse", help="reverse the words in a sentence")
     rw.add_argument("text")
 
+    sw = sub.add_parser("sort-words", help="sort the words of a sentence")
+    sw.add_argument("text")
+    sw.add_argument(
+        "--by-length", action="store_true", help="sort by word length instead of alphabetically"
+    )
+    sw.add_argument("--reverse", action="store_true", help="reverse the sort order")
+
     sg = sub.add_parser("slugify", help="convert text into a URL-friendly slug")
     sg.add_argument("text")
 
@@ -470,6 +500,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
+
+    col = sub.add_parser("color", help="convert between hex colors and RGB")
+    col.add_argument(
+        "value",
+        help="hex color like '#ff8800' or RGB triple like '255,136,0'",
+    )
 
     rot = sub.add_parser("rot13", help="shift every letter by 13 places")
     rot.add_argument("text", help="text to shift")
@@ -540,6 +576,10 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
 
     lst = sub.add_parser("list", help="list every command with a short description")
+
+    sub.add_parser(
+        "about", help="show the fixit version, Python version and repository URL"
+    )
 
     comp = sub.add_parser("completion", help="print a shell completion script")
     comp.add_argument("shell", choices=["bash"], help="shell to generate a script for")
