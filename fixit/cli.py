@@ -13,6 +13,7 @@ from fixit import (
     __version__,
     bases,
     coin,
+    colors,
     convert,
     dates,
     dice,
@@ -165,6 +166,11 @@ def run_roman(args: argparse.Namespace) -> None:
         raise ValueError(str(exc)) from exc
 
 
+def run_color(args: argparse.Namespace) -> None:
+    """Print the hex color as RGB, or the RGB triple as hex."""
+    print(colors.convert_color(args.value))
+
+
 def run_rot13(args: argparse.Namespace) -> None:
     """Print the text with every letter shifted by 13 places."""
     print(rot13.rot13(args.text))
@@ -293,6 +299,7 @@ COMMAND_DESCRIPTIONS = {
     "prime": "check whether a number is prime",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
+    "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
     "rot13": "shift every letter by 13 places",
     "slugify": "convert text into a URL-friendly slug",
@@ -344,6 +351,7 @@ COMMAND_TABLE = {
     "sort-words": run_sort_words,
     "unique": run_unique,
     "roman": run_roman,
+    "color": run_color,
     "rot13": run_rot13,
     "leap-year": run_leap_year,
     "prime": run_prime,
@@ -475,6 +483,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
+
+    col = sub.add_parser("color", help="convert between hex colors and RGB")
+    col.add_argument(
+        "value",
+        help="hex color like '#ff8800' or RGB triple like '255,136,0'",
+    )
 
     rot = sub.add_parser("rot13", help="shift every letter by 13 places")
     rot.add_argument("text", help="text to shift")
