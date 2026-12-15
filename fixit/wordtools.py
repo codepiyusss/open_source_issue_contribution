@@ -25,3 +25,31 @@ def remove_duplicate_words(text: str) -> str:
             seen.add(key)
             kept.append(word)
     return " ".join(kept)
+
+
+def sort_words(text: str, by_length: bool = False, reverse: bool = False) -> str:
+    """Sort the words of a sentence and return them joined by single spaces.
+
+    By default words are sorted alphabetically and case-insensitively. With
+    ``by_length`` they are sorted by length, with ties sorted alphabetically.
+    With ``reverse`` the final order is flipped. Words are separated by any
+    whitespace.
+
+    Raises:
+        ValueError: if text is not a string.
+
+    Example:
+        sort_words("banana apple cherry") returns "apple banana cherry".
+        sort_words("ccc a bb", by_length=True) returns "a bb ccc".
+    """
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")
+
+    words = text.split()
+    if by_length:
+        words.sort(key=lambda word: (len(word), word.casefold()))
+    else:
+        words.sort(key=str.casefold)
+    if reverse:
+        words.reverse()
+    return " ".join(words)
