@@ -296,11 +296,17 @@ COMMAND_DESCRIPTIONS = {
     "roman": "convert numbers and Roman numerals",
     "rot13": "shift every letter by 13 places",
     "slugify": "convert text into a URL-friendly slug",
+    "sort-words": "sort the words of a sentence",
     "top-words": "show the most frequent words",
     "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
 }
+
+
+def run_sort_words(args: argparse.Namespace) -> None:
+    """Print the words of the text in sorted order."""
+    print(wordtools.sort_words(args.text, by_length=args.by_length, reverse=args.reverse))
 
 
 def run_unique(args: argparse.Namespace) -> None:
@@ -335,6 +341,7 @@ COMMAND_TABLE = {
     "slugify": run_slugify,
     "case": run_case,
     "top-words": run_top_words,
+    "sort-words": run_sort_words,
     "unique": run_unique,
     "roman": run_roman,
     "rot13": run_rot13,
@@ -435,6 +442,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     rw = sub.add_parser("reverse", help="reverse the words in a sentence")
     rw.add_argument("text")
+
+    sw = sub.add_parser("sort-words", help="sort the words of a sentence")
+    sw.add_argument("text")
+    sw.add_argument(
+        "--by-length", action="store_true", help="sort by word length instead of alphabetically"
+    )
+    sw.add_argument("--reverse", action="store_true", help="reverse the sort order")
 
     sg = sub.add_parser("slugify", help="convert text into a URL-friendly slug")
     sg.add_argument("text")
