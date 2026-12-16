@@ -12,6 +12,20 @@ def test_password_guarantees_all_selected_types():
         assert any(c in string.digits for c in pwd), f"Password '{pwd}' missing digit"
         assert any(c in string.punctuation for c in pwd), f"Password '{pwd}' missing symbol"
 
+def test_password_letters_only_when_digits_and_symbols_off():
+    pwd = generate(length=300, use_digits=False, use_symbols=False)
+
+    assert len(pwd) == 300
+    assert all(c in string.ascii_letters for c in pwd)
+
+
+def test_password_letters_and_digits_only_when_symbols_off():
+    pwd = generate(length=300, use_digits=True, use_symbols=False)
+
+    assert len(pwd) == 300
+    assert all(c in string.ascii_letters + string.digits for c in pwd)
+
+
 def test_password_length_too_short_raises_value_error():
     # 3 required types (letters, digits, symbols) -> minimum length is 3
     with pytest.raises(ValueError):
