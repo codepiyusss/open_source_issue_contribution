@@ -15,6 +15,21 @@
 
 New to open source? This repo is built for you. No experience with big codebases needed.
 
+## 📁 Project structure
+
+```
+fixit/          the `fixit` tool itself — one module per command, plus `cli.py`, the entry point that wires them together
+tests/          the pytest suite — run `pytest` before opening a pull request
+docs/           beginner guides (Git cheat sheet, issue labels, reviewing guide)
+.github/        GitHub settings: CI workflow, pull request template, and issue templates
+README.md       this file — start here
+CONTRIBUTING.md how to claim an issue and open your first pull request
+pyproject.toml  project settings: Python version, dependencies, and test/tool configuration
+LICENSE         the project's MIT license
+```
+
+Most issues touch one file in `fixit/` and its matching test file in `tests/`.
+
 ## 🚀 Make your first contribution in 5 minutes
 
 1. **Pick an issue** with the [`good first issue`](../../labels/good%20first%20issue) label and comment `I'd like to work on this`.
