@@ -9,6 +9,7 @@ For guidance on how to review pull requests, please check our [Reviewing Guide](
 - See the [Labels Guide](docs/LABELS.md) to understand the repository labels.
 - Comment on the issue to claim it. Wait for a maintainer to assign it to you.
 - One person per issue. If there is no activity for 5 days, it may be reassigned.
+- Not sure which issue to pick? See [Choosing an issue](docs/CHOOSING_AN_ISSUE.md).
 
 ## 2. Set up locally
 ```bash
@@ -21,7 +22,7 @@ pytest
 ```
 All tests should pass (known bugs show as `xfail`).
 
-New to Git? Check out the [Git Cheat Sheet](docs/GIT_CHEATSHEET.md) for a quick command reference. New to GitHub words like fork or pull request? See the [Glossary](docs/GLOSSARY.md).
+New to Git? Check out the [Git Cheat Sheet](docs/GIT_CHEATSHEET.md) for a quick command reference. Never written a test? Start with [Testing with pytest](docs/TESTING.md). New to GitHub words like fork or pull request? See the [Glossary](docs/GLOSSARY.md).
 
 ## Pre-commit hooks
 
@@ -130,7 +131,7 @@ git commit -m "Fix failing CI checks"
 git push origin <your-branch-name>
 ```
 
-If the failure is unrelated to your changes, check the logs and ask a maintainer for guidance.
+If the failure is unrelated to your changes, check the logs and ask a maintainer for guidance. A red check on a first try is normal — see [When CI fails](docs/WHEN_CI_FAILS.md) for how to read the failed run and reproduce it locally.
 
 ### How do I add more changes to an already-open pull request?
 

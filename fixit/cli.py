@@ -13,6 +13,7 @@ from typing import Optional
 from fixit import (
     __version__,
     bases,
+    calendars,
     coin,
     colors,
     convert,
@@ -139,6 +140,12 @@ def run_case(args: argparse.Namespace) -> None:
     """Convert text into the requested naming convention."""
     print(textutils.convert_case(args.style, args.text))
 
+
+def run_char_freq(args: argparse.Namespace) -> None:
+    """Print how often each letter or digit appears in the text."""
+    for char, count in wordtools.character_frequencies(args.text):
+        print(f"{char}: {count}")
+
 def run_prime(args: argparse.Namespace) -> None:
     """Check whether a number is prime."""
     number = args.number
@@ -165,6 +172,11 @@ def run_roman(args: argparse.Namespace) -> None:
         print(roman.to_roman(number))
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
+
+
+def run_calendar(args: argparse.Namespace) -> None:
+    """Print a calendar for one month."""
+    print(calendars.month_calendar(args.year, args.month), end="")
 
 
 def run_color(args: argparse.Namespace) -> None:
@@ -287,7 +299,9 @@ COMMAND_DESCRIPTIONS = {
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
+    "calendar": "print a calendar for a month",
     "case": "convert text between naming conventions",
+    "char-freq": "count how often each letter or digit appears",
     "coin": "flip a coin",
     "completion": "print a shell completion script",
     "collatz": "print the Collatz sequence of a positive integer",
@@ -365,10 +379,12 @@ COMMAND_TABLE = {
     "reverse": run_reverse,
     "slugify": run_slugify,
     "case": run_case,
+    "char-freq": run_char_freq,
     "top-words": run_top_words,
     "sort-words": run_sort_words,
     "unique": run_unique,
     "roman": run_roman,
+    "calendar": run_calendar,
     "color": run_color,
     "rot13": run_rot13,
     "leap-year": run_leap_year,
@@ -492,6 +508,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     case_parser.add_argument("text", help="text to convert")
 
+    cf = sub.add_parser(
+        "char-freq", help="count how often each letter or digit appears"
+    )
+    cf.add_argument("text", help="text to count characters in")
+
     top = sub.add_parser("top-words", help="show the most frequent words")
     top.add_argument("text")
     top.add_argument(
@@ -503,6 +524,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
+
+    cal = sub.add_parser("calendar", help="print a calendar for a month")
+    cal.add_argument("year", type=int, help="year (1-9999)")
+    cal.add_argument("month", type=int, help="month (1-12)")
 
     col = sub.add_parser("color", help="convert between hex colors and RGB")
     col.add_argument(
