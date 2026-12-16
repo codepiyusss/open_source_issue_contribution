@@ -13,6 +13,7 @@ from typing import Optional
 from fixit import (
     __version__,
     bases,
+    calendars,
     coin,
     colors,
     convert,
@@ -167,6 +168,11 @@ def run_roman(args: argparse.Namespace) -> None:
         raise ValueError(str(exc)) from exc
 
 
+def run_calendar(args: argparse.Namespace) -> None:
+    """Print a calendar for one month."""
+    print(calendars.month_calendar(args.year, args.month), end="")
+
+
 def run_color(args: argparse.Namespace) -> None:
     """Print the hex color as RGB, or the RGB triple as hex."""
     print(colors.convert_color(args.value))
@@ -287,6 +293,7 @@ COMMAND_DESCRIPTIONS = {
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
+    "calendar": "print a calendar for a month",
     "case": "convert text between naming conventions",
     "coin": "flip a coin",
     "completion": "print a shell completion script",
@@ -369,6 +376,7 @@ COMMAND_TABLE = {
     "sort-words": run_sort_words,
     "unique": run_unique,
     "roman": run_roman,
+    "calendar": run_calendar,
     "color": run_color,
     "rot13": run_rot13,
     "leap-year": run_leap_year,
@@ -503,6 +511,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
+
+    cal = sub.add_parser("calendar", help="print a calendar for a month")
+    cal.add_argument("year", type=int, help="year (1-9999)")
+    cal.add_argument("month", type=int, help="month (1-12)")
 
     col = sub.add_parser("color", help="convert between hex colors and RGB")
     col.add_argument(
