@@ -30,3 +30,9 @@ def test_format_json_empty_object():
 
 def test_format_json_numbers():
     assert format_json('{"a":10,"b":2.5}') == '{\n  "a": 10,\n  "b": 2.5\n}'
+
+
+def test_format_json_keeps_key_order_by_default():
+    output = format_json('{"b": 1, "a": 2}')
+
+    assert output.index('"b"') < output.index('"a"')
