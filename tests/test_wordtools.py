@@ -1,6 +1,6 @@
 import pytest
 
-from fixit.wordtools import remove_duplicate_words, sort_words
+from fixit.wordtools import character_frequencies, remove_duplicate_words, sort_words
 
 
 def test_removes_repeated_words_and_keeps_first_occurrence_order():
@@ -58,3 +58,47 @@ def test_sort_words_command_prints_result(capsys):
 
     assert main(["sort-words", "banana apple cherry"]) == 0
     assert capsys.readouterr().out == "apple banana cherry\n"
+
+
+def test_character_frequencies_hello_example():
+    assert character_frequencies("hello") == [
+        ("l", 2),
+        ("e", 1),
+        ("h", 1),
+        ("o", 1),
+    ]
+
+
+def test_character_frequencies_ignores_case_spaces_and_punctuation():
+    assert character_frequencies("Hello, World! 1") == [
+        ("l", 3),
+        ("o", 2),
+        ("1", 1),
+        ("d", 1),
+        ("e", 1),
+        ("h", 1),
+        ("r", 1),
+        ("w", 1),
+    ]
+
+
+def test_character_frequencies_counts_digits_and_breaks_ties_alphabetically():
+    assert character_frequencies("a1A1") == [("1", 2), ("a", 2)]
+
+
+@pytest.mark.parametrize("text", ["", "   ", "!!!"])
+def test_character_frequencies_without_letters_or_digits_raises(text):
+    with pytest.raises(ValueError, match="at least one letter or digit"):
+        character_frequencies(text)
+
+
+def test_character_frequencies_non_string_input_raises_value_error():
+    with pytest.raises(ValueError, match="text must be a string"):
+        character_frequencies(None)
+
+
+def test_char_freq_command_prints_result(capsys):
+    from fixit.cli import main
+
+    assert main(["char-freq", "hello"]) == 0
+    assert capsys.readouterr().out == "l: 2\ne: 1\nh: 1\no: 1\n"
