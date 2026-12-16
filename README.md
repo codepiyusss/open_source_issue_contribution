@@ -35,7 +35,7 @@ New to open source? This repo is built for you. No experience with big codebases
    ```
 5. **Run the tests** (`pytest`), commit, push and open a **Pull Request** mentioning `Closes #12`.
 
-Full guide: [CONTRIBUTING.md](CONTRIBUTING.md)
+Full guide: [CONTRIBUTING.md](CONTRIBUTING.md) · Curious how a command travels through the code? See [How it works](docs/HOW_IT_WORKS.md).
 
 ## 🧰 Try the tool
 
