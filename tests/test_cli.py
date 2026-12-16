@@ -229,6 +229,14 @@ def test_convert_rejects_non_finite_values(value):
         main(["convert", value, "c2f"])
 
 
+def test_convert_unknown_kind_is_usage_error(capsys):
+    with pytest.raises(SystemExit) as excinfo:
+        main(["convert", "10", "nonsense"])
+
+    assert excinfo.value.code == 2
+    assert "invalid choice" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize("flag", ["--verbose", "-v"])
 def test_verbose_flag_logs_command_to_stderr(capsys, flag):
     result = main([flag, "wc", "hello world"])
