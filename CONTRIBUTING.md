@@ -21,7 +21,7 @@ pytest
 ```
 All tests should pass (known bugs show as `xfail`).
 
-New to Git? Check out the [Git Cheat Sheet](docs/GIT_CHEATSHEET.md) for a quick command reference.
+New to Git? Check out the [Git Cheat Sheet](docs/GIT_CHEATSHEET.md) for a quick command reference. Never written a test? Start with [Testing with pytest](docs/TESTING.md).
 
 ## Pre-commit hooks
 
