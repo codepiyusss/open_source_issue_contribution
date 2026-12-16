@@ -139,6 +139,12 @@ def run_case(args: argparse.Namespace) -> None:
     """Convert text into the requested naming convention."""
     print(textutils.convert_case(args.style, args.text))
 
+
+def run_char_freq(args: argparse.Namespace) -> None:
+    """Print how often each letter or digit appears in the text."""
+    for char, count in wordtools.character_frequencies(args.text):
+        print(f"{char}: {count}")
+
 def run_prime(args: argparse.Namespace) -> None:
     """Check whether a number is prime."""
     number = args.number
@@ -288,6 +294,7 @@ COMMAND_DESCRIPTIONS = {
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
     "case": "convert text between naming conventions",
+    "char-freq": "count how often each letter or digit appears",
     "coin": "flip a coin",
     "completion": "print a shell completion script",
     "collatz": "print the Collatz sequence of a positive integer",
@@ -365,6 +372,7 @@ COMMAND_TABLE = {
     "reverse": run_reverse,
     "slugify": run_slugify,
     "case": run_case,
+    "char-freq": run_char_freq,
     "top-words": run_top_words,
     "sort-words": run_sort_words,
     "unique": run_unique,
@@ -491,6 +499,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="target naming convention"
     )
     case_parser.add_argument("text", help="text to convert")
+
+    cf = sub.add_parser(
+        "char-freq", help="count how often each letter or digit appears"
+    )
+    cf.add_argument("text", help="text to count characters in")
 
     top = sub.add_parser("top-words", help="show the most frequent words")
     top.add_argument("text")

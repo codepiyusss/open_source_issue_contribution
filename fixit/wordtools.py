@@ -1,5 +1,7 @@
 """Helpers for working with the words in a piece of text."""
 
+from collections import Counter
+
 
 def remove_duplicate_words(text: str) -> str:
     """Remove repeated words, keeping the first occurrence and the original order.
@@ -53,3 +55,27 @@ def sort_words(text: str, by_length: bool = False, reverse: bool = False) -> str
     if reverse:
         words.reverse()
     return " ".join(words)
+
+
+def character_frequencies(text: str) -> list[tuple[str, int]]:
+    """Count how often each letter or digit appears in text.
+
+    Case is ignored, as are spaces and punctuation. Returns a list
+    of ``(character, count)`` pairs, most frequent first, with ties
+    in alphabetical order.
+
+    Raises:
+        ValueError: if text is not a string, or contains no letters
+        or digits.
+
+    Example:
+        character_frequencies("hello") returns
+        [("l", 2), ("e", 1), ("h", 1), ("o", 1)].
+    """
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")
+
+    counts = Counter(ch for ch in text.lower() if ch.isalnum())
+    if not counts:
+        raise ValueError("text must contain at least one letter or digit")
+    return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
