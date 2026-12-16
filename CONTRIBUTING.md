@@ -130,7 +130,7 @@ git commit -m "Fix failing CI checks"
 git push origin <your-branch-name>
 ```
 
-If the failure is unrelated to your changes, check the logs and ask a maintainer for guidance.
+If the failure is unrelated to your changes, check the logs and ask a maintainer for guidance. A red check on a first try is normal — see [When CI fails](docs/WHEN_CI_FAILS.md) for how to read the failed run and reproduce it locally.
 
 ### How do I add more changes to an already-open pull request?
 
