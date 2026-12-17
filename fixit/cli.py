@@ -32,6 +32,7 @@ from fixit import (
     roman,
     rot13,
     shopping,
+    sizes,
     strength,
     textutils,
     wordcount,
@@ -316,6 +317,11 @@ def run_gst(args: argparse.Namespace) -> None:
     print(f"gst={result['gst']} total={result['total']}")
 
 
+def run_bytes(args: argparse.Namespace) -> None:
+    """Print a byte count as a human-friendly size."""
+    print(sizes.format_size(args.size))
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -324,6 +330,7 @@ COMMAND_DESCRIPTIONS = {
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
+    "bytes": "show a byte count in a human-readable unit",
     "calendar": "print a calendar for a month",
     "case": "convert text between naming conventions",
     "char-freq": "count how often each letter or digit appears",
@@ -435,6 +442,7 @@ COMMAND_TABLE = {
     "morse": run_morse,
     "tip": run_tip,
     "gst": run_gst,
+    "bytes": run_bytes,
     "list": run_list,
     "about": run_about,
     "completion": run_completion,
@@ -662,6 +670,9 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="treat the amount as already including GST",
     )
+
+    sz = sub.add_parser("bytes", help="show a byte count in a human-readable unit")
+    sz.add_argument("size", type=int, help="number of bytes")
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
