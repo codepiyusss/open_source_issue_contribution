@@ -3,6 +3,7 @@
 import argparse
 import logging
 import math
+import platform
 import sys
 import uuid
 from collections.abc import Sequence
@@ -12,7 +13,9 @@ from typing import Optional
 from fixit import (
     __version__,
     bases,
+    calendars,
     coin,
+    colors,
     convert,
     dates,
     dice,
@@ -26,6 +29,7 @@ from fixit import (
     password,
     primes,
     roman,
+    rot13,
     shopping,
     textutils,
     wordcount,
@@ -43,6 +47,9 @@ CONVERSIONS = {
     "k2c": convert.kelvin_to_celsius,
     "km2mi": convert.km_to_miles,
     "mi2km": convert.miles_to_km,
+    "kmh2ms": convert.kmh_to_ms,
+    "ms2kmh": convert.ms_to_kmh,
+    "kmh2mph": convert.kmh_to_mph,
 }
 
 
@@ -133,6 +140,12 @@ def run_case(args: argparse.Namespace) -> None:
     """Convert text into the requested naming convention."""
     print(textutils.convert_case(args.style, args.text))
 
+
+def run_char_freq(args: argparse.Namespace) -> None:
+    """Print how often each letter or digit appears in the text."""
+    for char, count in wordtools.character_frequencies(args.text):
+        print(f"{char}: {count}")
+
 def run_prime(args: argparse.Namespace) -> None:
     """Check whether a number is prime."""
     number = args.number
@@ -159,6 +172,23 @@ def run_roman(args: argparse.Namespace) -> None:
         print(roman.to_roman(number))
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
+
+
+def run_calendar(args: argparse.Namespace) -> None:
+    """Print a calendar for one month."""
+    print(calendars.month_calendar(args.year, args.month), end="")
+
+
+def run_color(args: argparse.Namespace) -> None:
+    """Print the hex color as RGB, or the RGB triple as hex."""
+    print(colors.convert_color(args.value))
+
+
+def run_rot13(args: argparse.Namespace) -> None:
+    """Print the text with every letter shifted by 13 places."""
+    print(rot13.rot13(args.text))
+
+
 def run_leap_year(args: argparse.Namespace) -> None:
     try:
         year = int(args.year)
@@ -238,6 +268,16 @@ def run_acronym(args: argparse.Namespace) -> None:
     print(wordtools.acronym(args.phrase))
 
 
+def run_armstrong(args: argparse.Namespace) -> None:
+    """Print True if the number is an Armstrong number, otherwise False."""
+    print(numbers.is_armstrong(args.number))
+
+
+def run_collatz(args: argparse.Namespace) -> None:
+    """Print the Collatz sequence of a positive integer."""
+    print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
+
+
 def run_morse(args: argparse.Namespace) -> None:
     try:
         if args.decode:
@@ -259,13 +299,18 @@ def run_tip(args: argparse.Namespace) -> None:
 
 COMMAND_DESCRIPTIONS = {
     "acronym": "build an acronym from a phrase",
+    "about": "show the fixit version, Python version and repository URL",
     "age": "calculate age from a birth date",
+    "armstrong": "check whether a non-negative integer is an Armstrong number",
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
+    "calendar": "print a calendar for a month",
     "case": "convert text between naming conventions",
+    "char-freq": "count how often each letter or digit appears",
     "coin": "flip a coin",
     "completion": "print a shell completion script",
+    "collatz": "print the Collatz sequence of a positive integer",
     "convert": "convert units",
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
@@ -282,18 +327,42 @@ COMMAND_DESCRIPTIONS = {
     "prime": "check whether a number is prime",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
+    "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
+    "rot13": "shift every letter by 13 places",
     "slugify": "convert text into a URL-friendly slug",
+    "sort-words": "sort the words of a sentence",
     "top-words": "show the most frequent words",
+    "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
 }
+
+
+def run_sort_words(args: argparse.Namespace) -> None:
+    """Print the words of the text in sorted order."""
+    print(wordtools.sort_words(args.text, by_length=args.by_length, reverse=args.reverse))
+
+
+def run_unique(args: argparse.Namespace) -> None:
+    """Print the text with repeated words removed."""
+    print(wordtools.remove_duplicate_words(args.text))
 
 
 def run_list(args: argparse.Namespace) -> None:
     """Print every command in alphabetical order with its description."""
     for name in sorted(COMMAND_DESCRIPTIONS):
         print(f"{name}: {COMMAND_DESCRIPTIONS[name]}")
+
+
+REPO_URL = "https://github.com/codepiyusss/open_source_issue_contribution"
+
+
+def run_about(args: argparse.Namespace) -> None:
+    """Print the fixit version, the Python version and the repository URL."""
+    print(f"fixit {__version__}")
+    print(f"Python {platform.python_version()}")
+    print(f"Repository: {REPO_URL}")
 
 
 def run_completion(args: argparse.Namespace) -> None:
@@ -317,8 +386,14 @@ COMMAND_TABLE = {
     "reverse": run_reverse,
     "slugify": run_slugify,
     "case": run_case,
+    "char-freq": run_char_freq,
     "top-words": run_top_words,
+    "sort-words": run_sort_words,
+    "unique": run_unique,
     "roman": run_roman,
+    "calendar": run_calendar,
+    "color": run_color,
+    "rot13": run_rot13,
     "leap-year": run_leap_year,
     "prime": run_prime,
     "lorem": run_lorem,
@@ -327,6 +402,8 @@ COMMAND_TABLE = {
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
     "gcd": run_gcd,
+    "collatz": run_collatz,
+    "armstrong": run_armstrong,
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
@@ -334,6 +411,7 @@ COMMAND_TABLE = {
     "morse": run_morse,
     "tip": run_tip,
     "list": run_list,
+    "about": run_about,
     "completion": run_completion,
 }
 
@@ -416,6 +494,13 @@ def build_parser() -> argparse.ArgumentParser:
     rw = sub.add_parser("reverse", help="reverse the words in a sentence")
     rw.add_argument("text")
 
+    sw = sub.add_parser("sort-words", help="sort the words of a sentence")
+    sw.add_argument("text")
+    sw.add_argument(
+        "--by-length", action="store_true", help="sort by word length instead of alphabetically"
+    )
+    sw.add_argument("--reverse", action="store_true", help="reverse the sort order")
+
     sg = sub.add_parser("slugify", help="convert text into a URL-friendly slug")
     sg.add_argument("text")
 
@@ -430,14 +515,35 @@ def build_parser() -> argparse.ArgumentParser:
     )
     case_parser.add_argument("text", help="text to convert")
 
+    cf = sub.add_parser(
+        "char-freq", help="count how often each letter or digit appears"
+    )
+    cf.add_argument("text", help="text to count characters in")
+
     top = sub.add_parser("top-words", help="show the most frequent words")
     top.add_argument("text")
     top.add_argument(
         "--n", type=int, default=3, help="number of words to show (default: 3)"
     )
 
+    uq = sub.add_parser("unique", help="remove repeated words, keeping the first occurrence")
+    uq.add_argument("text")
+
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
+
+    cal = sub.add_parser("calendar", help="print a calendar for a month")
+    cal.add_argument("year", type=int, help="year (1-9999)")
+    cal.add_argument("month", type=int, help="month (1-12)")
+
+    col = sub.add_parser("color", help="convert between hex colors and RGB")
+    col.add_argument(
+        "value",
+        help="hex color like '#ff8800' or RGB triple like '255,136,0'",
+    )
+
+    rot = sub.add_parser("rot13", help="shift every letter by 13 places")
+    rot.add_argument("text", help="text to shift")
 
     ly = sub.add_parser("leap-year", help="check if a year is a leap year")
     ly.add_argument("year")
@@ -466,6 +572,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     gcd_parser.add_argument("a", type=int, help="first positive integer")
     gcd_parser.add_argument("b", type=int, help="second positive integer")
+
+    armstrong_parser = sub.add_parser(
+        "armstrong", help="check whether a non-negative integer is an Armstrong number"
+    )
+    armstrong_parser.add_argument("number", type=int, help="non-negative integer")
+
+    collatz_parser = sub.add_parser(
+        "collatz", help="print the Collatz sequence of a positive integer"
+    )
+    collatz_parser.add_argument("n", type=int, help="starting positive integer")
 
     base = sub.add_parser(
         "base", help="show a non-negative integer in binary, octal and hex"
@@ -500,6 +616,10 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
 
     lst = sub.add_parser("list", help="list every command with a short description")
+
+    sub.add_parser(
+        "about", help="show the fixit version, Python version and repository URL"
+    )
 
     comp = sub.add_parser("completion", help="print a shell completion script")
     comp.add_argument("shell", choices=["bash"], help="shell to generate a script for")

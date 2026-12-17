@@ -188,6 +188,20 @@ def test_roman_invalid_numeral(capsys):
     assert "not a valid Roman numeral" in capsys.readouterr().err
 
 
+def test_calendar_command(capsys):
+    result = main(["calendar", "2026", "12"])
+
+    assert result == 0
+    assert "December 2026" in capsys.readouterr().out
+
+
+def test_calendar_invalid_month(capsys):
+    result = main(["calendar", "2026", "13"])
+
+    assert result == 1
+    assert "month must be between 1 and 12" in capsys.readouterr().err
+
+
 def test_convert_rounds_to_two_decimals_by_default(capsys):
     result = main(["convert", "100", "f2c"])
 
@@ -213,6 +227,14 @@ def test_convert_whole_result_keeps_trailing_zero(capsys):
 def test_convert_rejects_non_finite_values(value):
     with pytest.raises(SystemExit):
         main(["convert", value, "c2f"])
+
+
+def test_convert_unknown_kind_is_usage_error(capsys):
+    with pytest.raises(SystemExit) as excinfo:
+        main(["convert", "10", "nonsense"])
+
+    assert excinfo.value.code == 2
+    assert "invalid choice" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("flag", ["--verbose", "-v"])
@@ -280,6 +302,20 @@ def test_help_shows_examples(capsys):
     captured = capsys.readouterr()
     assert "Examples" in captured.out
     assert "fixit wc" in captured.out
+
+
+def test_about_prints_version_python_and_repo(capsys):
+    import platform
+
+    from fixit import __version__
+
+    result = main(["about"])
+    lines = capsys.readouterr().out.splitlines()
+
+    assert result == 0
+    assert lines[0] == f"fixit {__version__}"
+    assert lines[1] == f"Python {platform.python_version()}"
+    assert lines[2].startswith("Repository: https://github.com/")
 
 
 def test_list_prints_known_commands(capsys):
