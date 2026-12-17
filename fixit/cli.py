@@ -32,6 +32,7 @@ from fixit import (
     roman,
     rot13,
     shopping,
+    strength,
     textutils,
     wordcount,
     wordtools,
@@ -95,6 +96,12 @@ def run_password(args: argparse.Namespace) -> None:
             exclude_ambiguous=args.exclude_ambiguous,
         )
     )
+
+
+def run_strength(args: argparse.Namespace) -> None:
+    """Print the strength score and label for a password."""
+    score, label = strength.check_strength(args.password)
+    print(f"score={score}/5 {label}")
 
 
 def run_uuid(args: argparse.Namespace) -> None:
@@ -333,6 +340,7 @@ COMMAND_DESCRIPTIONS = {
     "rot13": "shift every letter by 13 places",
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
+    "strength": "check the strength of a password",
     "top-words": "show the most frequent words",
     "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
@@ -380,6 +388,7 @@ COMMAND_TABLE = {
     "convert": run_convert,
     "password": run_password,
     "percent": run_percent,
+    "strength": run_strength,
     "uuid": run_uuid,
     "json": run_json,
     "palindrome": run_palindrome,
@@ -480,6 +489,9 @@ def build_parser() -> argparse.ArgumentParser:
     pc = sub.add_parser("percent", help="calculate a percentage of a number")
     pc.add_argument("part", type=finite_float, help="percentage to take, such as 15 for 15%%")
     pc.add_argument("whole", type=finite_float, help="number to take the percentage of")
+
+    st = sub.add_parser("strength", help="check the strength of a password")
+    st.add_argument("password", help="password to check")
 
     uid = sub.add_parser("uuid", help="generate UUIDs")
     uid.add_argument("--count", type=int, default=1)
