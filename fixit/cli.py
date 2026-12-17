@@ -34,6 +34,7 @@ from fixit import (
     shopping,
     strength,
     textutils,
+    timestamps,
     wordcount,
     wordtools,
 )
@@ -270,6 +271,11 @@ def run_age(args: argparse.Namespace) -> None:
     print(dates.age_in_years(args.birth))
 
 
+def run_timestamp(args: argparse.Namespace) -> None:
+    """Print a Unix timestamp as a readable UTC date."""
+    print(timestamps.format_timestamp(args.timestamp))
+
+
 def run_gcd(args: argparse.Namespace) -> None:
     """Print the greatest common divisor and least common multiple."""
     divisor, multiple = numbers.gcd_lcm(args.a, args.b)
@@ -348,6 +354,7 @@ COMMAND_DESCRIPTIONS = {
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
     "strength": "check the strength of a password",
+    "timestamp": "convert a Unix timestamp to a readable UTC date",
     "top-words": "show the most frequent words",
     "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
@@ -425,6 +432,7 @@ COMMAND_TABLE = {
     "hash": run_hash,
     "days-until": run_days_until,
     "age": run_age,
+    "timestamp": run_timestamp,
     "morse": run_morse,
     "tip": run_tip,
     "gst": run_gst,
@@ -627,6 +635,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     age_parser = sub.add_parser("age", help="calculate age from a birth date")
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
+
+    ts = sub.add_parser(
+        "timestamp", help="convert a Unix timestamp to a readable UTC date"
+    )
+    ts.add_argument("timestamp", type=int, help="Unix timestamp in seconds")
 
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
