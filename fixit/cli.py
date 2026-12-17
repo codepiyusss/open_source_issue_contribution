@@ -305,6 +305,12 @@ def run_tip(args: argparse.Namespace) -> None:
     )
 
 
+def run_gst(args: argparse.Namespace) -> None:
+    """Print the GST and total for an amount."""
+    result = shopping.calculate_gst(args.amount, args.rate, args.inclusive)
+    print(f"gst={result['gst']} total={result['total']}")
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "age": "calculate age from a birth date",
@@ -323,6 +329,7 @@ COMMAND_DESCRIPTIONS = {
     "dice": "roll dice using NdM notation",
     "fizzbuzz": "print FizzBuzz sequence up to n",
     "gcd": "greatest common divisor and least common multiple of two numbers",
+    "gst": "calculate GST on an amount",
     "hash": "print the hash of a text",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
@@ -420,6 +427,7 @@ COMMAND_TABLE = {
     "age": run_age,
     "morse": run_morse,
     "tip": run_tip,
+    "gst": run_gst,
     "list": run_list,
     "about": run_about,
     "completion": run_completion,
@@ -628,6 +636,20 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
     tip.add_argument("--percent", type=finite_float, default=10, help="tip percentage (default: 10)")
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
+
+    gst = sub.add_parser("gst", help="calculate GST on an amount")
+    gst.add_argument("amount", type=finite_float, help="amount to calculate GST on")
+    gst.add_argument(
+        "--rate",
+        type=finite_float,
+        default=18,
+        help="GST rate percentage (default: 18)",
+    )
+    gst.add_argument(
+        "--inclusive",
+        action="store_true",
+        help="treat the amount as already including GST",
+    )
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
