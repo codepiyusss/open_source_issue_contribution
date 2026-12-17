@@ -20,6 +20,7 @@ from fixit import (
     convert,
     dates,
     dice,
+    doctor,
     health,
     fizzbuzz,
     hashing,
@@ -338,6 +339,7 @@ COMMAND_DESCRIPTIONS = {
     "convert": "convert units",
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
+    "doctor": "check that fixit is installed correctly",
     "fizzbuzz": "print FizzBuzz sequence up to n",
     "gcd": "greatest common divisor and least common multiple of two numbers",
     "gst": "calculate GST on an amount",
@@ -392,6 +394,12 @@ def run_about(args: argparse.Namespace) -> None:
     print(f"Repository: {REPO_URL}")
 
 
+def run_doctor(args: argparse.Namespace) -> None:
+    """Print checks for the Python version, package location and PATH."""
+    for line in doctor.format_installation(doctor.check_installation()):
+        print(line)
+
+
 def run_completion(args: argparse.Namespace) -> None:
     """Print a shell completion script listing every fixit command."""
     subparsers = next(
@@ -443,6 +451,7 @@ COMMAND_TABLE = {
     "bytes": run_bytes,
     "list": run_list,
     "about": run_about,
+    "doctor": run_doctor,
     "completion": run_completion,
 }
 
@@ -677,6 +686,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "about", help="show the fixit version, Python version and repository URL"
     )
+
+    sub.add_parser("doctor", help="check that fixit is installed correctly")
 
     comp = sub.add_parser("completion", help="print a shell completion script")
     comp.add_argument("shell", choices=["bash"], help="shell to generate a script for")
