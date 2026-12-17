@@ -52,6 +52,17 @@ Most issues touch one file in `fixit/` and its matching test file in `tests/`.
 
 Full guide: [CONTRIBUTING.md](CONTRIBUTING.md) · Curious how a command travels through the code? See [How it works](docs/HOW_IT_WORKS.md).
 
+### ⚡ One-command setup
+
+In a hurry? A script does step 3 for you. It creates a `.venv`, installs the dev dependencies and runs `pytest`:
+
+```bash
+scripts\setup_dev.bat     # Windows (cmd or PowerShell)
+./scripts/setup_dev.sh    # macOS and Linux
+```
+
+On macOS and Linux, if you get "Permission denied", make the script executable once with `chmod +x scripts/setup_dev.sh` (or run `bash scripts/setup_dev.sh`). Both scripts print a friendly message at every step and stop with a clear error if Python 3.8 or newer is not installed.
+
 ## 🧰 Try the tool
 
 ```bash
