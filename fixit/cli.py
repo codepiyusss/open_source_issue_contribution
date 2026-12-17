@@ -15,6 +15,7 @@ from fixit import (
     bases,
     calendars,
     coin,
+    colorize,
     colors,
     convert,
     dates,
@@ -129,12 +130,12 @@ def read_text_arg(text: str) -> str:
 
 
 def run_palindrome(args: argparse.Namespace) -> None:
-    print(textutils.is_palindrome(read_text_arg(args.text)))
+    print(colorize.colorize_bool(textutils.is_palindrome(read_text_arg(args.text))))
 
 
 def run_anagram(args: argparse.Namespace) -> None:
     """Print whether the two given words or phrases are anagrams."""
-    print(textutils.is_anagram(args.first, args.second))
+    print(colorize.colorize_bool(textutils.is_anagram(args.first, args.second)))
 
 
 def run_reverse(args: argparse.Namespace) -> None:
@@ -206,10 +207,7 @@ def run_leap_year(args: argparse.Namespace) -> None:
     try:
         year = int(args.year)
         result = dates.is_leap_year(year)
-        if result:
-            print("True")
-        else:
-            print("False")
+        print(colorize.colorize_bool(result))
     except ValueError as exc:
         raise ValueError(f"Invalid year: {args.year}") from exc
 
@@ -278,7 +276,7 @@ def run_gcd(args: argparse.Namespace) -> None:
 
 def run_armstrong(args: argparse.Namespace) -> None:
     """Print True if the number is an Armstrong number, otherwise False."""
-    print(numbers.is_armstrong(args.number))
+    print(colorize.colorize_bool(numbers.is_armstrong(args.number)))
 
 
 def run_collatz(args: argparse.Namespace) -> None:
