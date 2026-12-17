@@ -19,6 +19,7 @@ from fixit import (
     convert,
     dates,
     dice,
+    finance,
     health,
     fizzbuzz,
     hashing,
@@ -305,6 +306,14 @@ def run_tip(args: argparse.Namespace) -> None:
     )
 
 
+def run_interest(args: argparse.Namespace) -> None:
+    """Print the interest and total for a deposit or loan."""
+    result = finance.calculate_interest(
+        args.principal, args.rate, args.years, args.compound
+    )
+    print(f"interest={result['interest']} total={result['total']}")
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "age": "calculate age from a birth date",
@@ -324,6 +333,7 @@ COMMAND_DESCRIPTIONS = {
     "fizzbuzz": "print FizzBuzz sequence up to n",
     "gcd": "greatest common divisor and least common multiple of two numbers",
     "hash": "print the hash of a text",
+    "interest": "calculate simple or compound interest",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
     "list": "list every command with a short description",
@@ -420,6 +430,7 @@ COMMAND_TABLE = {
     "age": run_age,
     "morse": run_morse,
     "tip": run_tip,
+    "interest": run_interest,
     "list": run_list,
     "about": run_about,
     "completion": run_completion,
@@ -628,6 +639,20 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
     tip.add_argument("--percent", type=finite_float, default=10, help="tip percentage (default: 10)")
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
+
+    interest = sub.add_parser(
+        "interest", help="calculate simple or compound interest"
+    )
+    interest.add_argument("principal", type=finite_float, help="starting amount")
+    interest.add_argument(
+        "--rate", type=finite_float, required=True, help="annual rate in percent"
+    )
+    interest.add_argument(
+        "--years", type=finite_float, required=True, help="number of years"
+    )
+    interest.add_argument(
+        "--compound", action="store_true", help="compound the interest yearly"
+    )
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
