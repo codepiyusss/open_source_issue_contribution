@@ -27,6 +27,7 @@ from fixit import (
     morse,
     numbers,
     password,
+    percent,
     primes,
     roman,
     rot13,
@@ -99,6 +100,11 @@ def run_password(args: argparse.Namespace) -> None:
 def run_uuid(args: argparse.Namespace) -> None:
     for _ in range(args.count):
         print(uuid.uuid4())
+
+
+def run_percent(args: argparse.Namespace) -> None:
+    """Print what percent one number is of another."""
+    print(percent.percent_of(args.part, args.whole))
 
 
 def run_json(args: argparse.Namespace) -> None:
@@ -318,6 +324,7 @@ COMMAND_DESCRIPTIONS = {
     "morse": "encode or decode Morse code",
     "palindrome": "check if text is a palindrome",
     "password": "generate a password",
+    "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
@@ -372,6 +379,7 @@ COMMAND_TABLE = {
     "wc": run_wc,
     "convert": run_convert,
     "password": run_password,
+    "percent": run_percent,
     "uuid": run_uuid,
     "json": run_json,
     "palindrome": run_palindrome,
@@ -468,6 +476,10 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="exclude visually similar characters (0, O, o, 1, l, I)",
     )
+
+    pc = sub.add_parser("percent", help="calculate a percentage of a number")
+    pc.add_argument("part", type=finite_float, help="percentage to take, such as 15 for 15%%")
+    pc.add_argument("whole", type=finite_float, help="number to take the percentage of")
 
     uid = sub.add_parser("uuid", help="generate UUIDs")
     uid.add_argument("--count", type=int, default=1)
