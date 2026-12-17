@@ -1,4 +1,4 @@
-"""Helpers for splitting a bill with a tip and calculating GST."""
+"""Helpers for splitting a bill with a tip, calculating GST and applying discounts."""
 
 import math
 
@@ -49,3 +49,33 @@ def calculate_gst(amount: float, rate: float = 18, inclusive: bool = False) -> d
         total = amount + gst
 
     return {"gst": round(gst, 2), "total": round(total, 2)}
+
+
+def apply_discount(price: float, discount_percent: float) -> dict:
+    """Return the final price and the amount saved after a discount.
+
+    Args:
+        price: Original price, which must be 0 or more.
+        discount_percent: Discount percentage, which must be between 0 and 100.
+
+    Returns:
+        A dict with ``final`` price and ``saved`` amount, both rounded to
+        2 decimal places.
+
+    Raises:
+        ValueError: If either value is not a finite number, if the price is
+            negative, or if the discount is outside 0-100.
+    """
+    for name, value in (("price", price), ("discount", discount_percent)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"Error: {name} must be a number, got {value!r}")
+        if not math.isfinite(value):
+            raise ValueError(f"Error: {name} must be finite, got {value!r}")
+    if price < 0:
+        raise ValueError("Price must not be negative")
+    if discount_percent < 0 or discount_percent > 100:
+        raise ValueError("Discount must be between 0 and 100")
+
+    saved = price * discount_percent / 100
+    final = price - saved
+    return {"final": round(final, 2), "saved": round(saved, 2)}

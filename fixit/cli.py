@@ -321,6 +321,12 @@ def run_bytes(args: argparse.Namespace) -> None:
     print(sizes.format_size(args.size))
 
 
+def run_discount(args: argparse.Namespace) -> None:
+    """Print the final price and the amount saved after a discount."""
+    result = shopping.apply_discount(args.price, args.discount)
+    print(f"final={result['final']} saved={result['saved']}")
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -449,6 +455,7 @@ COMMAND_TABLE = {
     "tip": run_tip,
     "gst": run_gst,
     "bytes": run_bytes,
+    "discount": run_discount,
     "list": run_list,
     "about": run_about,
     "doctor": run_doctor,
@@ -680,6 +687,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sz = sub.add_parser("bytes", help="show a byte count in a human-readable unit")
     sz.add_argument("size", type=int, help="number of bytes")
+    discount = sub.add_parser("discount", help="show the final price after a discount")
+    discount.add_argument("price", type=finite_float, help="original price (0 or more)")
 
     lst = sub.add_parser("list", help="list every command with a short description")
 

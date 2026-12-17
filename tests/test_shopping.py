@@ -1,9 +1,9 @@
-"""Tests for the bill splitter and GST calculator."""
+"""Tests for the bill splitter, GST and discount calculators."""
 
 import pytest
 
 from fixit.cli import main
-from fixit.shopping import calculate_gst, split_bill
+from fixit.shopping import apply_discount, calculate_gst, split_bill
 
 
 def test_split_bill_normal_input():
@@ -100,3 +100,82 @@ def test_cli_gst_negative_amount(capsys):
 
     assert result == 1
     assert "negative" in capsys.readouterr().err
+
+
+def test_apply_discount_normal_input():
+    result = apply_discount(1200, 25)
+    assert result == {"final": 900.0, "saved": 300.0}
+
+
+def test_apply_discount_rounds_to_two_decimals():
+    result = apply_discount(10, 33.333)
+    assert result == {"final": 6.67, "saved": 3.33}
+
+
+@pytest.mark.parametrize(
+    ("price", "discount_percent", "expected"),
+    [
+        (0, 0, {"final": 0.0, "saved": 0.0}),
+        (100, 0, {"final": 100.0, "saved": 0.0}),
+        (100, 100, {"final": 0.0, "saved": 100.0}),
+    ],
+)
+def test_apply_discount_boundaries(price, discount_percent, expected):
+    assert apply_discount(price, discount_percent) == expected
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"price": -1, "discount_percent": 10},
+        {"price": 100, "discount_percent": -1},
+        {"price": 100, "discount_percent": 100.1},
+        {"price": "100", "discount_percent": 10},
+        {"price": 100, "discount_percent": "10"},
+        {"price": True, "discount_percent": 10},
+        {"price": float("nan"), "discount_percent": 10},
+        {"price": float("inf"), "discount_percent": 10},
+        {"price": 100, "discount_percent": float("nan")},
+        {"price": 100, "discount_percent": float("inf")},
+    ],
+)
+def test_apply_discount_invalid_input(kwargs):
+    with pytest.raises(ValueError):
+        apply_discount(**kwargs)
+
+
+def test_cli_prints_discount(capsys):
+    result = main(["discount", "1200", "25"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "final=900.0 saved=300.0"
+
+
+def test_cli_discount_rounds_to_two_decimals(capsys):
+    result = main(["discount", "10", "33.333"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "final=6.67 saved=3.33"
+
+
+@pytest.mark.parametrize(
+    ("args", "message"),
+    [
+        (["-5", "10"], "Price must not be negative"),
+        (["100", "-1"], "Discount must be between 0 and 100"),
+        (["100", "101"], "Discount must be between 0 and 100"),
+    ],
+)
+def test_cli_discount_rejects_out_of_range(capsys, args, message):
+    result = main(["discount", *args])
+
+    assert result == 1
+    assert message in capsys.readouterr().err
+
+
+def test_cli_discount_rejects_non_numeric(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["discount", "abc", "10"])
+
+    assert exc.value.code == 2
+    assert "invalid finite_float value" in capsys.readouterr().err
