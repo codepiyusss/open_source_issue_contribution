@@ -137,6 +137,11 @@ def run_anagram(args: argparse.Namespace) -> None:
     print(textutils.is_anagram(args.first, args.second))
 
 
+def run_acronym(args: argparse.Namespace) -> None:
+    """Print the acronym built from the first letter of every word."""
+    print(wordtools.acronym(args.phrase))
+
+
 def run_reverse(args: argparse.Namespace) -> None:
     print(textutils.reverse_words(read_text_arg(args.text)))
 
@@ -307,6 +312,7 @@ def run_tip(args: argparse.Namespace) -> None:
 
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
+    "acronym": "build an acronym from the first letter of every word",
     "age": "calculate age from a birth date",
     "armstrong": "check whether a non-negative integer is an Armstrong number",
     "anagram": "check if two words or phrases are anagrams",
@@ -393,6 +399,7 @@ COMMAND_TABLE = {
     "json": run_json,
     "palindrome": run_palindrome,
     "anagram": run_anagram,
+    "acronym": run_acronym,
     "reverse": run_reverse,
     "slugify": run_slugify,
     "case": run_case,
@@ -507,6 +514,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     ana.add_argument("first", help="first word or phrase")
     ana.add_argument("second", help="second word or phrase")
+
+    acr = sub.add_parser("acronym", help="build an acronym from a phrase")
+    acr.add_argument(
+        "phrase", help="phrase to shorten, such as 'portable network graphics'"
+    )
 
     rw = sub.add_parser("reverse", help="reverse the words in a sentence")
     rw.add_argument("text")

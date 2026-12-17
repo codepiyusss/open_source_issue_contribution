@@ -29,6 +29,25 @@ def remove_duplicate_words(text: str) -> str:
     return " ".join(kept)
 
 
+def acronym(phrase: str) -> str:
+    """Build an acronym from the first letter of every word.
+
+    Words are separated by any whitespace, so extra spaces are ignored.
+    Every letter is upper-cased. An empty phrase gives an empty string.
+
+    Raises:
+        ValueError: if phrase is not a string.
+
+    Example:
+        acronym("portable network graphics") returns "PNG".
+        acronym("  as soon   as possible ") returns "ASAP".
+    """
+    if not isinstance(phrase, str):
+        raise ValueError("phrase must be a string")
+
+    return "".join(word[0].upper() for word in phrase.split())
+
+
 def sort_words(text: str, by_length: bool = False, reverse: bool = False) -> str:
     """Sort the words of a sentence and return them joined by single spaces.
 

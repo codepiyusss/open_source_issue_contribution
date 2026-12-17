@@ -1,6 +1,11 @@
 import pytest
 
-from fixit.wordtools import character_frequencies, remove_duplicate_words, sort_words
+from fixit.wordtools import (
+    acronym,
+    character_frequencies,
+    remove_duplicate_words,
+    sort_words,
+)
 
 
 def test_removes_repeated_words_and_keeps_first_occurrence_order():
@@ -102,3 +107,28 @@ def test_char_freq_command_prints_result(capsys):
 
     assert main(["char-freq", "hello"]) == 0
     assert capsys.readouterr().out == "l: 2\ne: 1\nh: 1\no: 1\n"
+
+
+def test_acronym_uses_first_letter_of_every_word_in_upper_case():
+    assert acronym("portable network graphics") == "PNG"
+
+
+def test_acronym_ignores_extra_spaces():
+    assert acronym("  as soon   as possible ") == "ASAP"
+
+
+def test_acronym_empty_phrase_returns_empty_string():
+    assert acronym("") == ""
+    assert acronym("   ") == ""
+
+
+def test_acronym_non_string_input_raises_value_error():
+    with pytest.raises(ValueError):
+        acronym(None)
+
+
+def test_acronym_command_prints_result(capsys):
+    from fixit.cli import main
+
+    assert main(["acronym", "portable network graphics"]) == 0
+    assert capsys.readouterr().out == "PNG\n"
