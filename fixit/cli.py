@@ -332,6 +332,7 @@ COMMAND_DESCRIPTIONS = {
     "dice": "roll dice using NdM notation",
     "fizzbuzz": "print FizzBuzz sequence up to n",
     "gcd": "greatest common divisor and least common multiple of two numbers",
+    "gst": "calculate GST on an amount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
     "json": "pretty-print JSON",
