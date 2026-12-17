@@ -1,8 +1,9 @@
-"""Tests for the bill splitter."""
+"""Tests for the bill splitter and GST calculator."""
 
 import pytest
 
-from fixit.shopping import split_bill
+from fixit.cli import main
+from fixit.shopping import calculate_gst, split_bill
 
 
 def test_split_bill_normal_input():
@@ -27,3 +28,75 @@ def test_split_bill_rounds_to_two_decimals():
 def test_split_bill_invalid_input(kwargs):
     with pytest.raises(ValueError):
         split_bill(**kwargs)
+
+
+def test_calculate_gst_normal_input():
+    assert calculate_gst(1000, rate=18) == {"gst": 180.0, "total": 1180.0}
+
+
+def test_calculate_gst_default_rate():
+    assert calculate_gst(1000) == {"gst": 180.0, "total": 1180.0}
+
+
+def test_calculate_gst_inclusive():
+    assert calculate_gst(1180, rate=18, inclusive=True) == {
+        "gst": 180.0,
+        "total": 1180.0,
+    }
+
+
+def test_calculate_gst_rounds_to_two_decimals():
+    assert calculate_gst(99.99, rate=5) == {"gst": 5.0, "total": 104.99}
+    assert calculate_gst(100, rate=18, inclusive=True) == {
+        "gst": 15.25,
+        "total": 100.0,
+    }
+
+
+def test_calculate_gst_zero_rate():
+    assert calculate_gst(500, rate=0) == {"gst": 0.0, "total": 500.0}
+    assert calculate_gst(500, rate=0, inclusive=True) == {
+        "gst": 0.0,
+        "total": 500.0,
+    }
+
+
+@pytest.mark.parametrize(
+    ("amount", "rate"),
+    [
+        (-1, 18),
+        (100, -1),
+        ("100", 18),
+        (100, "18"),
+        (True, 18),
+        (100, False),
+        (float("nan"), 18),
+        (float("inf"), 18),
+        (100, float("nan")),
+        (100, float("inf")),
+    ],
+)
+def test_calculate_gst_invalid_input(amount, rate):
+    with pytest.raises(ValueError):
+        calculate_gst(amount, rate=rate)
+
+
+def test_cli_gst_default_rate(capsys):
+    result = main(["gst", "1000", "--rate", "18"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "gst=180.0 total=1180.0"
+
+
+def test_cli_gst_inclusive(capsys):
+    result = main(["gst", "1180", "--inclusive"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "gst=180.0 total=1180.0"
+
+
+def test_cli_gst_negative_amount(capsys):
+    result = main(["gst", "-10"])
+
+    assert result == 1
+    assert "negative" in capsys.readouterr().err
