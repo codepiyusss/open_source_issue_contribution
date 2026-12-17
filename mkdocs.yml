@@ -1,0 +1,12 @@
+site_name: fixit docs
+site_description: Beginner-friendly guides for your first open source contribution
+
+nav:
+  - How It Works: HOW_IT_WORKS.md
+  - Choosing an Issue: CHOOSING_AN_ISSUE.md
+  - Issue and Pull Request Labels: LABELS.md
+  - Git Cheat Sheet: GIT_CHEATSHEET.md
+  - Testing with pytest: TESTING.md
+  - When CI Fails: WHEN_CI_FAILS.md
+  - Reviewing Pull Requests: REVIEWING.md
+  - Glossary: GLOSSARY.md

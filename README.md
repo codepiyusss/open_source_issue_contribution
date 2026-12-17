@@ -75,6 +75,21 @@ eval "$(fixit completion bash)"
 
 To load it in every new shell, add that line to your `~/.bashrc`. Then `fixit <Tab>` completes the command names.
 
+### 📚 Documentation site
+
+The beginner guides in `docs/` are also a small [MkDocs](https://www.mkdocs.org/) website. To preview it locally:
+
+```bash
+pip install -e ".[docs]"
+mkdocs serve
+```
+
+Then open <http://127.0.0.1:8000> in your browser. The site reloads when you edit a guide. To build the static site into `site/` instead:
+
+```bash
+mkdocs build
+```
+
 ## 🗂 Issue labels
 
 | Label | Meaning |
