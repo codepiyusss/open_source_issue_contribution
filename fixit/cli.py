@@ -346,6 +346,12 @@ def run_interest(args: argparse.Namespace) -> None:
     print(f"interest={result['interest']} total={result['total']}")
 
 
+def run_discount(args: argparse.Namespace) -> None:
+    """Print the final price and the amount saved after a discount."""
+    result = shopping.apply_discount(args.price, args.discount)
+    print(f"final={result['final']} saved={result['saved']}")
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -368,6 +374,7 @@ COMMAND_DESCRIPTIONS = {
     "fizzbuzz": "print FizzBuzz sequence up to n",
     "gcd": "greatest common divisor and least common multiple of two numbers",
     "gst": "calculate GST on an amount",
+    "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
     "json": "pretty-print JSON",
@@ -480,6 +487,7 @@ COMMAND_TABLE = {
     "gst": run_gst,
     "bytes": run_bytes,
     "interest": run_interest,
+    "discount": run_discount,
     "list": run_list,
     "about": run_about,
     "doctor": run_doctor,
@@ -723,6 +731,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sz = sub.add_parser("bytes", help="show a byte count in a human-readable unit")
     sz.add_argument("size", type=int, help="number of bytes")
+
     interest = sub.add_parser(
         "interest", help="calculate simple or compound interest"
     )
@@ -735,6 +744,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     interest.add_argument(
         "--compound", action="store_true", help="compound the interest yearly"
+    )
+
+    discount = sub.add_parser("discount", help="show the final price after a discount")
+    discount.add_argument("price", type=finite_float, help="original price (0 or more)")
+    discount.add_argument(
+        "discount", type=finite_float, help="discount percentage (0-100)"
     )
 
     lst = sub.add_parser("list", help="list every command with a short description")
