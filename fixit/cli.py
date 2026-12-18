@@ -21,6 +21,7 @@ from fixit import (
     dates,
     dice,
     doctor,
+    finance,
     health,
     fizzbuzz,
     hashing,
@@ -327,6 +328,14 @@ def run_bytes(args: argparse.Namespace) -> None:
     print(sizes.format_size(args.size))
 
 
+def run_interest(args: argparse.Namespace) -> None:
+    """Print the interest and total for a deposit or loan."""
+    result = finance.calculate_interest(
+        args.principal, args.rate, args.years, args.compound
+    )
+    print(f"interest={result['interest']} total={result['total']}")
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -350,6 +359,7 @@ COMMAND_DESCRIPTIONS = {
     "gcd": "greatest common divisor and least common multiple of two numbers",
     "gst": "calculate GST on an amount",
     "hash": "print the hash of a text",
+    "interest": "calculate simple or compound interest",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
     "list": "list every command with a short description",
@@ -457,6 +467,7 @@ COMMAND_TABLE = {
     "tip": run_tip,
     "gst": run_gst,
     "bytes": run_bytes,
+    "interest": run_interest,
     "list": run_list,
     "about": run_about,
     "doctor": run_doctor,
@@ -693,6 +704,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     sz = sub.add_parser("bytes", help="show a byte count in a human-readable unit")
     sz.add_argument("size", type=int, help="number of bytes")
+    interest = sub.add_parser(
+        "interest", help="calculate simple or compound interest"
+    )
+    interest.add_argument("principal", type=finite_float, help="starting amount")
+    interest.add_argument(
+        "--rate", type=finite_float, required=True, help="annual rate in percent"
+    )
+    interest.add_argument(
+        "--years", type=finite_float, required=True, help="number of years"
+    )
+    interest.add_argument(
+        "--compound", action="store_true", help="compound the interest yearly"
+    )
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
