@@ -328,6 +328,14 @@ def run_bytes(args: argparse.Namespace) -> None:
     print(sizes.format_size(args.size))
 
 
+def run_interest(args: argparse.Namespace) -> None:
+    """Print the interest and total for a deposit or loan."""
+    result = finance.calculate_interest(
+        args.principal, args.rate, args.years, args.compound
+    )
+    print(f"interest={result['interest']} total={result['total']}")
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
@@ -356,6 +364,7 @@ COMMAND_DESCRIPTIONS = {
     "fizzbuzz": "print FizzBuzz sequence up to n",
     "gcd": "greatest common divisor and least common multiple of two numbers",
     "gst": "calculate GST on an amount",
+    "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
     "json": "pretty-print JSON",
@@ -465,6 +474,7 @@ COMMAND_TABLE = {
     "tip": run_tip,
     "gst": run_gst,
     "bytes": run_bytes,
+    "interest": run_interest,
     "discount": run_discount,
     "list": run_list,
     "about": run_about,
@@ -702,8 +712,26 @@ def build_parser() -> argparse.ArgumentParser:
 
     sz = sub.add_parser("bytes", help="show a byte count in a human-readable unit")
     sz.add_argument("size", type=int, help="number of bytes")
+
+    interest = sub.add_parser(
+        "interest", help="calculate simple or compound interest"
+    )
+    interest.add_argument("principal", type=finite_float, help="starting amount")
+    interest.add_argument(
+        "--rate", type=finite_float, required=True, help="annual rate in percent"
+    )
+    interest.add_argument(
+        "--years", type=finite_float, required=True, help="number of years"
+    )
+    interest.add_argument(
+        "--compound", action="store_true", help="compound the interest yearly"
+    )
+
     discount = sub.add_parser("discount", help="show the final price after a discount")
     discount.add_argument("price", type=finite_float, help="original price (0 or more)")
+    discount.add_argument(
+        "discount", type=finite_float, help="discount percentage (0-100)"
+    )
 
     lst = sub.add_parser("list", help="list every command with a short description")
 
