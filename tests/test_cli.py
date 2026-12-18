@@ -280,6 +280,38 @@ def test_verbose_without_command_shows_usage_error(capsys, flag):
     assert captured.out == ""
 
 
+def test_no_command_error_goes_to_stderr_only(capsys):
+    with pytest.raises(SystemExit) as exc_info:
+        main([])
+
+    assert exc_info.value.code == 2
+
+    captured = capsys.readouterr()
+    assert "usage:" in captured.err.lower()
+    assert captured.out == ""
+
+
+def test_no_command_usage_message_names_the_program(capsys):
+    with pytest.raises(SystemExit) as exc_info:
+        main([])
+
+    assert exc_info.value.code == 2
+
+    captured = capsys.readouterr()
+    assert "fixit" in captured.err.lower()
+
+
+def test_unknown_command_shows_usage_error(capsys):
+    with pytest.raises(SystemExit) as exc_info:
+        main(["definitely-not-a-command"])
+
+    assert exc_info.value.code == 2
+
+    captured = capsys.readouterr()
+    assert "usage" in captured.err.lower()
+    assert captured.out == ""
+
+
 def test_help_shows_examples(capsys):
     parser = build_parser()
 
