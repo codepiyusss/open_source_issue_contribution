@@ -36,6 +36,7 @@ from fixit import (
     rot13,
     shopping,
     sizes,
+    stats,
     strength,
     textutils,
     timestamps,
@@ -117,6 +118,15 @@ def run_uuid(args: argparse.Namespace) -> None:
 def run_percent(args: argparse.Namespace) -> None:
     """Print what percent one number is of another."""
     print(percent.percent_of(args.part, args.whole))
+
+
+def run_stats(args: argparse.Namespace) -> None:
+    """Print the mean, median and mode of the given numbers."""
+    result = stats.describe(args.numbers)
+    print(
+        f"mean={result['mean']} median={result['median']} "
+        f"mode={result['mode']}"
+    )
 
 
 def run_json(args: argparse.Namespace) -> None:
@@ -376,6 +386,7 @@ COMMAND_DESCRIPTIONS = {
     "rot13": "shift every letter by 13 places",
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
+    "stats": "calculate the mean, median and mode of numbers",
     "strength": "check the strength of a password",
     "timestamp": "convert a Unix timestamp to a readable UTC date",
     "top-words": "show the most frequent words",
@@ -431,6 +442,7 @@ COMMAND_TABLE = {
     "convert": run_convert,
     "password": run_password,
     "percent": run_percent,
+    "stats": run_stats,
     "strength": run_strength,
     "uuid": run_uuid,
     "json": run_json,
@@ -538,6 +550,13 @@ def build_parser() -> argparse.ArgumentParser:
     pc = sub.add_parser("percent", help="calculate a percentage of a number")
     pc.add_argument("part", type=finite_float, help="percentage to take, such as 15 for 15%%")
     pc.add_argument("whole", type=finite_float, help="number to take the percentage of")
+
+    stats_parser = sub.add_parser(
+        "stats", help="calculate the mean, median and mode of numbers"
+    )
+    stats_parser.add_argument(
+        "numbers", nargs="+", type=finite_float, help="numbers to summarize"
+    )
 
     st = sub.add_parser("strength", help="check the strength of a password")
     st.add_argument("password", help="password to check")
