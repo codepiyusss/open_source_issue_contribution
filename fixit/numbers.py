@@ -76,3 +76,19 @@ def is_armstrong(n: int) -> bool:
     digits = str(n)
     power = len(digits)
     return sum(int(digit) ** power for digit in digits) == n
+
+def fibonacci(n):
+    """
+    Behavior: N must be between 1 and 1000. The sequence starts 0 1 1 2 3 5. Print the numbers separated by spaces.
+    """
+    if n < 1 or n > 1000:
+        raise ValueError("N must be between 1 and 1000")
+
+    result = []
+    a, b = 0, 1
+
+    for _ in range(n):
+        result.append(a)
+        a, b = b, a + b
+
+    return result
