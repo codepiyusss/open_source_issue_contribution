@@ -56,3 +56,18 @@ def test_json_output():
         "lines": 1,
         "chars": 3,
     }
+
+
+def test_count_lines_crlf():
+    """Count lines separated by Windows line endings."""
+    assert count_lines("a\r\nb") == 2
+
+
+def test_count_lines_trailing_crlf():
+    """Ignore a trailing Windows line ending."""
+    assert count_lines("a\r\nb\r\n") == 2
+
+
+def test_count_lines_mixed_line_endings():
+    """Count lines with mixed Unix and Windows endings."""
+    assert count_lines("a\nb\r\nc") == 3
