@@ -73,3 +73,23 @@ def test_convert_case_empty_text():
 def test_convert_case_invalid_style():
     with pytest.raises(ValueError, match="Unsupported style: random"):
         convert_case("random", "Hello World")
+
+def test_reverse_words_punctuation():
+    """Reverse words while preserving punctuation."""
+    # Punctuation stays attached to each word.
+    assert reverse_words("Hello, world.") == "world. Hello,"
+
+
+def test_reverse_words_single_word():
+    """Keep a single word unchanged."""
+    assert reverse_words("Python") == "Python"
+
+
+def test_reverse_words_empty_string():
+    """Return an empty string for empty input."""
+    assert reverse_words("") == ""
+
+
+def test_reverse_words_hindi():
+    """Reverse the order of Hindi words."""
+    assert reverse_words("नमस्ते दुनिया") == "दुनिया नमस्ते"
