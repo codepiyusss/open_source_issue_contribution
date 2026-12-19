@@ -9,6 +9,7 @@ import uuid
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Optional
+from fixit.numbers import fibonacci
 
 from fixit import (
     __version__,
@@ -302,6 +303,10 @@ def run_armstrong(args: argparse.Namespace) -> None:
     """Print True if the number is an Armstrong number, otherwise False."""
     print(colorize.colorize_bool(numbers.is_armstrong(args.number)))
 
+def run_fibonacci(args: argparse.Namespace) -> None:
+    """Print the first N Fibonacci numbers."""
+    result = numbers.fibonacci(args.n)
+    print(" ".join(map(str, result)))
 
 def run_collatz(args: argparse.Namespace) -> None:
     """Print the Collatz sequence of a positive integer."""
@@ -468,6 +473,7 @@ COMMAND_TABLE = {
     "color": run_color,
     "rot13": run_rot13,
     "leap-year": run_leap_year,
+    "fibonacci": run_fibonacci,
     "prime": run_prime,
     "lorem": run_lorem,
     "coin": run_coin,
@@ -675,7 +681,16 @@ def build_parser() -> argparse.ArgumentParser:
         "armstrong", help="check whether a non-negative integer is an Armstrong number"
     )
     armstrong_parser.add_argument("number", type=int, help="non-negative integer")
+    fibonacci_parser = sub.add_parser(
+        "fibonacci",
+        help="print the first N Fibonacci numbers",
+    )
 
+    fibonacci_parser.add_argument(
+        "n",
+        type=int,
+        help="number of Fibonacci numbers to print (1-1000)",
+    )
     collatz_parser = sub.add_parser(
         "collatz", help="print the Collatz sequence of a positive integer"
     )
