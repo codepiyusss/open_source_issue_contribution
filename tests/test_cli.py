@@ -366,7 +366,7 @@ def test_list_is_sorted_alphabetically(capsys):
     names = [line.split(":")[0] for line in capsys.readouterr().out.splitlines()]
     assert names == sorted(names)
     assert len(names) >= 10
-    def test_help_flag_exits_with_code_zero(capsys):
+def test_help_flag_exits_with_code_zero(capsys):
     with pytest.raises(SystemExit) as exc_info:
         main(["--help"])
 
