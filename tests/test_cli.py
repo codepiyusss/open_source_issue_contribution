@@ -366,3 +366,24 @@ def test_list_is_sorted_alphabetically(capsys):
     names = [line.split(":")[0] for line in capsys.readouterr().out.splitlines()]
     assert names == sorted(names)
     assert len(names) >= 10
+def test_help_flag_exits_with_code_zero(capsys):
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--help"])
+
+    assert exc_info.value.code == 0
+    assert "usage:" in capsys.readouterr().out.lower()
+
+def test_short_help_flag_exits_with_code_zero(capsys):
+    with pytest.raises(SystemExit) as exc_info:
+        main(["-h"])
+
+    assert exc_info.value.code == 0
+    assert "usage:" in capsys.readouterr().out.lower()
+
+def test_version_flag_exits_with_code_zero(capsys):
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--version"])
+
+    assert exc_info.value.code == 0
+    assert "fixit" in capsys.readouterr().out
+   
