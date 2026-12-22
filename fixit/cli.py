@@ -299,6 +299,11 @@ def run_gcd(args: argparse.Namespace) -> None:
     print(f"gcd={divisor} lcm={multiple}")
 
 
+def run_digit_sum(args: argparse.Namespace) -> None:
+    """Print the sum of the digits of a number."""
+    print(numbers.digit_sum(args.number, root=args.root))
+
+
 def run_armstrong(args: argparse.Namespace) -> None:
     """Print True if the number is an Armstrong number, otherwise False."""
     print(colorize.colorize_bool(numbers.is_armstrong(args.number)))
@@ -378,6 +383,7 @@ COMMAND_DESCRIPTIONS = {
     "doctor": "check that fixit is installed correctly",
     "fizzbuzz": "print FizzBuzz sequence up to n",
     "gcd": "greatest common divisor and least common multiple of two numbers",
+    "digit-sum": "add up the digits of a non-negative integer",
     "gst": "calculate GST on an amount",
     "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
@@ -481,6 +487,7 @@ COMMAND_TABLE = {
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
     "gcd": run_gcd,
+    "digit-sum": run_digit_sum,
     "collatz": run_collatz,
     "armstrong": run_armstrong,
     "base": run_base,
@@ -654,6 +661,25 @@ def build_parser() -> argparse.ArgumentParser:
 
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
+    
+    
+    digit_sum_parser = sub.add_parser(
+        "digit-sum",
+        help="add up the digits of a number",
+    )
+
+    digit_sum_parser.add_argument(
+        "number",
+        type=int,
+        help="non-negative integer",
+    )
+
+    digit_sum_parser.add_argument(
+        "--root",
+        action="store_true",
+        help="repeat the digit sum until one digit remains",
+    )
+
 
     lorem_parser = sub.add_parser("lorem", help="generate lorem ipsum text")
     lorem_parser.add_argument("--words", type=int, default=20)
