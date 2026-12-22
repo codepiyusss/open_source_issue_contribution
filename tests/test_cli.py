@@ -386,4 +386,18 @@ def test_version_flag_exits_with_code_zero(capsys):
 
     assert exc_info.value.code == 0
     assert "fixit" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["palindrome", "level"],
+        ["reverse", "a b"],
+        ["wc", "hello world"],
+        ["roman", "1994"],
+        ["prime", "29"],
+    ],
+)
+def test_successful_commands_return_exit_code_zero(args):
+    assert main(args) == 0
    
