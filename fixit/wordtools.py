@@ -1,5 +1,6 @@
 """Helpers for working with the words in a piece of text."""
 
+import string
 from collections import Counter
 
 
@@ -98,3 +99,30 @@ def character_frequencies(text: str) -> list[tuple[str, int]]:
     if not counts:
         raise ValueError("text must contain at least one letter or digit")
     return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+
+
+def longest_word(text: str) -> tuple[str, int]:
+    """Find the longest word in a piece of text.
+
+    Punctuation around words is ignored. On a tie, the first word
+    wins. Returns a ``(word, length)`` pair.
+
+    Raises:
+        ValueError: if text is not a string, or contains no word.
+
+    Example:
+        longest_word("I love programming") returns ("programming", 11).
+    """
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")
+
+    words = [word.strip(string.punctuation) for word in text.split()]
+    words = [word for word in words if word]
+    if not words:
+        raise ValueError("text must contain at least one word")
+
+    longest = words[0]
+    for word in words[1:]:
+        if len(word) > len(longest):
+            longest = word
+    return longest, len(longest)
