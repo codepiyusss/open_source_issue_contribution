@@ -3,6 +3,7 @@ import pytest
 from fixit.wordtools import (
     acronym,
     character_frequencies,
+    longest_word,
     remove_duplicate_words,
     sort_words,
 )
@@ -132,3 +133,35 @@ def test_acronym_command_prints_result(capsys):
 
     assert main(["acronym", "portable network graphics"]) == 0
     assert capsys.readouterr().out == "PNG\n"
+
+
+def test_longest_word_normal_input():
+    assert longest_word("I love programming") == ("programming", 11)
+
+
+def test_longest_word_ignores_surrounding_punctuation():
+    assert longest_word("hi, 'hello!' there...") == ("hello", 5)
+
+
+def test_longest_word_tie_takes_the_first_word():
+    assert longest_word("cat dog") == ("cat", 3)
+
+
+@pytest.mark.parametrize("text", ["", "   ", "!!!", None])
+def test_longest_word_invalid_input_raises_value_error(text):
+    with pytest.raises(ValueError):
+        longest_word(text)
+
+
+def test_longest_command_prints_word_and_length(capsys):
+    from fixit.cli import main
+
+    assert main(["longest", "I love programming"]) == 0
+    assert capsys.readouterr().out == "programming (11)\n"
+
+
+def test_longest_command_empty_input_fails(capsys):
+    from fixit.cli import main
+
+    assert main(["longest", ""]) == 1
+    assert "at least one word" in capsys.readouterr().err
