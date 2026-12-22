@@ -40,6 +40,7 @@ from fixit import (
     sizes,
     stats,
     strength,
+    tables,
     textutils,
     timestamps,
     wordcount,
@@ -367,6 +368,12 @@ def run_emi(args: argparse.Namespace) -> None:
     print(f"emi={emi}")
 
 
+def run_times_table(args: argparse.Namespace) -> None:
+    """Print the multiplication table for a number."""
+    for line in tables.times_table(args.number, args.up_to):
+        print(line)
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
@@ -412,6 +419,7 @@ COMMAND_DESCRIPTIONS = {
     "prime": "check whether a number is prime",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
+    "times-table": "print a multiplication table",
     "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
     "rot13": "shift every letter by 13 places",
@@ -511,6 +519,7 @@ COMMAND_TABLE = {
     "timestamp": run_timestamp,
     "morse": run_morse,
     "tip": run_tip,
+    "times-table": run_times_table,
     "gst": run_gst,
     "bytes": run_bytes,
     "interest": run_interest,
@@ -781,6 +790,14 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
     tip.add_argument("--percent", type=finite_float, default=10, help="tip percentage (default: 10)")
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
+
+    times_table_parser = sub.add_parser(
+        "times-table", help="print a multiplication table"
+    )
+    times_table_parser.add_argument("number", type=int, help="number to multiply")
+    times_table_parser.add_argument(
+        "--up-to", type=int, default=10, help="last multiplier, 1-100 (default: 10)"
+    )
 
     gst = sub.add_parser("gst", help="calculate GST on an amount")
     gst.add_argument("amount", type=finite_float, help="amount to calculate GST on")
