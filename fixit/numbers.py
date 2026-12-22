@@ -13,6 +13,32 @@ def _check_positive(*values: int) -> None:
             )
 
 
+def digit_sum(n: int, root: bool = False) -> int:
+    """Return the sum of the digits of a non-negative integer.
+
+    If root is True, repeat the digit sum until one digit remains.
+    """
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
+        raise ValueError("number must be a non-negative integer")
+
+    def sum_digits(value: int) -> int:
+        total = 0
+
+        while value > 0:
+            total += value % 10
+            value //= 10
+
+        return total
+
+    result = sum_digits(n)
+
+    if root:
+        while result >= 10:
+            result = sum_digits(result)
+
+    return result
+
+
 def gcd_lcm(a: int, b: int) -> Tuple[int, int]:
     """Return the greatest common divisor and least common multiple of two numbers.
 
