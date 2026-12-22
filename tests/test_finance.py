@@ -3,7 +3,7 @@
 import pytest
 
 from fixit.cli import main
-from fixit.finance import calculate_emi, calculate_interest
+from fixit.finance import calculate_cagr, calculate_emi, calculate_interest
 
 
 def test_calculate_interest_simple_normal_input():
@@ -128,3 +128,56 @@ def test_cli_emi_zero_rate(capsys):
 
     assert result == 0
     assert capsys.readouterr().out.strip() == "emi=10000.0"
+
+
+def test_calculate_cagr_normal_input():
+    assert calculate_cagr(1000, 2000, 5) == 14.87
+
+
+def test_calculate_cagr_no_growth_and_decline():
+    assert calculate_cagr(1000, 1000, 5) == 0.0
+    assert calculate_cagr(2000, 1000, 1) == -50.0
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        (0, 2000, 5),
+        (1000, 0, 5),
+        (1000, 2000, 0),
+        (-1000, 2000, 5),
+        (1000, -2000, 5),
+        (1000, 2000, -5),
+        ("1000", 2000, 5),
+        (1000, None, 5),
+        (1000, 2000, True),
+        (float("nan"), 2000, 5),
+        (1000, float("inf"), 5),
+        (1000, 2000, float("nan")),
+    ],
+)
+def test_calculate_cagr_invalid_input_raises_value_error(args):
+    with pytest.raises(ValueError):
+        calculate_cagr(*args)
+
+
+def test_cli_cagr_normal_input(capsys):
+    result = main(["cagr", "1000", "2000", "--years", "5"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "14.87%"
+
+
+def test_cli_cagr_zero_start_fails(capsys):
+    result = main(["cagr", "0", "2000", "--years", "5"])
+
+    assert result == 1
+    assert "must be greater than zero" in capsys.readouterr().err
+
+
+def test_cli_cagr_missing_years_is_usage_error(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["cagr", "1000", "2000"])
+
+    assert exc.value.code == 2
+    assert "--years" in capsys.readouterr().err
