@@ -88,3 +88,16 @@ def test_temperature_conversions_reject_below_absolute_zero_and_accept_boundary(
         fahrenheit_to_celsius(-459.670001)
     assert fahrenheit_to_celsius(-459.67) == pytest.approx(-273.15)
     assert fahrenheit_to_celsius(-459.669999) == pytest.approx(-273.1499994444)
+    
+
+def test_km_to_miles_zero():
+    assert km_to_miles(0) == pytest.approx(0)
+
+
+def test_km_to_miles_negative():
+    assert km_to_miles(-5) == pytest.approx(-3.106855)
+
+
+def test_km_to_miles_large_distance():
+    assert km_to_miles(1e9) == pytest.approx(621371000)
+    
