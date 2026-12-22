@@ -367,6 +367,11 @@ def run_emi(args: argparse.Namespace) -> None:
     print(f"emi={emi}")
 
 
+def run_cagr(args: argparse.Namespace) -> None:
+    """Print the compound annual growth rate as a percentage."""
+    print(f"{finance.calculate_cagr(args.start, args.end, args.years):.2f}%")
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
@@ -383,6 +388,7 @@ COMMAND_DESCRIPTIONS = {
     "bmi": "calculate Body Mass Index",
     "vowels": "count vowels and consonants in a text",
     "bytes": "show a byte count in a human-readable unit",
+    "cagr": "calculate compound annual growth rate",
     "calendar": "print a calendar for a month",
     "case": "convert text between naming conventions",
     "char-freq": "count how often each letter or digit appears",
@@ -515,6 +521,7 @@ COMMAND_TABLE = {
     "bytes": run_bytes,
     "interest": run_interest,
     "emi": run_emi,
+    "cagr": run_cagr,
     "discount": run_discount,
     "list": run_list,
     "about": run_about,
@@ -824,6 +831,14 @@ def build_parser() -> argparse.ArgumentParser:
     emi.add_argument(
         "--years", type=finite_float, required=True,
         help="loan duration in years"
+    )
+
+    cagr = sub.add_parser("cagr", help="calculate compound annual growth rate")
+    cagr.add_argument("start", type=finite_float, help="starting value (greater than 0)")
+    cagr.add_argument("end", type=finite_float, help="ending value (greater than 0)")
+    cagr.add_argument(
+        "--years", type=finite_float, required=True,
+        help="number of years (greater than 0)"
     )
 
     discount = sub.add_parser("discount", help="show the final price after a discount")

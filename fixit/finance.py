@@ -89,3 +89,35 @@ def calculate_emi(
         raise ValueError("Error: result is too large to calculate")
 
     return round(emi, 2)
+
+
+def calculate_cagr(
+    start: float,
+    end: float,
+    years: float,
+) -> float:
+    """Calculate compound annual growth rate as a percent.
+
+    CAGR = (end / start) ** (1 / years) - 1, rounded to two decimal
+    places. All three values must be greater than zero.
+
+    Example:
+        calculate_cagr(1000, 2000, 5) returns 14.87.
+    """
+    for name, value in (("start", start), ("end", end), ("years", years)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"Error: {name} must be a number, got {value!r}")
+        if not math.isfinite(value):
+            raise ValueError(f"Error: {name} must be finite, got {value!r}")
+        if value <= 0:
+            raise ValueError(f"Error: {name} must be greater than zero")
+
+    try:
+        cagr = ((end / start) ** (1 / years) - 1) * 100
+    except OverflowError:
+        raise ValueError("Error: result is too large to calculate") from None
+
+    if not math.isfinite(cagr):
+        raise ValueError("Error: result is too large to calculate")
+
+    return round(cagr, 2)
