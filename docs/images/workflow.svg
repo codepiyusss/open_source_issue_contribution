@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 492" width="1000" height="492" role="img" aria-labelledby="workflow-title workflow-desc">
+  <title id="workflow-title">Open Source Contribution Workflow</title>
+  <desc id="workflow-desc">Seven-step diagram showing how to contribute to this repository: 1. Pick an issue on GitHub and wait to be assigned. 2. Fork the repository on GitHub and clone it locally. 3. Create a new branch with git checkout -b. 4. Edit code and run pytest. 5. Commit your changes. 6. Push your branch to your fork. 7. Open a pull request referencing Closes #issue, pass CI checks, and get merged.</desc>
+
+  <defs>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1a7f37"/>
+    </marker>
+    <!-- Top accent strip clips for rounded cards -->
+    <clipPath id="clip-1"><rect x="34" y="108" width="212" height="140" rx="12"/></clipPath>
+    <clipPath id="clip-2"><rect x="274" y="108" width="212" height="140" rx="12"/></clipPath>
+    <clipPath id="clip-3"><rect x="514" y="108" width="212" height="140" rx="12"/></clipPath>
+    <clipPath id="clip-4"><rect x="754" y="108" width="212" height="140" rx="12"/></clipPath>
+    <clipPath id="clip-5"><rect x="154" y="304" width="212" height="140" rx="12"/></clipPath>
+    <clipPath id="clip-6"><rect x="394" y="304" width="212" height="140" rx="12"/></clipPath>
+    <clipPath id="clip-7"><rect x="634" y="304" width="212" height="140" rx="12"/></clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .main-title { font-size: 25px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 14px; font-weight: 400; fill: #475569; }
+    .step-num { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .loc { font-size: 9.5px; font-weight: 600; fill: #64748b; letter-spacing: 0.05em; }
+    .card-title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .card-desc { font-size: 12.5px; font-weight: 400; fill: #475569; }
+    .cmd { font-size: 10.5px; font-weight: 500; fill: #1e293b; }
+    .cmd-green { font-size: 11px; font-weight: 600; fill: #166534; }
+    .cmd-purple { font-size: 11px; font-weight: 600; fill: #6d28d9; }
+    .footer-text { font-size: 11.5px; font-weight: 500; fill: #64748b; }
+  </style>
+
+  <!-- Outer card background (keeps high contrast on both GitHub light & dark themes) -->
+  <rect x="8" y="8" width="984" height="476" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="500" y="50" text-anchor="middle" class="sans main-title">Open Source Contribution Workflow</text>
+  <text x="500" y="75" text-anchor="middle" class="sans subtitle">From picking your first issue to getting your pull request merged</text>
+
+  <!-- Subtle connectors: Row 1 (1 -> 2 -> 3 -> 4) -->
+  <line x1="250" y1="178" x2="269" y2="178" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="490" y1="178" x2="509" y2="178" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="730" y1="178" x2="749" y2="178" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Connector: Row 1 (Step 4) -> Row 2 (Step 5) -->
+  <path d="M 860 250 L 860 264 Q 860 276 848 276 L 272 276 Q 260 276 260 288 L 260 298"
+        fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Connectors: Row 2 (5 -> 6 -> 7) -->
+  <line x1="370" y1="374" x2="389" y2="374" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="610" y1="374" x2="629" y2="374" stroke="#1a7f37" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- ==================== ROW 1 ==================== -->
+
+  <!-- Step 1: Pick an Issue -->
+  <g filter="url(#card-shadow)">
+    <rect x="34" y="108" width="212" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="34" y="108" width="212" height="6" fill="#8250df" clip-path="url(#clip-1)"/>
+  <circle cx="62" cy="138" r="12" fill="#8250df"/>
+  <text x="62" y="142.5" text-anchor="middle" class="sans step-num">1</text>
+  <text x="82" y="141.5" class="sans loc">GITHUB</text>
+  <!-- Issue icon -->
+  <g transform="translate(208, 127)" fill="none" stroke="#8250df" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10" cy="10" r="8"/>
+    <circle cx="10" cy="10" r="2" fill="#8250df" stroke="none"/>
+  </g>
+  <text x="50" y="174" class="sans card-title">Pick an Issue</text>
+  <text x="50" y="196" class="sans card-desc">Browse good first issues</text>
+  <rect x="50" y="210" width="180" height="24" rx="5" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="140" y="226" text-anchor="middle" class="sans cmd-purple">Comment to get assigned</text>
+
+  <!-- Step 2: Fork & Clone -->
+  <g filter="url(#card-shadow)">
+    <rect x="274" y="108" width="212" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="274" y="108" width="212" height="6" fill="#0969da" clip-path="url(#clip-2)"/>
+  <circle cx="302" cy="138" r="12" fill="#0969da"/>
+  <text x="302" y="142.5" text-anchor="middle" class="sans step-num">2</text>
+  <text x="322" y="141.5" class="sans loc">GITHUB → LOCAL</text>
+  <!-- Fork icon -->
+  <g transform="translate(448, 127)" fill="none" stroke="#0969da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="5" cy="4.5" r="2.2"/>
+    <circle cx="15" cy="4.5" r="2.2"/>
+    <circle cx="10" cy="15.5" r="2.2"/>
+    <path d="M 5 6.7 L 5 8.5 Q 5 11 10 11 Q 15 11 15 8.5 L 15 6.7"/>
+    <line x1="10" y1="11" x2="10" y2="13.3"/>
+  </g>
+  <text x="290" y="174" class="sans card-title">Fork &amp; Clone</text>
+  <text x="290" y="196" class="sans card-desc">Fork on GitHub &amp; clone locally</text>
+  <rect x="290" y="210" width="180" height="24" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="380" y="225.5" text-anchor="middle" class="mono cmd">git clone &lt;your-fork&gt;</text>
+
+  <!-- Step 3: Create a Branch -->
+  <g filter="url(#card-shadow)">
+    <rect x="514" y="108" width="212" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="514" y="108" width="212" height="6" fill="#0e7490" clip-path="url(#clip-3)"/>
+  <circle cx="542" cy="138" r="12" fill="#0e7490"/>
+  <text x="542" y="142.5" text-anchor="middle" class="sans step-num">3</text>
+  <text x="562" y="141.5" class="sans loc">LOCAL</text>
+  <!-- Branch icon -->
+  <g transform="translate(688, 127)" fill="none" stroke="#0e7490" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="5.5" cy="4.5" r="2.2"/>
+    <circle cx="5.5" cy="15.5" r="2.2"/>
+    <circle cx="15" cy="6.5" r="2.2"/>
+    <line x1="5.5" y1="6.7" x2="5.5" y2="13.3"/>
+    <path d="M 15 8.7 L 15 9.5 Q 15 12.5 5.5 12.5"/>
+  </g>
+  <text x="530" y="174" class="sans card-title">Create a Branch</text>
+  <text x="530" y="196" class="sans card-desc">Keep changes off main</text>
+  <rect x="530" y="210" width="180" height="24" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="620" y="225.5" text-anchor="middle" class="mono cmd">git checkout -b fix-desc</text>
+
+  <!-- Step 4: Edit & Test -->
+  <g filter="url(#card-shadow)">
+    <rect x="754" y="108" width="212" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="754" y="108" width="212" height="6" fill="#b45309" clip-path="url(#clip-4)"/>
+  <circle cx="782" cy="138" r="12" fill="#b45309"/>
+  <text x="782" y="142.5" text-anchor="middle" class="sans step-num">4</text>
+  <text x="802" y="141.5" class="sans loc">LOCAL</text>
+  <!-- Code brackets icon -->
+  <g transform="translate(928, 127)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="6.5 5.5 2.5 10 6.5 14.5"/>
+    <polyline points="13.5 5.5 17.5 10 13.5 14.5"/>
+    <line x1="11.2" y1="4.5" x2="8.8" y2="15.5"/>
+  </g>
+  <text x="770" y="174" class="sans card-title">Edit &amp; Test</text>
+  <text x="770" y="196" class="sans card-desc">Fix the issue &amp; run tests</text>
+  <rect x="770" y="210" width="180" height="24" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="860" y="225.5" text-anchor="middle" class="mono cmd">pytest</text>
+
+  <!-- ==================== ROW 2 ==================== -->
+
+  <!-- Step 5: Commit -->
+  <g filter="url(#card-shadow)">
+    <rect x="154" y="304" width="212" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="154" y="304" width="212" height="6" fill="#4f46e5" clip-path="url(#clip-5)"/>
+  <circle cx="182" cy="334" r="12" fill="#4f46e5"/>
+  <text x="182" y="338.5" text-anchor="middle" class="sans step-num">5</text>
+  <text x="202" y="337.5" class="sans loc">LOCAL</text>
+  <!-- Commit icon -->
+  <g transform="translate(328, 323)" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="1.5" y1="10" x2="6.5" y2="10"/>
+    <circle cx="10" cy="10" r="3.5"/>
+    <line x1="13.5" y1="10" x2="18.5" y2="10"/>
+  </g>
+  <text x="170" y="370" class="sans card-title">Commit Changes</text>
+  <text x="170" y="392" class="sans card-desc">Stage &amp; save with a message</text>
+  <rect x="170" y="406" width="180" height="24" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="260" y="421.5" text-anchor="middle" class="mono cmd">git commit -m "Fix: ..."</text>
+
+  <!-- Step 6: Push -->
+  <g filter="url(#card-shadow)">
+    <rect x="394" y="304" width="212" height="140" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="394" y="304" width="212" height="6" fill="#2563eb" clip-path="url(#clip-6)"/>
+  <circle cx="422" cy="334" r="12" fill="#2563eb"/>
+  <text x="422" y="338.5" text-anchor="middle" class="sans step-num">6</text>
+  <text x="442" y="337.5" class="sans loc">LOCAL → FORK</text>
+  <!-- Upload / Push icon -->
+  <g transform="translate(568, 323)" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="10" y1="14" x2="10" y2="4"/>
+    <polyline points="5.5 8.5 10 4 14.5 8.5"/>
+    <path d="M 3 13 L 3 15.5 Q 3 17 4.5 17 L 15.5 17 Q 17 17 17 15.5 L 17 13"/>
+  </g>
+  <text x="410" y="370" class="sans card-title">Push Branch</text>
+  <text x="410" y="392" class="sans card-desc">Upload commits to your fork</text>
+  <rect x="410" y="406" width="180" height="24" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="500" y="421.5" text-anchor="middle" class="mono cmd">git push origin fix-desc</text>
+
+  <!-- Step 7: Open PR & Merge -->
+  <g filter="url(#card-shadow)">
+    <rect x="634" y="304" width="212" height="140" rx="12" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  </g>
+  <rect x="634" y="304" width="212" height="6" fill="#1a7f37" clip-path="url(#clip-7)"/>
+  <circle cx="662" cy="334" r="12" fill="#1a7f37"/>
+  <text x="662" y="338.5" text-anchor="middle" class="sans step-num">7</text>
+  <text x="682" y="337.5" class="sans loc">GITHUB</text>
+  <!-- Pull request / check icon -->
+  <g transform="translate(808, 323)" fill="none" stroke="#1a7f37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="5" cy="4.5" r="2.2"/>
+    <circle cx="5" cy="15.5" r="2.2"/>
+    <circle cx="15" cy="15.5" r="2.2"/>
+    <line x1="5" y1="6.7" x2="5" y2="13.3"/>
+    <path d="M 10.5 4.5 L 13 4.5 Q 15 4.5 15 6.5 L 15 13.3"/>
+    <polyline points="12.2 2.5 9.8 4.5 12.2 6.5"/>
+  </g>
+  <text x="650" y="370" class="sans card-title">Open PR &amp; Merge</text>
+  <text x="650" y="392" class="sans card-desc">Pass CI, get reviewed &amp; merge</text>
+  <rect x="650" y="406" width="180" height="24" rx="5" fill="#dafbe1" stroke="#86efac" stroke-width="1"/>
+  <text x="740" y="422" text-anchor="middle" class="mono cmd-green">Closes #&lt;issue&gt;</text>
+
+  <!-- Subtle legend / tip footer -->
+  <text x="500" y="468" text-anchor="middle" class="sans footer-text">Stuck at any step? Ask in a comment on your issue or pull request — no question is too basic.</text>
+</svg>
