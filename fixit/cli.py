@@ -367,6 +367,16 @@ def run_emi(args: argparse.Namespace) -> None:
     print(f"emi={emi}")
 
 
+def run_sip(args: argparse.Namespace) -> None:
+    """Print the invested amount, estimated value and gain for a SIP."""
+    result = finance.calculate_sip(args.amount, args.rate, args.years)
+    print(
+        f"invested={result['invested']:.2f} "
+        f"value={result['value']:.2f} "
+        f"gain={result['gain']:.2f}"
+    )
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
@@ -401,6 +411,7 @@ COMMAND_DESCRIPTIONS = {
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
     "emi": "calculate monthly loan EMI",
+    "sip": "estimate the value of a monthly investment (SIP)",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
     "list": "list every command with a short description",
@@ -515,6 +526,7 @@ COMMAND_TABLE = {
     "bytes": run_bytes,
     "interest": run_interest,
     "emi": run_emi,
+    "sip": run_sip,
     "discount": run_discount,
     "list": run_list,
     "about": run_about,
@@ -824,6 +836,21 @@ def build_parser() -> argparse.ArgumentParser:
     emi.add_argument(
         "--years", type=finite_float, required=True,
         help="loan duration in years"
+    )
+
+    sip = sub.add_parser("sip", help="estimate the value of a monthly investment (SIP)")
+    sip.add_argument("amount", type=finite_float, help="monthly investment amount")
+    sip.add_argument(
+        "--rate",
+        type=finite_float,
+        required=True,
+        help="expected annual return in percent",
+    )
+    sip.add_argument(
+        "--years",
+        type=finite_float,
+        required=True,
+        help="investment duration in years",
     )
 
     discount = sub.add_parser("discount", help="show the final price after a discount")

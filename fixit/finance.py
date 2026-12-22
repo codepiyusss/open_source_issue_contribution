@@ -89,3 +89,70 @@ def calculate_emi(
         raise ValueError("Error: result is too large to calculate")
 
     return round(emi, 2)
+
+
+def calculate_sip(
+    amount: float,
+    rate: float,
+    years: float,
+) -> dict:
+    """Estimate the value of a monthly investment (SIP).
+
+    Uses the annuity-due formula with monthly rate ``i = rate / 12 / 100``
+    and ``n = years * 12`` monthly contributions:
+    ``value = amount * ((1 + i) ** n - 1) / i * (1 + i)``.
+
+    Args:
+        amount: Monthly investment amount, which must not be negative.
+        rate: Expected annual return as a percent, which must not be negative.
+        years: Investment duration in years, which must not be negative.
+
+    Returns:
+        A dict with ``invested``, ``value``, and ``gain`` rounded to two
+        decimal places.
+
+    Raises:
+        ValueError: If any input is not a finite, non-negative number or the
+            result overflows.
+
+    Example:
+        calculate_sip(5000, 12, 10) returns
+        {"invested": 600000.0, "value": 1161695.38, "gain": 561695.38}.
+    """
+    for name, value in (
+        ("amount", amount),
+        ("rate", rate),
+        ("years", years),
+    ):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"Error: {name} must be a number, got {value!r}")
+        if not math.isfinite(value):
+            raise ValueError(f"Error: {name} must be finite, got {value!r}")
+        if value < 0:
+            raise ValueError(f"Error: {name} must not be negative")
+
+    months = years * 12
+    invested = float(amount * months)
+
+    if rate == 0 or months == 0:
+        total_value = invested
+    else:
+        monthly_rate = rate / 12 / 100
+        try:
+            factor = (1 + monthly_rate) ** months
+            total_value = amount * ((factor - 1) / monthly_rate) * (1 + monthly_rate)
+        except OverflowError:
+            raise ValueError("Error: result is too large to calculate") from None
+
+    if not math.isfinite(invested) or not math.isfinite(total_value):
+        raise ValueError("Error: result is too large to calculate")
+
+    invested_rounded = round(invested, 2)
+    value_rounded = round(total_value, 2)
+    gain_rounded = round(value_rounded - invested_rounded, 2)
+
+    return {
+        "invested": invested_rounded,
+        "value": value_rounded,
+        "gain": gain_rounded,
+    }
