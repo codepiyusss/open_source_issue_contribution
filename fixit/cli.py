@@ -42,6 +42,7 @@ from fixit import (
     strength,
     textutils,
     timestamps,
+    urls,
     wordcount,
     wordtools,
 )
@@ -373,6 +374,16 @@ def run_discount(args: argparse.Namespace) -> None:
     print(f"final={result['final']} saved={result['saved']}")
 
 
+def run_url_encode(args: argparse.Namespace) -> None:
+    """Print the text percent-encoded for use in a URL."""
+    print(urls.url_encode(args.text))
+
+
+def run_url_decode(args: argparse.Namespace) -> None:
+    """Print the text decoded from percent-encoding."""
+    print(urls.url_decode(args.text))
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -424,6 +435,8 @@ COMMAND_DESCRIPTIONS = {
     "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
+    "url-encode": "percent-encode text for use in a URL",
+    "url-decode": "decode percent-encoded text",
 }
 
 
@@ -520,6 +533,8 @@ COMMAND_TABLE = {
     "about": run_about,
     "doctor": run_doctor,
     "completion": run_completion,
+    "url-encode": run_url_encode,
+    "url-decode": run_url_decode,
 }
 
 def finite_float(value: str) -> float:
@@ -776,6 +791,16 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    url_encode_parser = sub.add_parser(
+        "url-encode", help="percent-encode text for use in a URL"
+    )
+    url_encode_parser.add_argument("text", help="text to encode")
+
+    url_decode_parser = sub.add_parser(
+        "url-decode", help="decode percent-encoded text"
+    )
+    url_decode_parser.add_argument("text", help="percent-encoded text to decode")
 
     tip = sub.add_parser("tip", help="split a bill with a tip between people")
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
