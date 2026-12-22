@@ -3,7 +3,7 @@
 import pytest
 
 from fixit.cli import main
-from fixit.finance import calculate_interest
+from fixit.finance import calculate_emi, calculate_interest
 
 
 def test_calculate_interest_simple_normal_input():
@@ -92,3 +92,39 @@ def test_cli_interest_missing_rate_is_usage_error(capsys):
 
     assert exc.value.code == 2
     assert "--rate" in capsys.readouterr().err
+
+
+def test_calculate_emi_normal_input():
+    assert calculate_emi(500000, 8.5, 5) == 10258.27
+
+
+def test_calculate_emi_zero_rate():
+    assert calculate_emi(120000, 0, 1) == 10000.0
+
+
+def test_calculate_emi_zero_years_raises_value_error():
+    with pytest.raises(ValueError):
+        calculate_emi(120000, 8.5, 0)
+
+
+def test_calculate_emi_negative_principal_raises_value_error():
+    with pytest.raises(ValueError):
+        calculate_emi(-1000, 8.5, 5)
+
+
+def test_cli_emi_normal_input(capsys):
+    result = main(
+        ["emi", "--principal", "500000", "--rate", "8.5", "--years", "5"]
+    )
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "emi=10258.27"
+
+
+def test_cli_emi_zero_rate(capsys):
+    result = main(
+        ["emi", "--principal", "120000", "--rate", "0", "--years", "1"]
+    )
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "emi=10000.0"
