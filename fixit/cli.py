@@ -6,6 +6,7 @@ import math
 import platform
 import sys
 import uuid
+from fixit import vowels
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Optional
@@ -136,6 +137,10 @@ def run_json(args: argparse.Namespace) -> None:
     except ValueError as e:
         raise ValueError(f"Error: invalid JSON - {e}")
 
+def run_vowels(args: argparse.Namespace) -> None:
+    vowel_count, consonant_count = vowels.count_vowels_consonants(args.text)
+
+    print(f"vowels={vowel_count} consonants={consonant_count}")
 
 def read_text_arg(text: str) -> str:
     """Resolve a text argument, reading from stdin when it is '-'."""
@@ -376,6 +381,7 @@ COMMAND_DESCRIPTIONS = {
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
+    "vowels": "count vowels and consonants in a text",
     "bytes": "show a byte count in a human-readable unit",
     "calendar": "print a calendar for a month",
     "case": "convert text between naming conventions",
@@ -468,6 +474,7 @@ COMMAND_TABLE = {
     "password": run_password,
     "percent": run_percent,
     "stats": run_stats,
+    "vowels": run_vowels,
     "strength": run_strength,
     "uuid": run_uuid,
     "json": run_json,
@@ -551,7 +558,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="enable verbose logging",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+    
+    vowels_parser = sub.add_parser(
+        "vowels",
+        help="count vowels and consonants in a text",
+    )
 
+    vowels_parser.add_argument(
+        "text",
+        type=str,
+        help="text to analyze",
+    )
+    
     wc = sub.add_parser("wc", help="count words, lines and characters")
     wc.add_argument("text", nargs="?")
     wc.add_argument("--file", type=Path, help="read text from a file")
