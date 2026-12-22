@@ -27,6 +27,7 @@ from fixit import (
     health,
     fizzbuzz,
     hashing,
+    htmltools,
     jsonfmt,
     lorem,
     morse,
@@ -373,6 +374,14 @@ def run_discount(args: argparse.Namespace) -> None:
     print(f"final={result['final']} saved={result['saved']}")
 
 
+def run_html_escape(args: argparse.Namespace) -> None:
+    """Print the text with HTML characters escaped (or unescaped with --unescape)."""
+    if args.unescape:
+        print(htmltools.html_unescape(args.text))
+    else:
+        print(htmltools.html_escape(args.text))
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -424,6 +433,7 @@ COMMAND_DESCRIPTIONS = {
     "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
+    "html-escape": "escape special HTML characters in text",
 }
 
 
@@ -520,6 +530,7 @@ COMMAND_TABLE = {
     "about": run_about,
     "doctor": run_doctor,
     "completion": run_completion,
+    "html-escape": run_html_escape,
 }
 
 def finite_float(value: str) -> float:
@@ -776,6 +787,14 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    html_escape_parser = sub.add_parser(
+        "html-escape", help="escape special HTML characters in text"
+    )
+    html_escape_parser.add_argument("text", help="text to escape")
+    html_escape_parser.add_argument(
+        "--unescape", action="store_true", help="convert HTML entities back to characters"
+    )
 
     tip = sub.add_parser("tip", help="split a bill with a tip between people")
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
