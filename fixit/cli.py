@@ -23,6 +23,7 @@ from fixit import (
     dates,
     dice,
     doctor,
+    durations,
     finance,
     health,
     fizzbuzz,
@@ -373,6 +374,11 @@ def run_discount(args: argparse.Namespace) -> None:
     print(f"final={result['final']} saved={result['saved']}")
 
 
+def run_duration(args: argparse.Namespace) -> None:
+    """Print a number of seconds as hours, minutes and seconds."""
+    print(durations.format_duration(args.seconds))
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -424,6 +430,7 @@ COMMAND_DESCRIPTIONS = {
     "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
+    "duration": "format seconds as hours, minutes and seconds",
 }
 
 
@@ -520,6 +527,7 @@ COMMAND_TABLE = {
     "about": run_about,
     "doctor": run_doctor,
     "completion": run_completion,
+    "duration": run_duration,
 }
 
 def finite_float(value: str) -> float:
@@ -776,6 +784,11 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    duration_parser = sub.add_parser(
+        "duration", help="format seconds as hours, minutes and seconds"
+    )
+    duration_parser.add_argument("seconds", type=int, help="number of seconds")
 
     tip = sub.add_parser("tip", help="split a bill with a tip between people")
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
