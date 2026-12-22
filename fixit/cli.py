@@ -33,6 +33,7 @@ from fixit import (
     numbers,
     password,
     percent,
+    playful,
     primes,
     roman,
     rot13,
@@ -373,6 +374,11 @@ def run_discount(args: argparse.Namespace) -> None:
     print(f"final={result['final']} saved={result['saved']}")
 
 
+def run_pig_latin(args: argparse.Namespace) -> None:
+    """Print the text translated to pig latin."""
+    print(playful.pig_latin(args.text))
+
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -424,6 +430,7 @@ COMMAND_DESCRIPTIONS = {
     "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
+    "pig-latin": "translate words to pig latin",
 }
 
 
@@ -520,6 +527,7 @@ COMMAND_TABLE = {
     "about": run_about,
     "doctor": run_doctor,
     "completion": run_completion,
+    "pig-latin": run_pig_latin,
 }
 
 def finite_float(value: str) -> float:
@@ -776,6 +784,9 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser = sub.add_parser("morse", help="Encode or decode Morse code")
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
+
+    pig_latin_parser = sub.add_parser("pig-latin", help="translate words to pig latin")
+    pig_latin_parser.add_argument("text", help="text to translate")
 
     tip = sub.add_parser("tip", help="split a bill with a tip between people")
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
