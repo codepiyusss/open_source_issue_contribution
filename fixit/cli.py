@@ -351,6 +351,12 @@ def run_interest(args: argparse.Namespace) -> None:
     print(f"interest={result['interest']} total={result['total']}")
 
 
+def run_emi(args: argparse.Namespace) -> None:
+    """Print the monthly loan EMI."""
+    emi = finance.calculate_emi(args.principal, args.rate, args.years)
+    print(f"emi={emi}")
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
@@ -382,6 +388,7 @@ COMMAND_DESCRIPTIONS = {
     "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
+    "emi": "calculate monthly loan EMI",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
     "list": "list every command with a short description",
@@ -493,6 +500,7 @@ COMMAND_TABLE = {
     "gst": run_gst,
     "bytes": run_bytes,
     "interest": run_interest,
+    "emi": run_emi,
     "discount": run_discount,
     "list": run_list,
     "about": run_about,
@@ -759,6 +767,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     interest.add_argument(
         "--compound", action="store_true", help="compound the interest yearly"
+    )
+
+    emi = sub.add_parser("emi", help="calculate monthly loan EMI")
+    emi.add_argument(
+        "--principal", type=finite_float, required=True, help="loan principal"
+    )
+    emi.add_argument(
+        "--rate", type=finite_float, required=True,
+        help="annual interest rate in percent"
+    )
+    emi.add_argument(
+        "--years", type=finite_float, required=True,
+        help="loan duration in years"
     )
 
     discount = sub.add_parser("discount", help="show the final price after a discount")

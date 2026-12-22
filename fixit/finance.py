@@ -50,3 +50,42 @@ def calculate_interest(
         raise ValueError("Error: result is too large to calculate")
 
     return {"interest": round(interest, 2), "total": round(total, 2)}
+
+
+def calculate_emi(
+    principal: float,
+    rate: float,
+    years: float,
+) -> float:
+    """Calculate monthly loan EMI, rounded to two decimal places."""
+    for name, value in (
+        ("principal", principal),
+        ("rate", rate),
+        ("years", years),
+    ):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"Error: {name} must be a number, got {value!r}")
+        if not math.isfinite(value):
+            raise ValueError(f"Error: {name} must be finite, got {value!r}")
+        if value < 0:
+            raise ValueError(f"Error: {name} must not be negative")
+
+    if years == 0:
+        raise ValueError("Error: years must be greater than zero")
+
+    months = years * 12
+
+    if rate == 0:
+        emi = principal / months
+    else:
+        monthly_rate = rate / 12 / 100
+        try:
+            factor = (1 + monthly_rate) ** months
+            emi = principal * monthly_rate * factor / (factor - 1)
+        except OverflowError:
+            raise ValueError("Error: result is too large to calculate") from None
+
+    if not math.isfinite(emi):
+        raise ValueError("Error: result is too large to calculate")
+
+    return round(emi, 2)
