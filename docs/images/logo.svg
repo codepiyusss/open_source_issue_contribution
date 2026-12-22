@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 274 100" width="274" height="100" role="img" aria-labelledby="fixit-logo-title fixit-logo-desc">
+  <title id="fixit-logo-title">fixit logo</title>
+  <desc id="fixit-logo-desc">Horizontal logo for fixit featuring a dark rounded badge with an emerald icon showing a terminal prompt chevron and a checkmark beside the fixit wordmark and CLI toolbox tagline.</desc>
+
+  <defs>
+    <linearGradient id="badge-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="icon-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .wordmark {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .tagline {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      fill: #94a3b8;
+    }
+  </style>
+
+  <!-- Outer badge (high contrast on both GitHub light & dark themes) -->
+  <rect x="3" y="3" width="268" height="94" rx="22" fill="url(#badge-bg)" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Icon mark tile -->
+  <rect x="16" y="16" width="68" height="68" rx="16" fill="url(#icon-bg)"/>
+
+  <!-- Terminal chevron (>) + checkmark (✓): "command run, issue fixed" -->
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="26,38 36,50 26,62"/>
+    <polyline points="48,51 56,60 73,39"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="104" y="57" class="wordmark">
+    <tspan fill="#f8fafc">fix</tspan><tspan fill="#34d399">it</tspan>
+  </text>
+
+  <!-- Subtle tagline -->
+  <text x="106" y="77" class="tagline">OPEN SOURCE CLI</text>
+</svg>
