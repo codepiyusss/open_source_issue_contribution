@@ -71,7 +71,7 @@ git push origin fix-short-description
 
 ## 6. Open a Pull Request
 
-Fill in the PR template and write `Closes #<issue-number>`. A maintainer will review it, usually within a few days.
+Fill in the PR template and write `Closes #<issue-number>`. Not sure what to write? See [Writing a Good Pull Request Description](docs/PR_DESCRIPTIONS.md). A maintainer will review it, usually within a few days.
 
 ## Frequently Asked Questions
 
