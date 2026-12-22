@@ -293,6 +293,11 @@ def run_age(args: argparse.Namespace) -> None:
     print(dates.age_in_years(args.birth))
 
 
+def run_weekday(args: argparse.Namespace) -> None:
+    """Print the day of the week for a date."""
+    print(dates.weekday(args.date))
+
+
 def run_timestamp(args: argparse.Namespace) -> None:
     """Print a Unix timestamp as a readable UTC date."""
     print(timestamps.format_timestamp(args.timestamp))
@@ -424,6 +429,7 @@ COMMAND_DESCRIPTIONS = {
     "unique": "remove repeated words, keeping the first occurrence",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
+    "weekday": "show which day of the week a date falls on",
 }
 
 
@@ -508,6 +514,7 @@ COMMAND_TABLE = {
     "hash": run_hash,
     "days-until": run_days_until,
     "age": run_age,
+    "weekday": run_weekday,
     "timestamp": run_timestamp,
     "morse": run_morse,
     "tip": run_tip,
@@ -767,6 +774,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     age_parser = sub.add_parser("age", help="calculate age from a birth date")
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
+
+    weekday_parser = sub.add_parser(
+        "weekday", help="show which day of the week a date falls on"
+    )
+    weekday_parser.add_argument("date", help="date in YYYY-MM-DD format")
 
     ts = sub.add_parser(
         "timestamp", help="convert a Unix timestamp to a readable UTC date"

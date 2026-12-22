@@ -57,3 +57,23 @@ def days_until(target_date: str, today: Optional[Union[date, str]] = None) -> in
     else:
         base = today
     return (target - base).days
+
+
+def weekday(date_str: str) -> str:
+    """Return the full English day name for a date in YYYY-MM-DD format.
+
+    Example:
+        weekday("2026-12-25") returns "Friday".
+
+    Raises:
+        ValueError: If the value is not a valid YYYY-MM-DD date.
+    """
+    if not isinstance(date_str, str) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_str) is None:
+        raise ValueError("date must use YYYY-MM-DD format")
+
+    try:
+        parsed = date.fromisoformat(date_str)
+    except ValueError as exc:
+        raise ValueError("date must be a valid YYYY-MM-DD date") from exc
+
+    return parsed.strftime("%A")
