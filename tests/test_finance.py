@@ -3,7 +3,7 @@
 import pytest
 
 from fixit.cli import main
-from fixit.finance import calculate_emi, calculate_interest
+from fixit.finance import calculate_emi, calculate_interest, calculate_sip
 
 
 def test_calculate_interest_simple_normal_input():
@@ -128,3 +128,99 @@ def test_cli_emi_zero_rate(capsys):
 
     assert result == 0
     assert capsys.readouterr().out.strip() == "emi=10000.0"
+
+
+def test_calculate_sip_normal_input():
+    assert calculate_sip(5000, 12, 10) == {
+        "invested": 600000.0,
+        "value": 1161695.38,
+        "gain": 561695.38,
+    }
+
+
+def test_calculate_sip_another_normal_input():
+    assert calculate_sip(1000, 10, 5) == {
+        "invested": 60000.0,
+        "value": 78082.38,
+        "gain": 18082.38,
+    }
+
+
+def test_calculate_sip_zero_rate():
+    assert calculate_sip(2500, 0, 3) == {
+        "invested": 90000.0,
+        "value": 90000.0,
+        "gain": 0.0,
+    }
+
+
+def test_calculate_sip_zero_years_and_amount():
+    assert calculate_sip(5000, 12, 0) == {
+        "invested": 0.0,
+        "value": 0.0,
+        "gain": 0.0,
+    }
+    assert calculate_sip(0, 12, 5) == {
+        "invested": 0.0,
+        "value": 0.0,
+        "gain": 0.0,
+    }
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        (-100, 12, 10),
+        (5000, -1, 10),
+        (5000, 12, -5),
+        ("5000", 12, 10),
+        (5000, None, 10),
+        (5000, 12, True),
+        (float("nan"), 12, 10),
+        (5000, float("inf"), 10),
+        (5000, 12, float("nan")),
+    ],
+)
+def test_calculate_sip_invalid_input_raises_value_error(args):
+    with pytest.raises(ValueError):
+        calculate_sip(*args)
+
+
+def test_calculate_sip_overflow_raises_value_error():
+    with pytest.raises(ValueError):
+        calculate_sip(5000, 1000, 1000)
+
+
+def test_cli_sip_normal_input(capsys):
+    result = main(["sip", "5000", "--rate", "12", "--years", "10"])
+
+    assert result == 0
+    assert (
+        capsys.readouterr().out.strip()
+        == "invested=600000.00 value=1161695.38 gain=561695.38"
+    )
+
+
+def test_cli_sip_zero_rate(capsys):
+    result = main(["sip", "2500", "--rate", "0", "--years", "3"])
+
+    assert result == 0
+    assert (
+        capsys.readouterr().out.strip()
+        == "invested=90000.00 value=90000.00 gain=0.00"
+    )
+
+
+def test_cli_sip_negative_amount_fails(capsys):
+    result = main(["sip", "-500", "--rate", "12", "--years", "10"])
+
+    assert result == 1
+    assert "must not be negative" in capsys.readouterr().err
+
+
+def test_cli_sip_missing_rate_is_usage_error(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["sip", "5000", "--years", "10"])
+
+    assert exc.value.code == 2
+    assert "--rate" in capsys.readouterr().err
