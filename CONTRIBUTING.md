@@ -4,6 +4,8 @@ Read this guide in [Hindi](CONTRIBUTING.hi.md).
 
 Thanks for helping! This guide walks you through your first pull request.
 
+Prefer learning by example? Follow [Tutorial: Fix a Bug from Start to Finish](docs/TUTORIAL_FIX_A_BUG.md).
+
 ## 1. Find an issue
 
 For guidance on how to review pull requests, please check our [Reviewing Guide](docs/REVIEWING.md).
