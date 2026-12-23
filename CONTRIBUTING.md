@@ -174,4 +174,4 @@ GitHub will automatically update your existing pull request with the new commits
 - Changing many unrelated files.
 - AI-generated bulk PRs with no understanding of the change.
 
-Questions? Ask in the issue thread. No question is too basic. 💚
+Questions? Ask in the issue thread. No question is too basic — see [Asking for Help](docs/ASKING_FOR_HELP.md) for what to include so you get a faster answer. 💚
