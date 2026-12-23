@@ -65,7 +65,7 @@ pytest
 
 ## 5. Commit and push
 
-Use a clear message:
+Use a clear message (see [Writing Good Commit Messages](docs/COMMIT_MESSAGES.md) for structure and examples):
 ```bash
 git commit -m "Fix: ignore extra spaces in count_words (closes #3)"
 git push origin fix-short-description
