@@ -22,9 +22,9 @@ from fixit import (
     dice,
     doctor,
     finance,
-    health,
     fizzbuzz,
     hashing,
+    health,
     jsonfmt,
     lorem,
     morse,
@@ -43,7 +43,6 @@ from fixit import (
     wordcount,
     wordtools,
 )
-
 from fixit.completion import bash_completion_script
 from fixit.dates import days_until
 
@@ -398,6 +397,7 @@ COMMAND_DESCRIPTIONS = {
     "timestamp": "convert a Unix timestamp to a readable UTC date",
     "top-words": "show the most frequent words",
     "unique": "remove repeated words, keeping the first occurrence",
+    "reading-time": "estimate how long text takes to read",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
 }
@@ -435,6 +435,12 @@ def run_doctor(args: argparse.Namespace) -> None:
         print(line)
 
 
+def run_reading_time(args: argparse.Namespace) -> None:
+    """Print the estimated reading time for text."""
+    minutes = wordtools.reading_time(args.text, args.wpm)
+    print(f"{minutes} min read")
+
+
 def run_completion(args: argparse.Namespace) -> None:
     """Print a shell completion script listing every fixit command."""
     subparsers = next(
@@ -463,6 +469,7 @@ COMMAND_TABLE = {
     "top-words": run_top_words,
     "sort-words": run_sort_words,
     "unique": run_unique,
+    "reading-time": run_reading_time,
     "roman": run_roman,
     "calendar": run_calendar,
     "color": run_color,
@@ -626,6 +633,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     uq = sub.add_parser("unique", help="remove repeated words, keeping the first occurrence")
     uq.add_argument("text")
+
+    rt = sub.add_parser("reading-time", help="estimate how long text takes to read")
+    rt.add_argument("text")
+    rt.add_argument(
+        "--wpm", type=int, default=200,
+        help="reading speed in words per minute (default: 200)",
+    )
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
