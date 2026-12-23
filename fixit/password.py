@@ -1,7 +1,12 @@
 import random
 import string
 
-def generate(length=8, use_digits=True, use_symbols=True, exclude_ambiguous=False):
+def generate(
+    length: int = 8,
+    use_digits: bool = True,
+    use_symbols: bool = True,
+    exclude_ambiguous: bool = False,
+) -> str:
     """Generate a password, optionally excluding visually ambiguous characters."""
     letter_pool = string.ascii_letters
     digit_pool = string.digits if use_digits else ""
