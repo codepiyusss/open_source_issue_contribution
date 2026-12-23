@@ -98,3 +98,19 @@ def character_frequencies(text: str) -> list[tuple[str, int]]:
     if not counts:
         raise ValueError("text must contain at least one letter or digit")
     return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+
+
+def reading_time(text: str, wpm: int = 200) -> int:
+    """Estimate the reading time in minutes for a piece of text."""
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")  # noqa: TRY004
+
+    if not isinstance(wpm, int) or isinstance(wpm, bool) or wpm <= 0:
+        raise ValueError("wpm must be a positive integer")
+
+    words = text.split()
+
+    if not words:
+        return 0
+
+    return max(1, (len(words) + wpm - 1) // wpm)
