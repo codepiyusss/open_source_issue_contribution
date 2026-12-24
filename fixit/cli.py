@@ -48,6 +48,7 @@ from fixit import (
     textutils,
     timestamps,
     urls,
+    validators,
     wordcount,
     wordtools,
 )
@@ -216,6 +217,12 @@ def run_roman(args: argparse.Namespace) -> None:
         print(roman.to_roman(number))
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
+
+
+def run_mobile(args: argparse.Namespace) -> None:
+    """Validate an Indian mobile number."""
+    validators.validate_mobile(args.number)
+    print("valid")
 
 
 def run_calendar(args: argparse.Namespace) -> None:
@@ -440,6 +447,7 @@ COMMAND_DESCRIPTIONS = {
     "list": "list every command with a short description",
     "lorem": "generate lorem ipsum text",
     "morse": "encode or decode Morse code",
+    "mobile": "validate an Indian mobile number",
     "palindrome": "check if text is a palindrome",
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
@@ -561,6 +569,7 @@ COMMAND_TABLE = {
     "age": run_age,
     "timestamp": run_timestamp,
     "morse": run_morse,
+    "mobile": run_mobile,
     "tip": run_tip,
     "gst": run_gst,
     "bytes": run_bytes,
@@ -740,6 +749,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
+
+    mobile = sub.add_parser("mobile", help="validate an Indian mobile number")
+    mobile.add_argument("number", type=str, help="Indian mobile number to validate")
 
     cal = sub.add_parser("calendar", help="print a calendar for a month")
     cal.add_argument("year", type=int, help="year (1-9999)")
