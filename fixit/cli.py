@@ -23,6 +23,7 @@ from fixit import (
     dates,
     dice,
     doctor,
+    durations,
     finance,
     fizzbuzz,
     hashing,
@@ -383,14 +384,9 @@ def run_discount(args: argparse.Namespace) -> None:
     print(f"final={result['final']} saved={result['saved']}")
 
 
-def run_url_encode(args: argparse.Namespace) -> None:
-    """Print the text percent-encoded for use in a URL."""
-    print(urls.url_encode(args.text))
-
-
-def run_url_decode(args: argparse.Namespace) -> None:
-    """Print the text decoded from percent-encoding."""
-    print(urls.url_decode(args.text))
+def run_duration(args: argparse.Namespace) -> None:
+    """Print a number of seconds as hours, minutes and seconds."""
+    print(durations.format_duration(args.seconds))
 
 
 COMMAND_DESCRIPTIONS = {
@@ -446,9 +442,7 @@ COMMAND_DESCRIPTIONS = {
     "reading-time": "estimate how long text takes to read",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
-    "url-encode": "percent-encode text for use in a URL",
-    "url-decode": "decode percent-encoded text",
-    "wrap": "wrap text to a specified width",
+    "duration": "format seconds as hours, minutes and seconds",
 }
 
 
@@ -558,9 +552,7 @@ COMMAND_TABLE = {
     "about": run_about,
     "doctor": run_doctor,
     "completion": run_completion,
-    "url-encode": run_url_encode,
-    "url-decode": run_url_decode,
-    "wrap": run_wrap,
+    "duration": run_duration,
 }
 
 def finite_float(value: str) -> float:
@@ -834,15 +826,10 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
 
-    url_encode_parser = sub.add_parser(
-        "url-encode", help="percent-encode text for use in a URL"
+    duration_parser = sub.add_parser(
+        "duration", help="format seconds as hours, minutes and seconds"
     )
-    url_encode_parser.add_argument("text", help="text to encode")
-
-    url_decode_parser = sub.add_parser(
-        "url-decode", help="decode percent-encoded text"
-    )
-    url_decode_parser.add_argument("text", help="percent-encoded text to decode")
+    duration_parser.add_argument("seconds", type=int, help="number of seconds")
 
     tip = sub.add_parser("tip", help="split a bill with a tip between people")
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
