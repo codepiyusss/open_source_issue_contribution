@@ -217,6 +217,11 @@ def run_calendar(args: argparse.Namespace) -> None:
     """Print a calendar for one month."""
     print(calendars.month_calendar(args.year, args.month), end="")
 
+def run_pascal(args):
+    rows = numbers.pascal_triangle(args.n)
+
+    for row in rows:
+        print(" ".join(map(str, row)))
 
 def run_color(args: argparse.Namespace) -> None:
     """Print the hex color as RGB, or the RGB triple as hex."""
@@ -477,6 +482,7 @@ COMMAND_TABLE = {
     "reverse": run_reverse,
     "slugify": run_slugify,
     "case": run_case,
+    "pascal": run_pascal,
     "char-freq": run_char_freq,
     "top-words": run_top_words,
     "sort-words": run_sort_words,
@@ -787,7 +793,18 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="treat the amount as already including GST",
     )
+    
+    pascal_parser = sub.add_parser(
+        "pascal",
+        help="Print the first N rows of Pascal's triangle",
+    )
 
+    pascal_parser.add_argument(
+        "n",
+        type=int,
+        help="Number of rows (1-30)",
+    )
+    
     sz = sub.add_parser("bytes", help="show a byte count in a human-readable unit")
     sz.add_argument("size", type=int, help="number of bytes")
 
