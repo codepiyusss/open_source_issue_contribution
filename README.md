@@ -22,6 +22,8 @@ You do not need to be a good programmer. You need to be willing to read, try and
 
 ## Make your first contribution
 
+![Contribution workflow diagram showing 7 steps from picking an issue to merging a pull request: 1. Pick an issue on GitHub and comment to get assigned, 2. Fork on GitHub and clone locally, 3. Create a new branch with git checkout -b, 4. Edit code and run pytest, 5. Commit your changes, 6. Push your branch to your fork, and 7. Open a pull request with Closes #issue, pass CI checks, and get merged.](docs/images/workflow.svg)
+
 1. **Choose an issue.** Browse the [good first issues](https://github.com/codepiyusss/open_source_issue_contribution/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). Comment `I'd like to work on this` and wait until a maintainer assigns it to you.
 2. **Fork and clone.** Click Fork (top right), then:
    ```bash

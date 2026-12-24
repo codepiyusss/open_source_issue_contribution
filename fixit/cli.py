@@ -462,12 +462,18 @@ COMMAND_DESCRIPTIONS = {
     "url-encode": "percent-encode text for use in a URL",
     "url-decode": "decode percent-encoded text",
     "rps": "play rock paper scissors against the computer",
+    "wrap": "wrap text to a specified width",
 }
 
 
 def run_sort_words(args: argparse.Namespace) -> None:
     """Print the words of the text in sorted order."""
     print(wordtools.sort_words(args.text, by_length=args.by_length, reverse=args.reverse))
+
+
+def run_wrap(args: argparse.Namespace) -> None:
+    """Print the text wrapped to the specified width."""
+    print(wordtools.wrap_text(args.text, width=args.width))
 
 
 def run_unique(args: argparse.Namespace) -> None:
@@ -569,6 +575,7 @@ COMMAND_TABLE = {
     "url-encode": run_url_encode,
     "url-decode": run_url_decode,
     "rps": run_rps,
+    "wrap": run_wrap,
 }
 
 def finite_float(value: str) -> float:
@@ -686,6 +693,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--by-length", action="store_true", help="sort by word length instead of alphabetically"
     )
     sw.add_argument("--reverse", action="store_true", help="reverse the sort order")
+
+    wr = sub.add_parser("wrap", help="wrap text to a specified width")
+    wr.add_argument("text", help="text to wrap")
+    wr.add_argument(
+        "--width",
+        type=int,
+        default=40,
+        help="maximum line width (default: 40)",
+    )
 
     sg = sub.add_parser("slugify", help="convert text into a URL-friendly slug")
     sg.add_argument("text")
