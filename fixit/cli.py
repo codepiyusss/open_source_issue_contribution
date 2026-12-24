@@ -4,12 +4,17 @@ import argparse
 import logging
 import math
 import platform
+import random
 import sys
 import uuid
-from fixit import vowels
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Optional
+
+from fixit import (
+    games,
+    vowels,
+)
 from fixit.numbers import fibonacci
 
 from fixit import (
@@ -249,6 +254,14 @@ def run_dice(args: argparse.Namespace) -> None:
     print(f"rolls: {' '.join(map(str, rolls))}  total: {total}")
 
 
+def run_rps(args: argparse.Namespace) -> None:
+    """Play rock paper scissors against the computer."""
+    computer_choice, result = games.play_rock_paper_scissors(
+        args.choice, random.Random()
+    )
+    print(f"You: {args.choice}, Computer: {computer_choice}. {result}")
+
+
 def run_bmi(args: argparse.Namespace) -> None:
     bmi = health.calculate_bmi(args.kg, args.cm)
 
@@ -448,6 +461,7 @@ COMMAND_DESCRIPTIONS = {
     "wc": "count words, lines and characters",
     "url-encode": "percent-encode text for use in a URL",
     "url-decode": "decode percent-encoded text",
+    "rps": "play rock paper scissors against the computer",
     "wrap": "wrap text to a specified width",
 }
 
@@ -560,6 +574,7 @@ COMMAND_TABLE = {
     "completion": run_completion,
     "url-encode": run_url_encode,
     "url-decode": run_url_decode,
+    "rps": run_rps,
     "wrap": run_wrap,
 }
 
@@ -772,6 +787,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     dice_parser = sub.add_parser("dice", help="roll dice using NdM notation")
     dice_parser.add_argument("notation", help="dice notation, such as 2d6")
+
+    rps_parser = sub.add_parser(
+        "rps", help="play rock paper scissors against the computer"
+    )
+    rps_parser.add_argument(
+        "choice",
+        choices=games.CHOICES,
+        help="your choice: rock, paper, or scissors",
+    )
 
     bmi = sub.add_parser("bmi", help="calculate Body Mass Index")
     bmi.add_argument("--kg", type=finite_float, required=True, help="weight in kilograms")
