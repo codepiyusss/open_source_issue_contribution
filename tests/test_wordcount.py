@@ -71,3 +71,11 @@ def test_count_lines_trailing_crlf():
 def test_count_lines_mixed_line_endings():
     """Count lines with mixed Unix and Windows endings."""
     assert count_lines("a\nb\r\nc") == 3
+
+
+
+def test_count_words_one_million_words():
+    """Check that count_words can count one million words."""
+    text = ("word " * 1_000_000).strip()
+
+    assert count_words(text) == 1_000_000
