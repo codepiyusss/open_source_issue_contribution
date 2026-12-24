@@ -24,9 +24,9 @@ from fixit import (
     dice,
     doctor,
     finance,
-    health,
     fizzbuzz,
     hashing,
+    health,
     jsonfmt,
     lorem,
     morse,
@@ -42,10 +42,10 @@ from fixit import (
     strength,
     textutils,
     timestamps,
+    urls,
     wordcount,
     wordtools,
 )
-
 from fixit.completion import bash_completion_script
 from fixit.dates import days_until
 
@@ -367,10 +367,30 @@ def run_emi(args: argparse.Namespace) -> None:
     print(f"emi={emi}")
 
 
+def run_sip(args: argparse.Namespace) -> None:
+    """Print the invested amount, estimated value and gain for a SIP."""
+    result = finance.calculate_sip(args.amount, args.rate, args.years)
+    print(
+        f"invested={result['invested']:.2f} "
+        f"value={result['value']:.2f} "
+        f"gain={result['gain']:.2f}"
+    )
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
     print(f"final={result['final']} saved={result['saved']}")
+
+
+def run_url_encode(args: argparse.Namespace) -> None:
+    """Print the text percent-encoded for use in a URL."""
+    print(urls.url_encode(args.text))
+
+
+def run_url_decode(args: argparse.Namespace) -> None:
+    """Print the text decoded from percent-encoding."""
+    print(urls.url_decode(args.text))
 
 
 COMMAND_DESCRIPTIONS = {
@@ -401,6 +421,7 @@ COMMAND_DESCRIPTIONS = {
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
     "emi": "calculate monthly loan EMI",
+    "sip": "estimate the value of a monthly investment (SIP)",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
     "list": "list every command with a short description",
@@ -422,8 +443,11 @@ COMMAND_DESCRIPTIONS = {
     "timestamp": "convert a Unix timestamp to a readable UTC date",
     "top-words": "show the most frequent words",
     "unique": "remove repeated words, keeping the first occurrence",
+    "reading-time": "estimate how long text takes to read",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
+    "url-encode": "percent-encode text for use in a URL",
+    "url-decode": "decode percent-encoded text",
 }
 
 
@@ -459,6 +483,12 @@ def run_doctor(args: argparse.Namespace) -> None:
         print(line)
 
 
+def run_reading_time(args: argparse.Namespace) -> None:
+    """Print the estimated reading time for text."""
+    minutes = wordtools.reading_time(args.text, args.wpm)
+    print(f"{minutes} min read")
+
+
 def run_completion(args: argparse.Namespace) -> None:
     """Print a shell completion script listing every fixit command."""
     subparsers = next(
@@ -488,6 +518,7 @@ COMMAND_TABLE = {
     "top-words": run_top_words,
     "sort-words": run_sort_words,
     "unique": run_unique,
+    "reading-time": run_reading_time,
     "roman": run_roman,
     "calendar": run_calendar,
     "color": run_color,
@@ -515,11 +546,14 @@ COMMAND_TABLE = {
     "bytes": run_bytes,
     "interest": run_interest,
     "emi": run_emi,
+    "sip": run_sip,
     "discount": run_discount,
     "list": run_list,
     "about": run_about,
     "doctor": run_doctor,
     "completion": run_completion,
+    "url-encode": run_url_encode,
+    "url-decode": run_url_decode,
 }
 
 def finite_float(value: str) -> float:
@@ -666,6 +700,13 @@ def build_parser() -> argparse.ArgumentParser:
     uq = sub.add_parser("unique", help="remove repeated words, keeping the first occurrence")
     uq.add_argument("text")
 
+    rt = sub.add_parser("reading-time", help="estimate how long text takes to read")
+    rt.add_argument("text")
+    rt.add_argument(
+        "--wpm", type=int, default=200,
+        help="reading speed in words per minute (default: 200)",
+    )
+
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
 
@@ -777,6 +818,16 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
 
+    url_encode_parser = sub.add_parser(
+        "url-encode", help="percent-encode text for use in a URL"
+    )
+    url_encode_parser.add_argument("text", help="text to encode")
+
+    url_decode_parser = sub.add_parser(
+        "url-decode", help="decode percent-encoded text"
+    )
+    url_decode_parser.add_argument("text", help="percent-encoded text to decode")
+
     tip = sub.add_parser("tip", help="split a bill with a tip between people")
     tip.add_argument("amount", type=finite_float, help="bill amount before tip")
     tip.add_argument("--percent", type=finite_float, default=10, help="tip percentage (default: 10)")
@@ -824,6 +875,21 @@ def build_parser() -> argparse.ArgumentParser:
     emi.add_argument(
         "--years", type=finite_float, required=True,
         help="loan duration in years"
+    )
+
+    sip = sub.add_parser("sip", help="estimate the value of a monthly investment (SIP)")
+    sip.add_argument("amount", type=finite_float, help="monthly investment amount")
+    sip.add_argument(
+        "--rate",
+        type=finite_float,
+        required=True,
+        help="expected annual return in percent",
+    )
+    sip.add_argument(
+        "--years",
+        type=finite_float,
+        required=True,
+        help="investment duration in years",
     )
 
     discount = sub.add_parser("discount", help="show the final price after a discount")

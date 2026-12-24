@@ -33,7 +33,7 @@ def is_anagram(first: str, second: str) -> bool:
         is_anagram("hello", "world") returns False.
     """
 
-    def letters(text: str) -> list:
+    def letters(text: str) -> list[str]:
         return sorted(ch for ch in text.lower() if not ch.isspace())
 
     return letters(first) == letters(second)

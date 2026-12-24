@@ -25,8 +25,21 @@ def test_version(capsys):
 
 
 def test_palindrome_command(capsys):
-    main(["palindrome", "level"])
-    assert capsys.readouterr().out.strip() == "True"
+    result = main(["palindrome", "level"])
+    assert result == 0
+    assert capsys.readouterr().out == "True\n"
+
+
+def test_palindrome_false_output_has_no_extra_whitespace(capsys):
+    result = main(["palindrome", "hello"])
+    assert result == 0
+    assert capsys.readouterr().out == "False\n"
+
+
+def test_reverse_command(capsys):
+    result = main(["reverse", "hello world"])
+    assert result == 0
+    assert capsys.readouterr().out == "world hello\n"
 
 @pytest.mark.parametrize(
     ("number", "expected"),
@@ -92,7 +105,7 @@ def test_palindrome_reads_stdin_when_text_is_dash(capsys, monkeypatch):
     result = main(["palindrome", "-"])
 
     assert result == 0
-    assert capsys.readouterr().out.strip() == "True"
+    assert capsys.readouterr().out == "True\n"
 
 
 def test_reverse_reads_stdin_when_text_is_dash(capsys, monkeypatch):
@@ -101,7 +114,7 @@ def test_reverse_reads_stdin_when_text_is_dash(capsys, monkeypatch):
     result = main(["reverse", "-"])
 
     assert result == 0
-    assert capsys.readouterr().out.strip() == "world hello"
+    assert capsys.readouterr().out == "world hello\n"
 
 
 def test_wc_lines_flag(capsys):
@@ -386,4 +399,18 @@ def test_version_flag_exits_with_code_zero(capsys):
 
     assert exc_info.value.code == 0
     assert "fixit" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["palindrome", "level"],
+        ["reverse", "a b"],
+        ["wc", "hello world"],
+        ["roman", "1994"],
+        ["prime", "29"],
+    ],
+)
+def test_successful_commands_return_exit_code_zero(args):
+    assert main(args) == 0
    

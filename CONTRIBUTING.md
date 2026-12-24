@@ -65,7 +65,7 @@ pytest
 
 ## 5. Commit and push
 
-Use a clear message:
+Use a clear message (see [Writing Good Commit Messages](docs/COMMIT_MESSAGES.md) for structure and examples):
 ```bash
 git commit -m "Fix: ignore extra spaces in count_words (closes #3)"
 git push origin fix-short-description
@@ -73,7 +73,7 @@ git push origin fix-short-description
 
 ## 6. Open a Pull Request
 
-Fill in the PR template and write `Closes #<issue-number>`. A maintainer will review it, usually within a few days.
+Fill in the PR template and write `Closes #<issue-number>`. Not sure what to write? See [Writing a Good Pull Request Description](docs/PR_DESCRIPTIONS.md). A maintainer will review it, usually within a few days.
 
 ## Frequently Asked Questions
 
@@ -174,4 +174,4 @@ GitHub will automatically update your existing pull request with the new commits
 - Changing many unrelated files.
 - AI-generated bulk PRs with no understanding of the change.
 
-Questions? Ask in the issue thread. No question is too basic. 💚
+Questions? Ask in the issue thread. No question is too basic — see [Asking for Help](docs/ASKING_FOR_HELP.md) for what to include so you get a faster answer. 💚

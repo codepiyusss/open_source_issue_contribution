@@ -1,3 +1,5 @@
+![fixit logo — terminal prompt and checkmark icon representing an open source CLI toolbox](docs/images/logo.svg)
+
 # open_source_issue_contribution
 
 [Español](README.es.md)
