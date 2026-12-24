@@ -5,6 +5,7 @@ from fixit.wordtools import (
     character_frequencies,
     remove_duplicate_words,
     sort_words,
+    wrap_text,
 )
 
 
@@ -132,3 +133,35 @@ def test_acronym_command_prints_result(capsys):
 
     assert main(["acronym", "portable network graphics"]) == 0
     assert capsys.readouterr().out == "PNG\n"
+
+
+def test_wrap_text_wraps_at_given_width():
+    assert wrap_text("This is a sentence that needs wrapping", width=15) == (
+        "This is a\nsentence that\nneeds wrapping"
+    )
+
+
+def test_wrap_text_uses_default_width():
+    text = "This is a short sentence."
+    assert wrap_text(text) == text
+
+
+def test_wrap_text_empty_string_returns_empty_string():
+    assert wrap_text("") == ""
+
+
+def test_wrap_text_rejects_width_below_five():
+    with pytest.raises(ValueError):
+        wrap_text("Hello world", width=4)
+
+
+def test_wrap_text_non_string_input_raises_value_error():
+    with pytest.raises(ValueError):
+        wrap_text(None)
+
+
+def test_wrap_command_prints_wrapped_result(capsys):
+    from fixit.cli import main
+
+    assert main(["wrap", "This is a sentence that needs wrapping", "--width", "15"]) == 0
+    assert capsys.readouterr().out == "This is a\nsentence that\nneeds wrapping\n"

@@ -25,9 +25,9 @@ from fixit import (
     doctor,
     durations,
     finance,
-    health,
     fizzbuzz,
     hashing,
+    health,
     jsonfmt,
     lorem,
     morse,
@@ -43,10 +43,10 @@ from fixit import (
     strength,
     textutils,
     timestamps,
+    urls,
     wordcount,
     wordtools,
 )
-
 from fixit.completion import bash_completion_script
 from fixit.dates import days_until
 
@@ -368,6 +368,16 @@ def run_emi(args: argparse.Namespace) -> None:
     print(f"emi={emi}")
 
 
+def run_sip(args: argparse.Namespace) -> None:
+    """Print the invested amount, estimated value and gain for a SIP."""
+    result = finance.calculate_sip(args.amount, args.rate, args.years)
+    print(
+        f"invested={result['invested']:.2f} "
+        f"value={result['value']:.2f} "
+        f"gain={result['gain']:.2f}"
+    )
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
@@ -407,6 +417,7 @@ COMMAND_DESCRIPTIONS = {
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
     "emi": "calculate monthly loan EMI",
+    "sip": "estimate the value of a monthly investment (SIP)",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
     "list": "list every command with a short description",
@@ -428,6 +439,7 @@ COMMAND_DESCRIPTIONS = {
     "timestamp": "convert a Unix timestamp to a readable UTC date",
     "top-words": "show the most frequent words",
     "unique": "remove repeated words, keeping the first occurrence",
+    "reading-time": "estimate how long text takes to read",
     "uuid": "generate UUIDs",
     "wc": "count words, lines and characters",
     "duration": "format seconds as hours, minutes and seconds",
@@ -437,6 +449,11 @@ COMMAND_DESCRIPTIONS = {
 def run_sort_words(args: argparse.Namespace) -> None:
     """Print the words of the text in sorted order."""
     print(wordtools.sort_words(args.text, by_length=args.by_length, reverse=args.reverse))
+
+
+def run_wrap(args: argparse.Namespace) -> None:
+    """Print the text wrapped to the specified width."""
+    print(wordtools.wrap_text(args.text, width=args.width))
 
 
 def run_unique(args: argparse.Namespace) -> None:
@@ -464,6 +481,12 @@ def run_doctor(args: argparse.Namespace) -> None:
     """Print checks for the Python version, package location and PATH."""
     for line in doctor.format_installation(doctor.check_installation()):
         print(line)
+
+
+def run_reading_time(args: argparse.Namespace) -> None:
+    """Print the estimated reading time for text."""
+    minutes = wordtools.reading_time(args.text, args.wpm)
+    print(f"{minutes} min read")
 
 
 def run_completion(args: argparse.Namespace) -> None:
@@ -495,6 +518,7 @@ COMMAND_TABLE = {
     "top-words": run_top_words,
     "sort-words": run_sort_words,
     "unique": run_unique,
+    "reading-time": run_reading_time,
     "roman": run_roman,
     "calendar": run_calendar,
     "color": run_color,
@@ -522,6 +546,7 @@ COMMAND_TABLE = {
     "bytes": run_bytes,
     "interest": run_interest,
     "emi": run_emi,
+    "sip": run_sip,
     "discount": run_discount,
     "list": run_list,
     "about": run_about,
@@ -646,6 +671,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sw.add_argument("--reverse", action="store_true", help="reverse the sort order")
 
+    wr = sub.add_parser("wrap", help="wrap text to a specified width")
+    wr.add_argument("text", help="text to wrap")
+    wr.add_argument(
+        "--width",
+        type=int,
+        default=40,
+        help="maximum line width (default: 40)",
+    )
+
     sg = sub.add_parser("slugify", help="convert text into a URL-friendly slug")
     sg.add_argument("text")
 
@@ -673,6 +707,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     uq = sub.add_parser("unique", help="remove repeated words, keeping the first occurrence")
     uq.add_argument("text")
+
+    rt = sub.add_parser("reading-time", help="estimate how long text takes to read")
+    rt.add_argument("text")
+    rt.add_argument(
+        "--wpm", type=int, default=200,
+        help="reading speed in words per minute (default: 200)",
+    )
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
@@ -837,6 +878,21 @@ def build_parser() -> argparse.ArgumentParser:
     emi.add_argument(
         "--years", type=finite_float, required=True,
         help="loan duration in years"
+    )
+
+    sip = sub.add_parser("sip", help="estimate the value of a monthly investment (SIP)")
+    sip.add_argument("amount", type=finite_float, help="monthly investment amount")
+    sip.add_argument(
+        "--rate",
+        type=finite_float,
+        required=True,
+        help="expected annual return in percent",
+    )
+    sip.add_argument(
+        "--years",
+        type=finite_float,
+        required=True,
+        help="investment duration in years",
     )
 
     discount = sub.add_parser("discount", help="show the final price after a discount")

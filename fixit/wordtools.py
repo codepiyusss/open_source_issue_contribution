@@ -1,5 +1,6 @@
 """Helpers for working with the words in a piece of text."""
 
+import textwrap
 from collections import Counter
 
 
@@ -98,3 +99,35 @@ def character_frequencies(text: str) -> list[tuple[str, int]]:
     if not counts:
         raise ValueError("text must contain at least one letter or digit")
     return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+
+
+def reading_time(text: str, wpm: int = 200) -> int:
+    """Estimate the reading time in minutes for a piece of text."""
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")  # noqa: TRY004
+
+    if not isinstance(wpm, int) or isinstance(wpm, bool) or wpm <= 0:
+        raise ValueError("wpm must be a positive integer")
+
+    words = text.split()
+
+    if not words:
+        return 0
+
+    return max(1, (len(words) + wpm - 1) // wpm)
+
+
+def wrap_text(text: str, width: int = 40) -> str:
+    """Wrap text so that each line fits within the specified width.
+
+    Raises:
+        ValueError: if text is not a string or width is less than 5
+        or is not an integer.
+    """
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")  # noqa: TRY004
+
+    if not isinstance(width, int) or isinstance(width, bool) or width < 5:
+        raise ValueError("width must be an integer of at least 5")
+
+    return textwrap.fill(text, width=width)

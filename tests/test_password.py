@@ -34,3 +34,13 @@ def test_password_length_too_short_raises_value_error():
     # 2 required types (letters, digits) -> minimum length is 2
     with pytest.raises(ValueError):
         generate(length=1, use_digits=True, use_symbols=False)
+
+
+def test_generate_returns_str():
+    assert isinstance(generate(length=16), str)
+
+
+def test_generated_passwords_are_not_all_equal():
+    passwords = {generate(length=16) for _ in range(50)}
+
+    assert len(passwords) > 1
