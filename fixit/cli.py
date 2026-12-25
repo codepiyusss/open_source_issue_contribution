@@ -22,6 +22,7 @@ from fixit import (
     bases,
     calendars,
     coin,
+    games,
     colorize,
     colors,
     convert,
@@ -45,6 +46,7 @@ from fixit import (
     sizes,
     stats,
     strength,
+    tables,
     textutils,
     timestamps,
     urls,
@@ -225,6 +227,11 @@ def run_mobile(args: argparse.Namespace) -> None:
     validators.validate_mobile(args.number)
     print("valid")
 
+def run_email_check(args: argparse.Namespace) -> None:
+    """Validate an email address."""
+    validators.validate_email(args.email)
+    print("valid")
+
 
 def run_calendar(args: argparse.Namespace) -> None:
     """Print a calendar for one month."""
@@ -261,6 +268,9 @@ def run_coin(args: argparse.Namespace) -> None:
     for result in coin.flip(args.count):
         print(result)
 
+def run_eightball(args: argparse.Namespace) -> None:
+    result = games.magic_8_ball(args.question)
+    print(result)
 
 def run_dice(args: argparse.Namespace) -> None:
     rolls, total = dice.roll_dice(args.notation)
@@ -420,6 +430,10 @@ def run_url_decode(args: argparse.Namespace) -> None:
 
 def run_indian_format(args:argparse.Namespace) -> None:
     print(formatting.indian_format(args.number))
+    
+def run_table(args: argparse.Namespace) -> None:
+    """Print a Celsius to Fahrenheit conversion table."""
+    print(tables.celsius_to_fahrenheit_table(args.start,args.end,args.step))
 
 
 COMMAND_DESCRIPTIONS = {
@@ -436,6 +450,7 @@ COMMAND_DESCRIPTIONS = {
     "case": "convert text between naming conventions",
     "char-freq": "count how often each letter or digit appears",
     "coin": "flip a coin",
+    "eightball": "answer a yes/no question using a Magic 8-Ball",
     "completion": "print a shell completion script",
     "collatz": "print the Collatz sequence of a positive integer",
     "convert": "convert units",
@@ -449,6 +464,7 @@ COMMAND_DESCRIPTIONS = {
     "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
+    "email-check": "check the basic shape of an email address",
     "emi": "calculate monthly loan EMI",
     "sip": "estimate the value of a monthly investment (SIP)",
     "json": "pretty-print JSON",
@@ -472,6 +488,7 @@ COMMAND_DESCRIPTIONS = {
     "strength": "check the strength of a password",
     "timestamp": "convert a Unix timestamp to a readable UTC date",
     "top-words": "show the most frequent words",
+    "temp-table": "print a Celsius to Fahrenheit conversion table",
     "unique": "remove repeated words, keeping the first occurrence",
     "reading-time": "estimate how long text takes to read",
     "uuid": "generate UUIDs",
@@ -567,6 +584,7 @@ COMMAND_TABLE = {
     "prime": run_prime,
     "lorem": run_lorem,
     "coin": run_coin,
+    "eightball": run_eightball,
     "dice": run_dice,
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
@@ -581,6 +599,7 @@ COMMAND_TABLE = {
     "timestamp": run_timestamp,
     "morse": run_morse,
     "mobile": run_mobile,
+    "email-check": run_email_check,
     "tip": run_tip,
     "gst": run_gst,
     "bytes": run_bytes,
@@ -596,7 +615,8 @@ COMMAND_TABLE = {
     "url-decode": run_url_decode,
     "rps": run_rps,
     "wrap": run_wrap,
-    "indian-format":run_indian_format
+    "indian-format":run_indian_format,
+    "temp-table": run_table,
 }
 
 def finite_float(value: str) -> float:
@@ -635,7 +655,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="enable verbose logging",
     )
     sub = parser.add_subparsers(dest="command", required=True)
-    
+
     vowels_parser = sub.add_parser(
         "vowels",
         help="count vowels and consonants in a text",
@@ -646,7 +666,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=str,
         help="text to analyze",
     )
-    
+
     wc = sub.add_parser("wc", help="count words, lines and characters")
     wc.add_argument("text", nargs="?")
     wc.add_argument("--file", type=Path, help="read text from a file")
@@ -764,6 +784,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     mobile = sub.add_parser("mobile", help="validate an Indian mobile number")
     mobile.add_argument("number", type=str, help="Indian mobile number to validate")
+    
+    email_parser = sub.add_parser(
+    "email-check",
+    help="check the basic shape of an email address",
+)
+    email_parser.add_argument(
+    "email",
+    type=str,
+    help="email address to validate",
+)
 
     cal = sub.add_parser("calendar", help="print a calendar for a month")
     cal.add_argument("year", type=int, help="year (1-9999)")
@@ -783,8 +813,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
-    
-    
+
+
     digit_sum_parser = sub.add_parser(
         "digit-sum",
         help="add up the digits of a number",
@@ -808,6 +838,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     cn = sub.add_parser("coin", help="flip a coin")
     cn.add_argument("--count", type=int, default=1, help="number of flips (default: 1)")
+    
+    eb = sub.add_parser("eightball", help="answer a yes/no question")
+    eb.add_argument("question", help="the question to ask")
 
     dice_parser = sub.add_parser("dice", help="roll dice using NdM notation")
     dice_parser.add_argument("notation", help="dice notation, such as 2d6")
@@ -897,6 +930,11 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("--percent", type=finite_float, default=10, help="tip percentage (default: 10)")
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
 
+    table = sub.add_parser("temp-table", help="convert Celsius to Fahrenheit")
+    table.add_argument("start", type=finite_float)
+    table.add_argument("end", type=finite_float)
+    table.add_argument("--step", type=int, default=1)
+
     gst = sub.add_parser("gst", help="calculate GST on an amount")
     gst.add_argument("amount", type=finite_float, help="amount to calculate GST on")
     gst.add_argument(
@@ -910,7 +948,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="treat the amount as already including GST",
     )
-    
+
     pascal_parser = sub.add_parser(
         "pascal",
         help="Print the first N rows of Pascal's triangle",
@@ -921,7 +959,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         help="Number of rows (1-30)",
     )
-    
+
     sz = sub.add_parser("bytes", help="show a byte count in a human-readable unit")
     sz.add_argument("size", type=int, help="number of bytes")
 

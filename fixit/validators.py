@@ -36,3 +36,36 @@ def validate_mobile(number: str) -> bool:
         raise ValueError("invalid Indian mobile number")
 
     return True
+
+
+def validate_email(email: str) -> bool:
+    """Perform a simple email check, not a full standard check.
+
+    Args:
+        email: The email address to validate.
+
+    Returns:
+        True when the email has the required basic structure.
+
+    Raises:
+        ValueError: If the email does not meet the basic requirements.
+    """
+    if email.count("@") != 1:
+        raise ValueError("email must contain exactly one @")
+
+    local, domain = email.split("@")
+
+    if not local:
+        raise ValueError("email must have a non-empty part before @")
+
+    if "." not in domain:
+        raise ValueError("email domain must contain at least one dot")
+
+    if " " in email:
+        raise ValueError("email must not contain spaces")
+
+    if ".." in email:
+        raise ValueError("email must not contain consecutive dots")
+
+    return True
+
