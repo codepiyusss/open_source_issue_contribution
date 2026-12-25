@@ -436,6 +436,7 @@ def run_table(args: argparse.Namespace) -> None:
     print(tables.celsius_to_fahrenheit_table(args.start,args.end,args.step))
 
 
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -617,6 +618,7 @@ COMMAND_TABLE = {
     "wrap": run_wrap,
     "indian-format":run_indian_format,
     "temp-table": run_table,
+    "indian-format":run_indian_format
 }
 
 def finite_float(value: str) -> float:
