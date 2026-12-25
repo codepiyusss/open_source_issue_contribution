@@ -13,6 +13,7 @@ from typing import Optional
 
 from fixit import (
     games,
+    tables,
     vowels,
 )
 from fixit.numbers import fibonacci
@@ -293,6 +294,10 @@ def run_fizzbuzz(args: argparse.Namespace) -> None:
     for item in fizzbuzz.fizzbuzz(args.n):
         print(item)
 
+def run_times_table(args: argparse.Namespace) -> None:
+    """Print a multiplication table."""
+    for item in tables.multiplication_table(args.number, args.up_to):
+        print(item)
 
 def run_base(args: argparse.Namespace) -> None:
     """Print a number in binary, octal and hexadecimal."""
@@ -439,6 +444,7 @@ COMMAND_DESCRIPTIONS = {
     "dice": "roll dice using NdM notation",
     "doctor": "check that fixit is installed correctly",
     "fizzbuzz": "print FizzBuzz sequence up to n",
+    "times-table": "print a multiplication table",
     "gcd": "greatest common divisor and least common multiple of two numbers",
     "digit-sum": "add up the digits of a non-negative integer",
     "gst": "calculate GST on an amount",
@@ -565,6 +571,7 @@ COMMAND_TABLE = {
     "dice": run_dice,
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
+    "times-table": run_times_table,
     "gcd": run_gcd,
     "digit-sum": run_digit_sum,
     "collatz": run_collatz,
@@ -821,7 +828,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     fb = sub.add_parser("fizzbuzz", help="print FizzBuzz sequence up to n")
     fb.add_argument("n", type=int, help="upper limit (must be at least 1)")
-
+    tt = sub.add_parser("times-table", help="print a multiplication table")
+    tt.add_argument("number", type=int, help="number to multiply")
+    tt.add_argument(
+    "--up-to",
+    type=int,
+    default=10,
+    help="last multiplier (default: 10; must be 1-100)",
+   )
     gcd_parser = sub.add_parser(
         "gcd", help="greatest common divisor and least common multiple of two numbers"
     )
