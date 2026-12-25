@@ -219,6 +219,10 @@ def run_roman(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
 
+def run_html_escape(args: argparse.Namespace) -> None:
+    """Escape or unescape HTML text."""
+    print(htmltools.html_escape(args.text, unescape=args.unescape))
+
 def run_mobile(args: argparse.Namespace) -> None:
     """Validate an Indian mobile number."""
     validators.validate_mobile(args.number)
