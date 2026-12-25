@@ -22,6 +22,7 @@ from fixit import (
     bases,
     calendars,
     coin,
+    games,
     colorize,
     colors,
     convert,
@@ -266,6 +267,9 @@ def run_coin(args: argparse.Namespace) -> None:
     for result in coin.flip(args.count):
         print(result)
 
+def run_eightball(args: argparse.Namespace) -> None:
+    result = games.magic_8_ball(args.question)
+    print(result)
 
 def run_dice(args: argparse.Namespace) -> None:
     rolls, total = dice.roll_dice(args.notation)
@@ -442,6 +446,7 @@ COMMAND_DESCRIPTIONS = {
     "case": "convert text between naming conventions",
     "char-freq": "count how often each letter or digit appears",
     "coin": "flip a coin",
+    "eightball": "answer a yes/no question using a Magic 8-Ball",
     "completion": "print a shell completion script",
     "collatz": "print the Collatz sequence of a positive integer",
     "convert": "convert units",
@@ -574,6 +579,7 @@ COMMAND_TABLE = {
     "prime": run_prime,
     "lorem": run_lorem,
     "coin": run_coin,
+    "eightball": run_eightball,
     "dice": run_dice,
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
@@ -826,6 +832,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     cn = sub.add_parser("coin", help="flip a coin")
     cn.add_argument("--count", type=int, default=1, help="number of flips (default: 1)")
+    
+    eb = sub.add_parser("eightball", help="answer a yes/no question")
+    eb.add_argument("question", help="the question to ask")
 
     dice_parser = sub.add_parser("dice", help="roll dice using NdM notation")
     dice_parser.add_argument("notation", help="dice notation, such as 2d6")
