@@ -618,7 +618,6 @@ COMMAND_TABLE = {
     "wrap": run_wrap,
     "indian-format":run_indian_format,
     "temp-table": run_table,
-    "indian-format":run_indian_format
 }
 
 def finite_float(value: str) -> float:
