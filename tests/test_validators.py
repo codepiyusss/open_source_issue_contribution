@@ -64,3 +64,41 @@ def test_mobile_command_invalid(capsys):
     captured = capsys.readouterr()
     assert captured.out == ""
     assert "invalid Indian mobile number" in captured.err
+
+
+@pytest.mark.parametrize(
+    "email",
+    [
+        "name@example.com",
+        "user@gmail.com",
+        "hello.world@university.edu",
+    ],
+)
+def test_validate_email_valid(email):
+    assert validators.validate_email(email) is True
+
+
+@pytest.mark.parametrize(
+    "email",
+    [
+        "@example.com",
+        "nameexample.com",
+        "name@@example.com",
+        "name @example.com",
+        "name@example..com",
+    ],
+)
+def test_validate_email_invalid(email):
+    with pytest.raises(ValueError):
+        validators.validate_email(email)
+
+def test_email_check_command_valid(capsys):
+    assert cli.main(["email-check", "name@example.com"]) == 0
+    assert capsys.readouterr().out == "valid\n"
+
+
+def test_email_check_command_invalid(capsys):
+    assert cli.main(["email-check", "@example.com"]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "email" in captured.err
