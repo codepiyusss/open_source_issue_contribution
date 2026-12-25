@@ -19,4 +19,4 @@ def celsius_to_fahrenheit_table (Cstart:float,Cend:float,step:int) -> str:
             result.append(f"{current}C = {F:.2f}F")
             current -= step
 
-    return "\n".join(result)
+    return " , ".join(result)
