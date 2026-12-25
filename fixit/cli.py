@@ -224,6 +224,11 @@ def run_mobile(args: argparse.Namespace) -> None:
     validators.validate_mobile(args.number)
     print("valid")
 
+def run_email_check(args: argparse.Namespace) -> None:
+    """Validate an email address."""
+    validators.validate_email(args.email)
+    print("valid")
+
 
 def run_calendar(args: argparse.Namespace) -> None:
     """Print a calendar for one month."""
@@ -445,6 +450,7 @@ COMMAND_DESCRIPTIONS = {
     "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
+    "email-check": "check the basic shape of an email address",
     "emi": "calculate monthly loan EMI",
     "sip": "estimate the value of a monthly investment (SIP)",
     "json": "pretty-print JSON",
@@ -576,6 +582,7 @@ COMMAND_TABLE = {
     "timestamp": run_timestamp,
     "morse": run_morse,
     "mobile": run_mobile,
+    "email-check": run_email_check,
     "tip": run_tip,
     "gst": run_gst,
     "bytes": run_bytes,
@@ -758,6 +765,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     mobile = sub.add_parser("mobile", help="validate an Indian mobile number")
     mobile.add_argument("number", type=str, help="Indian mobile number to validate")
+    
+    email_parser = sub.add_parser(
+    "email-check",
+    help="check the basic shape of an email address",
+)
+    email_parser.add_argument(
+    "email",
+    type=str,
+    help="email address to validate",
+)
 
     cal = sub.add_parser("calendar", help="print a calendar for a month")
     cal.add_argument("year", type=int, help="year (1-9999)")
