@@ -45,6 +45,7 @@ from fixit import (
     sizes,
     stats,
     strength,
+    tables,
     textutils,
     timestamps,
     urls,
@@ -223,6 +224,11 @@ def run_roman(args: argparse.Namespace) -> None:
 def run_mobile(args: argparse.Namespace) -> None:
     """Validate an Indian mobile number."""
     validators.validate_mobile(args.number)
+    print("valid")
+
+def run_email_check(args: argparse.Namespace) -> None:
+    """Validate an email address."""
+    validators.validate_email(args.email)
     print("valid")
 
 
@@ -422,6 +428,7 @@ def run_indian_format(args:argparse.Namespace) -> None:
     print(formatting.indian_format(args.number))
 
 
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -449,6 +456,7 @@ COMMAND_DESCRIPTIONS = {
     "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
+    "email-check": "check the basic shape of an email address",
     "emi": "calculate monthly loan EMI",
     "sip": "estimate the value of a monthly investment (SIP)",
     "json": "pretty-print JSON",
@@ -472,6 +480,7 @@ COMMAND_DESCRIPTIONS = {
     "strength": "check the strength of a password",
     "timestamp": "convert a Unix timestamp to a readable UTC date",
     "top-words": "show the most frequent words",
+    "temp-table": "print a Celsius to Fahrenheit conversion table",
     "unique": "remove repeated words, keeping the first occurrence",
     "reading-time": "estimate how long text takes to read",
     "uuid": "generate UUIDs",
@@ -581,6 +590,7 @@ COMMAND_TABLE = {
     "timestamp": run_timestamp,
     "morse": run_morse,
     "mobile": run_mobile,
+    "email-check": run_email_check,
     "tip": run_tip,
     "gst": run_gst,
     "bytes": run_bytes,
@@ -635,7 +645,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="enable verbose logging",
     )
     sub = parser.add_subparsers(dest="command", required=True)
-    
+
     vowels_parser = sub.add_parser(
         "vowels",
         help="count vowels and consonants in a text",
@@ -646,7 +656,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=str,
         help="text to analyze",
     )
-    
+
     wc = sub.add_parser("wc", help="count words, lines and characters")
     wc.add_argument("text", nargs="?")
     wc.add_argument("--file", type=Path, help="read text from a file")
@@ -764,6 +774,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     mobile = sub.add_parser("mobile", help="validate an Indian mobile number")
     mobile.add_argument("number", type=str, help="Indian mobile number to validate")
+    
+    email_parser = sub.add_parser(
+    "email-check",
+    help="check the basic shape of an email address",
+)
+    email_parser.add_argument(
+    "email",
+    type=str,
+    help="email address to validate",
+)
 
     cal = sub.add_parser("calendar", help="print a calendar for a month")
     cal.add_argument("year", type=int, help="year (1-9999)")
@@ -783,8 +803,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
-    
-    
+
+
     digit_sum_parser = sub.add_parser(
         "digit-sum",
         help="add up the digits of a number",
@@ -897,6 +917,11 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("--percent", type=finite_float, default=10, help="tip percentage (default: 10)")
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
 
+    table = sub.add_parser("temp-table", help="convert Celsius to Fahrenheit")
+    table.add_argument("start", type=finite_float)
+    table.add_argument("end", type=finite_float)
+    table.add_argument("--step", type=int, default=1)
+
     gst = sub.add_parser("gst", help="calculate GST on an amount")
     gst.add_argument("amount", type=finite_float, help="amount to calculate GST on")
     gst.add_argument(
@@ -910,7 +935,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="treat the amount as already including GST",
     )
-    
+
     pascal_parser = sub.add_parser(
         "pascal",
         help="Print the first N rows of Pascal's triangle",
@@ -921,7 +946,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         help="Number of rows (1-30)",
     )
-    
+
     sz = sub.add_parser("bytes", help="show a byte count in a human-readable unit")
     sz.add_argument("size", type=int, help="number of bytes")
 
