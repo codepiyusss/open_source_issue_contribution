@@ -32,6 +32,7 @@ from fixit import (
     fizzbuzz,
     hashing,
     health,
+    htmltools,
     jsonfmt,
     lorem,
     morse,
@@ -217,7 +218,6 @@ def run_roman(args: argparse.Namespace) -> None:
         print(roman.to_roman(number))
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
-
 
 def run_mobile(args: argparse.Namespace) -> None:
     """Validate an Indian mobile number."""
@@ -461,6 +461,7 @@ COMMAND_DESCRIPTIONS = {
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
+    "html-escape": "escape or unescape HTML special characters",
     "rot13": "shift every letter by 13 places",
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
@@ -554,6 +555,7 @@ COMMAND_TABLE = {
     "unique": run_unique,
     "reading-time": run_reading_time,
     "roman": run_roman,
+    "html-escape": run_html_escape,
     "calendar": run_calendar,
     "color": run_color,
     "rot13": run_rot13,
@@ -755,6 +757,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
+
+    html_parser = sub.add_parser(
+    "html-escape",
+    help="escape or unescape HTML special characters",
+    )
+    html_parser.add_argument("text", help="text to process")
+    html_parser.add_argument(
+    "--unescape",
+    action="store_true",
+    help="decode HTML entities instead of escaping",
+   )
 
     mobile = sub.add_parser("mobile", help="validate an Indian mobile number")
     mobile.add_argument("number", type=str, help="Indian mobile number to validate")
