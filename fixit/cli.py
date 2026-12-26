@@ -13,6 +13,7 @@ from typing import Optional
 
 from fixit import (
     games,
+    tables,
     vowels,
 )
 from fixit.numbers import fibonacci
@@ -33,6 +34,7 @@ from fixit import (
     fizzbuzz,
     hashing,
     health,
+    htmltools,
     jsonfmt,
     lorem,
     morse,
@@ -53,6 +55,7 @@ from fixit import (
     validators,
     wordcount,
     wordtools,
+    formatting
 )
 from fixit.completion import bash_completion_script
 from fixit.dates import days_until
@@ -220,6 +223,9 @@ def run_roman(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
 
+def run_html_escape(args: argparse.Namespace) -> None:
+    """Escape or unescape HTML text."""
+    print(htmltools.html_escape(args.text, unescape=args.unescape))
 
 def run_mobile(args: argparse.Namespace) -> None:
     """Validate an Indian mobile number."""
@@ -308,6 +314,10 @@ def run_fizzbuzz(args: argparse.Namespace) -> None:
     for item in fizzbuzz.fizzbuzz(args.n):
         print(item)
 
+def run_times_table(args: argparse.Namespace) -> None:
+    """Print a multiplication table."""
+    for item in tables.multiplication_table(args.number, args.up_to):
+        print(item)
 
 def run_base(args: argparse.Namespace) -> None:
     """Print a number in binary, octal and hexadecimal."""
@@ -432,9 +442,13 @@ def run_url_decode(args: argparse.Namespace) -> None:
     """Print the text decoded from percent-encoding."""
     print(urls.url_decode(args.text))
 
+def run_indian_format(args:argparse.Namespace) -> None:
+    print(formatting.indian_format(args.number))
+    
 def run_table(args: argparse.Namespace) -> None:
     """Print a Celsius to Fahrenheit conversion table."""
     print(tables.celsius_to_fahrenheit_table(args.start,args.end,args.step))
+
 
 
 COMMAND_DESCRIPTIONS = {
@@ -459,6 +473,7 @@ COMMAND_DESCRIPTIONS = {
     "dice": "roll dice using NdM notation",
     "doctor": "check that fixit is installed correctly",
     "fizzbuzz": "print FizzBuzz sequence up to n",
+    "times-table": "print a multiplication table",
     "gcd": "greatest common divisor and least common multiple of two numbers",
     "digit-sum": "add up the digits of a non-negative integer",
     "gst": "calculate GST on an amount",
@@ -482,6 +497,7 @@ COMMAND_DESCRIPTIONS = {
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
+    "html-escape": "escape or unescape HTML special characters",
     "rot13": "shift every letter by 13 places",
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
@@ -499,6 +515,7 @@ COMMAND_DESCRIPTIONS = {
     "rps": "play rock paper scissors against the computer",
     "wrap": "wrap text to a specified width",
     "isbn": "validate an ISBN-13 number",
+    "indian-format":"format a number using the Indian numbering system"
 }
 
 
@@ -577,6 +594,7 @@ COMMAND_TABLE = {
     "unique": run_unique,
     "reading-time": run_reading_time,
     "roman": run_roman,
+    "html-escape": run_html_escape,
     "calendar": run_calendar,
     "color": run_color,
     "rot13": run_rot13,
@@ -589,6 +607,7 @@ COMMAND_TABLE = {
     "dice": run_dice,
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
+    "times-table": run_times_table,
     "gcd": run_gcd,
     "digit-sum": run_digit_sum,
     "collatz": run_collatz,
@@ -616,6 +635,7 @@ COMMAND_TABLE = {
     "url-decode": run_url_decode,
     "rps": run_rps,
     "wrap": run_wrap,
+    "indian-format":run_indian_format,
     "temp-table": run_table,
     "isbn": run_isbn,
 }
@@ -783,6 +803,17 @@ def build_parser() -> argparse.ArgumentParser:
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
 
+    html_parser = sub.add_parser(
+    "html-escape",
+    help="escape or unescape HTML special characters",
+    )
+    html_parser.add_argument("text", help="text to process")
+    html_parser.add_argument(
+    "--unescape",
+    action="store_true",
+    help="decode HTML entities instead of escaping",
+   )
+
     mobile = sub.add_parser("mobile", help="validate an Indian mobile number")
     mobile.add_argument("number", type=str, help="Indian mobile number to validate")
 
@@ -864,7 +895,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     fb = sub.add_parser("fizzbuzz", help="print FizzBuzz sequence up to n")
     fb.add_argument("n", type=int, help="upper limit (must be at least 1)")
-
+    tt = sub.add_parser("times-table", help="print a multiplication table")
+    tt.add_argument("number", type=int, help="number to multiply")
+    tt.add_argument(
+    "--up-to",
+    type=int,
+    default=10,
+    help="last multiplier (default: 10; must be 1-100)",
+   )
     gcd_parser = sub.add_parser(
         "gcd", help="greatest common divisor and least common multiple of two numbers"
     )
@@ -1026,6 +1064,8 @@ def build_parser() -> argparse.ArgumentParser:
     comp = sub.add_parser("completion", help="print a shell completion script")
     comp.add_argument("shell", choices=["bash"], help="shell to generate a script for")
 
+    indian_parser = sub.add_parser("indian-format",help="format a number using the Indian numbering system")
+    indian_parser.add_argument("number",type=int,help="integer to format")
     return parser
 
 
