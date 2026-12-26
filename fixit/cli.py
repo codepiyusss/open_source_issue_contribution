@@ -53,6 +53,7 @@ from fixit import (
     validators,
     wordcount,
     wordtools,
+    formatting
 )
 from fixit.completion import bash_completion_script
 from fixit.dates import days_until
@@ -427,9 +428,13 @@ def run_url_decode(args: argparse.Namespace) -> None:
     """Print the text decoded from percent-encoding."""
     print(urls.url_decode(args.text))
 
+def run_indian_format(args:argparse.Namespace) -> None:
+    print(formatting.indian_format(args.number))
+    
 def run_table(args: argparse.Namespace) -> None:
     """Print a Celsius to Fahrenheit conversion table."""
     print(tables.celsius_to_fahrenheit_table(args.start,args.end,args.step))
+
 
 
 COMMAND_DESCRIPTIONS = {
@@ -493,6 +498,7 @@ COMMAND_DESCRIPTIONS = {
     "url-decode": "decode percent-encoded text",
     "rps": "play rock paper scissors against the computer",
     "wrap": "wrap text to a specified width",
+    "indian-format":"format a number using the Indian numbering system"
 }
 
 
@@ -610,6 +616,7 @@ COMMAND_TABLE = {
     "url-decode": run_url_decode,
     "rps": run_rps,
     "wrap": run_wrap,
+    "indian-format":run_indian_format,
     "temp-table": run_table,
 }
 
@@ -1016,6 +1023,9 @@ def build_parser() -> argparse.ArgumentParser:
     comp = sub.add_parser("completion", help="print a shell completion script")
     comp.add_argument("shell", choices=["bash"], help="shell to generate a script for")
 
+    indian_parser = sub.add_parser("indian-format",help="format a number using the Indian numbering system")
+    indian_parser.add_argument("number",type=int,help="integer to format")
+    
     return parser
 
 
