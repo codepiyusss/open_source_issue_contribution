@@ -226,6 +226,11 @@ def run_mobile(args: argparse.Namespace) -> None:
     validators.validate_mobile(args.number)
     print("valid")
 
+def run_isbn(args: argparse.Namespace) -> None:
+    """Validate an ISBN-13 number."""
+    validators.validate_isbn(args.number)
+    print("valid")
+
 def run_email_check(args: argparse.Namespace) -> None:
     """Validate an email address."""
     validators.validate_email(args.email)
@@ -493,6 +498,7 @@ COMMAND_DESCRIPTIONS = {
     "url-decode": "decode percent-encoded text",
     "rps": "play rock paper scissors against the computer",
     "wrap": "wrap text to a specified width",
+    "isbn": "validate an ISBN-13 number",
 }
 
 
@@ -611,6 +617,7 @@ COMMAND_TABLE = {
     "rps": run_rps,
     "wrap": run_wrap,
     "temp-table": run_table,
+    "isbn": run_isbn,
 }
 
 def finite_float(value: str) -> float:
@@ -778,7 +785,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     mobile = sub.add_parser("mobile", help="validate an Indian mobile number")
     mobile.add_argument("number", type=str, help="Indian mobile number to validate")
-    
+
+    isbn = sub.add_parser("isbn", help="validate an ISBN-13 number")
+    isbn.add_argument("number", type=str, help="ISBN-13 number to validate")
+
     email_parser = sub.add_parser(
     "email-check",
     help="check the basic shape of an email address",
