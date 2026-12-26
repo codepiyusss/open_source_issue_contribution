@@ -69,3 +69,33 @@ def validate_email(email: str) -> bool:
 
     return True
 
+def validate_isbn(number: str) -> bool:
+    """Validate an ISBN-13 number.
+
+    Args:
+        number: The ISBN-13 number to validate, with optional spaces
+            and hyphens.
+
+    Returns:
+        True when the number is a valid ISBN-13.
+
+    Raises:
+        ValueError: If the number is not a valid ISBN-13.
+    """
+    cleaned = number.replace("-", "").replace(" ", "")
+
+    if len(cleaned) != 13:
+        raise ValueError("ISBN-13 must contain exactly 13 digits")
+
+    if not cleaned.isascii() or not cleaned.isdigit():
+        raise ValueError("invalid ISBN-13 format")
+
+    total = sum(
+        int(char) * (1 if i % 2 == 0 else 3)
+        for i, char in enumerate(cleaned)
+    )
+
+    if total % 10 != 0:
+        raise ValueError("invalid ISBN-13 checksum")
+
+    return True
