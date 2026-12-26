@@ -13,6 +13,7 @@ from typing import Optional
 
 from fixit import (
     games,
+    tables,
     vowels,
 )
 from fixit.numbers import fibonacci
@@ -23,6 +24,7 @@ from fixit import (
     boxes,
     calendars,
     coin,
+    games,
     colorize,
     colors,
     convert,
@@ -33,6 +35,7 @@ from fixit import (
     fizzbuzz,
     hashing,
     health,
+    htmltools,
     jsonfmt,
     lorem,
     morse,
@@ -46,11 +49,14 @@ from fixit import (
     sizes,
     stats,
     strength,
+    tables,
     textutils,
     timestamps,
     urls,
+    validators,
     wordcount,
     wordtools,
+    formatting
 )
 from fixit.completion import bash_completion_script
 from fixit.dates import days_until
@@ -223,11 +229,30 @@ def run_roman(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
 
+def run_html_escape(args: argparse.Namespace) -> None:
+    """Escape or unescape HTML text."""
+    print(htmltools.html_escape(args.text, unescape=args.unescape))
+
+def run_mobile(args: argparse.Namespace) -> None:
+    """Validate an Indian mobile number."""
+    validators.validate_mobile(args.number)
+    print("valid")
+
+def run_email_check(args: argparse.Namespace) -> None:
+    """Validate an email address."""
+    validators.validate_email(args.email)
+    print("valid")
+
 
 def run_calendar(args: argparse.Namespace) -> None:
     """Print a calendar for one month."""
     print(calendars.month_calendar(args.year, args.month), end="")
 
+def run_pascal(args):
+    rows = numbers.pascal_triangle(args.n)
+
+    for row in rows:
+        print(" ".join(map(str, row)))
 
 def run_color(args: argparse.Namespace) -> None:
     """Print the hex color as RGB, or the RGB triple as hex."""
@@ -254,6 +279,9 @@ def run_coin(args: argparse.Namespace) -> None:
     for result in coin.flip(args.count):
         print(result)
 
+def run_eightball(args: argparse.Namespace) -> None:
+    result = games.magic_8_ball(args.question)
+    print(result)
 
 def run_dice(args: argparse.Namespace) -> None:
     rolls, total = dice.roll_dice(args.notation)
@@ -287,6 +315,10 @@ def run_fizzbuzz(args: argparse.Namespace) -> None:
     for item in fizzbuzz.fizzbuzz(args.n):
         print(item)
 
+def run_times_table(args: argparse.Namespace) -> None:
+    """Print a multiplication table."""
+    for item in tables.multiplication_table(args.number, args.up_to):
+        print(item)
 
 def run_base(args: argparse.Namespace) -> None:
     """Print a number in binary, octal and hexadecimal."""
@@ -411,6 +443,14 @@ def run_url_decode(args: argparse.Namespace) -> None:
     """Print the text decoded from percent-encoding."""
     print(urls.url_decode(args.text))
 
+def run_indian_format(args:argparse.Namespace) -> None:
+    print(formatting.indian_format(args.number))
+    
+def run_table(args: argparse.Namespace) -> None:
+    """Print a Celsius to Fahrenheit conversion table."""
+    print(tables.celsius_to_fahrenheit_table(args.start,args.end,args.step))
+
+
 
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
@@ -427,6 +467,7 @@ COMMAND_DESCRIPTIONS = {
     "case": "convert text between naming conventions",
     "char-freq": "count how often each letter or digit appears",
     "coin": "flip a coin",
+    "eightball": "answer a yes/no question using a Magic 8-Ball",
     "completion": "print a shell completion script",
     "collatz": "print the Collatz sequence of a positive integer",
     "convert": "convert units",
@@ -434,12 +475,14 @@ COMMAND_DESCRIPTIONS = {
     "dice": "roll dice using NdM notation",
     "doctor": "check that fixit is installed correctly",
     "fizzbuzz": "print FizzBuzz sequence up to n",
+    "times-table": "print a multiplication table",
     "gcd": "greatest common divisor and least common multiple of two numbers",
     "digit-sum": "add up the digits of a non-negative integer",
     "gst": "calculate GST on an amount",
     "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
+    "email-check": "check the basic shape of an email address",
     "emi": "calculate monthly loan EMI",
     "sip": "estimate the value of a monthly investment (SIP)",
     "json": "pretty-print JSON",
@@ -447,6 +490,7 @@ COMMAND_DESCRIPTIONS = {
     "list": "list every command with a short description",
     "lorem": "generate lorem ipsum text",
     "morse": "encode or decode Morse code",
+    "mobile": "validate an Indian mobile number",
     "palindrome": "check if text is a palindrome",
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
@@ -455,6 +499,7 @@ COMMAND_DESCRIPTIONS = {
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
+    "html-escape": "escape or unescape HTML special characters",
     "rot13": "shift every letter by 13 places",
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
@@ -462,6 +507,7 @@ COMMAND_DESCRIPTIONS = {
     "strength": "check the strength of a password",
     "timestamp": "convert a Unix timestamp to a readable UTC date",
     "top-words": "show the most frequent words",
+    "temp-table": "print a Celsius to Fahrenheit conversion table",
     "unique": "remove repeated words, keeping the first occurrence",
     "reading-time": "estimate how long text takes to read",
     "uuid": "generate UUIDs",
@@ -469,12 +515,19 @@ COMMAND_DESCRIPTIONS = {
     "url-encode": "percent-encode text for use in a URL",
     "url-decode": "decode percent-encoded text",
     "rps": "play rock paper scissors against the computer",
+    "wrap": "wrap text to a specified width",
+    "indian-format":"format a number using the Indian numbering system"
 }
 
 
 def run_sort_words(args: argparse.Namespace) -> None:
     """Print the words of the text in sorted order."""
     print(wordtools.sort_words(args.text, by_length=args.by_length, reverse=args.reverse))
+
+
+def run_wrap(args: argparse.Namespace) -> None:
+    """Print the text wrapped to the specified width."""
+    print(wordtools.wrap_text(args.text, width=args.width))
 
 
 def run_unique(args: argparse.Namespace) -> None:
@@ -535,12 +588,14 @@ COMMAND_TABLE = {
     "reverse": run_reverse,
     "slugify": run_slugify,
     "case": run_case,
+    "pascal": run_pascal,
     "char-freq": run_char_freq,
     "top-words": run_top_words,
     "sort-words": run_sort_words,
     "unique": run_unique,
     "reading-time": run_reading_time,
     "roman": run_roman,
+    "html-escape": run_html_escape,
     "calendar": run_calendar,
     "color": run_color,
     "rot13": run_rot13,
@@ -549,10 +604,12 @@ COMMAND_TABLE = {
     "prime": run_prime,
     "lorem": run_lorem,
     "coin": run_coin,
+    "eightball": run_eightball,
     "dice": run_dice,
     "bmi": run_bmi,
     "box": run_box,
     "fizzbuzz": run_fizzbuzz,
+    "times-table": run_times_table,
     "gcd": run_gcd,
     "digit-sum": run_digit_sum,
     "collatz": run_collatz,
@@ -563,6 +620,8 @@ COMMAND_TABLE = {
     "age": run_age,
     "timestamp": run_timestamp,
     "morse": run_morse,
+    "mobile": run_mobile,
+    "email-check": run_email_check,
     "tip": run_tip,
     "gst": run_gst,
     "bytes": run_bytes,
@@ -577,6 +636,9 @@ COMMAND_TABLE = {
     "url-encode": run_url_encode,
     "url-decode": run_url_decode,
     "rps": run_rps,
+    "wrap": run_wrap,
+    "indian-format":run_indian_format,
+    "temp-table": run_table,
 }
 
 def finite_float(value: str) -> float:
@@ -620,7 +682,6 @@ def build_parser() -> argparse.ArgumentParser:
         "box", help="draw an ASCII box around text"
     )
     box_parser.add_argument("text", help="text to put inside the box")
-
     vowels_parser = sub.add_parser(
         "vowels",
         help="count vowels and consonants in a text",
@@ -631,7 +692,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=str,
         help="text to analyze",
     )
-    
+
     wc = sub.add_parser("wc", help="count words, lines and characters")
     wc.add_argument("text", nargs="?")
     wc.add_argument("--file", type=Path, help="read text from a file")
@@ -700,6 +761,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sw.add_argument("--reverse", action="store_true", help="reverse the sort order")
 
+    wr = sub.add_parser("wrap", help="wrap text to a specified width")
+    wr.add_argument("text", help="text to wrap")
+    wr.add_argument(
+        "--width",
+        type=int,
+        default=40,
+        help="maximum line width (default: 40)",
+    )
+
     sg = sub.add_parser("slugify", help="convert text into a URL-friendly slug")
     sg.add_argument("text")
 
@@ -738,6 +808,30 @@ def build_parser() -> argparse.ArgumentParser:
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
 
+    html_parser = sub.add_parser(
+    "html-escape",
+    help="escape or unescape HTML special characters",
+    )
+    html_parser.add_argument("text", help="text to process")
+    html_parser.add_argument(
+    "--unescape",
+    action="store_true",
+    help="decode HTML entities instead of escaping",
+   )
+
+    mobile = sub.add_parser("mobile", help="validate an Indian mobile number")
+    mobile.add_argument("number", type=str, help="Indian mobile number to validate")
+    
+    email_parser = sub.add_parser(
+    "email-check",
+    help="check the basic shape of an email address",
+)
+    email_parser.add_argument(
+    "email",
+    type=str,
+    help="email address to validate",
+)
+
     cal = sub.add_parser("calendar", help="print a calendar for a month")
     cal.add_argument("year", type=int, help="year (1-9999)")
     cal.add_argument("month", type=int, help="month (1-12)")
@@ -756,8 +850,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
-    
-    
+
+
     digit_sum_parser = sub.add_parser(
         "digit-sum",
         help="add up the digits of a number",
@@ -781,6 +875,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     cn = sub.add_parser("coin", help="flip a coin")
     cn.add_argument("--count", type=int, default=1, help="number of flips (default: 1)")
+    
+    eb = sub.add_parser("eightball", help="answer a yes/no question")
+    eb.add_argument("question", help="the question to ask")
 
     dice_parser = sub.add_parser("dice", help="roll dice using NdM notation")
     dice_parser.add_argument("notation", help="dice notation, such as 2d6")
@@ -800,7 +897,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     fb = sub.add_parser("fizzbuzz", help="print FizzBuzz sequence up to n")
     fb.add_argument("n", type=int, help="upper limit (must be at least 1)")
-
+    tt = sub.add_parser("times-table", help="print a multiplication table")
+    tt.add_argument("number", type=int, help="number to multiply")
+    tt.add_argument(
+    "--up-to",
+    type=int,
+    default=10,
+    help="last multiplier (default: 10; must be 1-100)",
+   )
     gcd_parser = sub.add_parser(
         "gcd", help="greatest common divisor and least common multiple of two numbers"
     )
@@ -870,6 +974,11 @@ def build_parser() -> argparse.ArgumentParser:
     tip.add_argument("--percent", type=finite_float, default=10, help="tip percentage (default: 10)")
     tip.add_argument("--people", type=int, default=1, help="number of people (default: 1)")
 
+    table = sub.add_parser("temp-table", help="convert Celsius to Fahrenheit")
+    table.add_argument("start", type=finite_float)
+    table.add_argument("end", type=finite_float)
+    table.add_argument("--step", type=int, default=1)
+
     gst = sub.add_parser("gst", help="calculate GST on an amount")
     gst.add_argument("amount", type=finite_float, help="amount to calculate GST on")
     gst.add_argument(
@@ -882,6 +991,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--inclusive",
         action="store_true",
         help="treat the amount as already including GST",
+    )
+
+    pascal_parser = sub.add_parser(
+        "pascal",
+        help="Print the first N rows of Pascal's triangle",
+    )
+
+    pascal_parser.add_argument(
+        "n",
+        type=int,
+        help="Number of rows (1-30)",
     )
 
     sz = sub.add_parser("bytes", help="show a byte count in a human-readable unit")
@@ -946,6 +1066,9 @@ def build_parser() -> argparse.ArgumentParser:
     comp = sub.add_parser("completion", help="print a shell completion script")
     comp.add_argument("shell", choices=["bash"], help="shell to generate a script for")
 
+    indian_parser = sub.add_parser("indian-format",help="format a number using the Indian numbering system")
+    indian_parser.add_argument("number",type=int,help="integer to format")
+    
     return parser
 
 

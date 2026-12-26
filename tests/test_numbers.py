@@ -2,9 +2,13 @@
 
 import pytest
 
+from fixit import numbers
+
 from fixit.numbers import gcd_lcm
 
 from fixit.numbers import digit_sum
+
+from fixit.numbers import pascal_triangle
 
 
 def test_digit_sum_normal():
@@ -60,3 +64,30 @@ def test_gcd_and_lcm_of_equal_numbers():
 def test_invalid_input_raises_value_error(a, b):
     with pytest.raises(ValueError):
         gcd_lcm(a, b)
+
+def test_pascal_triangle_one_row():
+    assert numbers.pascal_triangle(1) == [[1]]
+
+
+def test_pascal_triangle_four_rows():
+    assert numbers.pascal_triangle(4) == [
+        [1],
+        [1, 1],
+        [1, 2, 1],
+        [1, 3, 3, 1],
+    ]
+
+
+def test_pascal_triangle_thirty_rows():
+    rows = numbers.pascal_triangle(30)
+
+    assert len(rows) == 30
+    assert rows[0] == [1]
+    assert rows[-1][0] == 1
+    assert rows[-1][-1] == 1
+
+
+@pytest.mark.parametrize("n", [0, -1, 31, 100])
+def test_pascal_triangle_invalid_input(n):
+    with pytest.raises(ValueError):
+        numbers.pascal_triangle(n)
