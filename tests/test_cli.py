@@ -28,6 +28,31 @@ def test_box_command_empty_text(capsys):
     )
 
 
+def test_box_command_unicode(capsys):
+    result = main(["box", "Hi \U0001F60A"])
+
+    assert result == 0
+    assert capsys.readouterr().out == (
+        "+-------+\n"
+        "| Hi \U0001F60A |\n"
+        "+-------+\n"
+    )
+
+
+@pytest.mark.parametrize(
+    ("text", "error"),
+    [
+        ("Hello\nWorld", "text must be a single line"),
+        ("Hello\tWorld", "text contains non-printable characters"),
+    ],
+)
+def test_box_command_invalid_input(capsys, text, error):
+    result = main(["box", text])
+
+    assert result == 1
+    assert error in capsys.readouterr().err
+
+
 def test_password_excludes_ambiguous_characters(capsys):
     result = main(["password", "--length", "500", "--exclude-ambiguous", "--symbols"])
     password = capsys.readouterr().out.rstrip("\n")

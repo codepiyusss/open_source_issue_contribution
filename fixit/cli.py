@@ -12,19 +12,12 @@ from pathlib import Path
 from typing import Optional
 
 from fixit import (
-    games,
-    tables,
-    vowels,
-)
-from fixit.numbers import fibonacci
-
-from fixit import (
     __version__,
     bases,
     bintext,
+    boxes,
     calendars,
     coin,
-    games,
     colorize,
     colors,
     convert,
@@ -33,6 +26,8 @@ from fixit import (
     doctor,
     finance,
     fizzbuzz,
+    formatting,
+    games,
     hashing,
     health,
     htmltools,
@@ -54,9 +49,9 @@ from fixit import (
     timestamps,
     urls,
     validators,
+    vowels,
     wordcount,
     wordtools,
-    formatting
 )
 from fixit.completion import bash_completion_script
 from fixit.dates import days_until
