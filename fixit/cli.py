@@ -15,6 +15,7 @@ from fixit.numbers import fibonacci
 from fixit import (
     __version__,
     bases,
+    bintext,
     calendars,
     coin,
     colorize,
@@ -333,6 +334,14 @@ def run_morse(args: argparse.Namespace) -> None:
         raise ValueError(str(exc)) from exc
 
 
+def run_binary_text(args: argparse.Namespace) -> None:
+    """Encode or decode UTF-8 text as binary."""
+    if args.decode:
+        print(bintext.decode(args.text))
+    else:
+        print(bintext.encode(args.text))
+
+
 def run_tip(args: argparse.Namespace) -> None:
     """Print the tip, total and per-person share for a bill."""
     result = shopping.split_bill(args.amount, args.percent, args.people)
@@ -400,6 +409,7 @@ COMMAND_DESCRIPTIONS = {
     "armstrong": "check whether a non-negative integer is an Armstrong number",
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
+    "binary-text": "encode or decode text as 8-bit UTF-8 binary",
     "bmi": "calculate Body Mass Index",
     "vowels": "count vowels and consonants in a text",
     "bytes": "show a byte count in a human-readable unit",
@@ -529,6 +539,7 @@ COMMAND_TABLE = {
     "lorem": run_lorem,
     "coin": run_coin,
     "dice": run_dice,
+    "binary-text": run_binary_text,
     "bmi": run_bmi,
     "fizzbuzz": run_fizzbuzz,
     "gcd": run_gcd,
@@ -818,6 +829,15 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
 
+    binary_text_parser = sub.add_parser(
+        "binary-text", help="Encode or decode UTF-8 text as binary"
+    )
+    binary_text_parser.add_argument(
+        "text", help="text or binary data to process"
+    )
+    binary_text_parser.add_argument(
+        "--decode", action="store_true", help="decode binary into text"
+    )
     url_encode_parser = sub.add_parser(
         "url-encode", help="percent-encode text for use in a URL"
     )
