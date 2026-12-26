@@ -21,7 +21,7 @@ from fixit.numbers import fibonacci
 from fixit import (
     __version__,
     bases,
-    boxes,
+    bintext,
     calendars,
     coin,
     games,
@@ -238,6 +238,11 @@ def run_mobile(args: argparse.Namespace) -> None:
     validators.validate_mobile(args.number)
     print("valid")
 
+def run_isbn(args: argparse.Namespace) -> None:
+    """Validate an ISBN-13 number."""
+    validators.validate_isbn(args.number)
+    print("valid")
+
 def run_email_check(args: argparse.Namespace) -> None:
     """Validate an email address."""
     validators.validate_email(args.email)
@@ -384,6 +389,14 @@ def run_morse(args: argparse.Namespace) -> None:
         raise ValueError(str(exc)) from exc
 
 
+def run_binary_text(args: argparse.Namespace) -> None:
+    """Encode or decode UTF-8 text as binary."""
+    if args.decode:
+        print(bintext.decode(args.text))
+    else:
+        print(bintext.encode(args.text))
+
+
 def run_tip(args: argparse.Namespace) -> None:
     """Print the tip, total and per-person share for a bill."""
     result = shopping.split_bill(args.amount, args.percent, args.people)
@@ -459,6 +472,7 @@ COMMAND_DESCRIPTIONS = {
     "armstrong": "check whether a non-negative integer is an Armstrong number",
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
+    "binary-text": "encode or decode text as 8-bit UTF-8 binary",
     "bmi": "calculate Body Mass Index",
     "box": "draw an ASCII box around text",
     "vowels": "count vowels and consonants in a text",
@@ -516,6 +530,7 @@ COMMAND_DESCRIPTIONS = {
     "url-decode": "decode percent-encoded text",
     "rps": "play rock paper scissors against the computer",
     "wrap": "wrap text to a specified width",
+    "isbn": "validate an ISBN-13 number",
     "indian-format":"format a number using the Indian numbering system"
 }
 
@@ -606,6 +621,7 @@ COMMAND_TABLE = {
     "coin": run_coin,
     "eightball": run_eightball,
     "dice": run_dice,
+    "binary-text": run_binary_text,
     "bmi": run_bmi,
     "box": run_box,
     "fizzbuzz": run_fizzbuzz,
@@ -639,6 +655,7 @@ COMMAND_TABLE = {
     "wrap": run_wrap,
     "indian-format":run_indian_format,
     "temp-table": run_table,
+    "isbn": run_isbn,
 }
 
 def finite_float(value: str) -> float:
@@ -821,7 +838,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     mobile = sub.add_parser("mobile", help="validate an Indian mobile number")
     mobile.add_argument("number", type=str, help="Indian mobile number to validate")
-    
+
+    isbn = sub.add_parser("isbn", help="validate an ISBN-13 number")
+    isbn.add_argument("number", type=str, help="ISBN-13 number to validate")
+
     email_parser = sub.add_parser(
     "email-check",
     help="check the basic shape of an email address",
@@ -959,6 +979,15 @@ def build_parser() -> argparse.ArgumentParser:
     morse_parser.add_argument("text", help="text or Morse code to process")
     morse_parser.add_argument("--decode", action="store_true", help="decode Morse code to text")
 
+    binary_text_parser = sub.add_parser(
+        "binary-text", help="Encode or decode UTF-8 text as binary"
+    )
+    binary_text_parser.add_argument(
+        "text", help="text or binary data to process"
+    )
+    binary_text_parser.add_argument(
+        "--decode", action="store_true", help="decode binary into text"
+    )
     url_encode_parser = sub.add_parser(
         "url-encode", help="percent-encode text for use in a URL"
     )
@@ -1068,7 +1097,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     indian_parser = sub.add_parser("indian-format",help="format a number using the Indian numbering system")
     indian_parser.add_argument("number",type=int,help="integer to format")
-    
     return parser
 
 
