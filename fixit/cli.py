@@ -20,6 +20,7 @@ from fixit.numbers import fibonacci
 from fixit import (
     __version__,
     bases,
+    boxes,
     calendars,
     coin,
     colorize,
@@ -115,6 +116,11 @@ def run_strength(args: argparse.Namespace) -> None:
     """Print the strength score and label for a password."""
     score, label = strength.check_strength(args.password)
     print(f"score={score}/5 {label}")
+
+
+def run_box(args: argparse.Namespace) -> None:
+    """Print the given text inside an ASCII box."""
+    print(boxes.draw_box(args.text))
 
 
 def run_uuid(args: argparse.Namespace) -> None:
@@ -414,6 +420,7 @@ COMMAND_DESCRIPTIONS = {
     "anagram": "check if two words or phrases are anagrams",
     "base": "show a non-negative integer in binary, octal and hex",
     "bmi": "calculate Body Mass Index",
+    "box": "draw an ASCII box around text",
     "vowels": "count vowels and consonants in a text",
     "bytes": "show a byte count in a human-readable unit",
     "calendar": "print a calendar for a month",
@@ -544,6 +551,7 @@ COMMAND_TABLE = {
     "coin": run_coin,
     "dice": run_dice,
     "bmi": run_bmi,
+    "box": run_box,
     "fizzbuzz": run_fizzbuzz,
     "gcd": run_gcd,
     "digit-sum": run_digit_sum,
@@ -607,7 +615,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="enable verbose logging",
     )
     sub = parser.add_subparsers(dest="command", required=True)
-    
+
+    box_parser = sub.add_parser(
+        "box", help="draw an ASCII box around text"
+    )
+    box_parser.add_argument("text", help="text to put inside the box")
+
     vowels_parser = sub.add_parser(
         "vowels",
         help="count vowels and consonants in a text",
