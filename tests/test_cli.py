@@ -3,8 +3,7 @@ import json
 
 import pytest
 
-from fixit.cli import main
-from fixit.cli import build_parser
+from fixit.cli import build_parser, main
 
 
 def test_password_excludes_ambiguous_characters(capsys):
@@ -336,17 +335,6 @@ def test_help_shows_examples(capsys):
     captured = capsys.readouterr()
     assert "Examples" in captured.out
     assert "fixit wc" in captured.out
-def test_help_shows_examples(capsys):
-    parser = build_parser()
-
-    with pytest.raises(SystemExit) as exc_info:
-        parser.parse_args(["--help"])
-
-    assert exc_info.value.code == 0
-
-    captured = capsys.readouterr()
-    assert "Examples" in captured.out
-    assert "fixit wc" in captured.out
 
 
 def test_about_prints_version_python_and_repo(capsys):
@@ -413,4 +401,23 @@ def test_version_flag_exits_with_code_zero(capsys):
 )
 def test_successful_commands_return_exit_code_zero(args):
     assert main(args) == 0
-   
+
+def test_binary_text_encode_command(capsys):
+    result = main(["binary-text", "Hi"])
+
+    assert result == 0
+    assert capsys.readouterr().out == "01001000 01101001\n"
+
+
+def test_binary_text_decode_command(capsys):
+    result = main(["binary-text", "01001000 01101001", "--decode"])
+
+    assert result == 0
+    assert capsys.readouterr().out == "Hi\n"
+
+
+def test_binary_text_invalid_binary(capsys):
+    result = main(["binary-text", "0100100X", "--decode"])
+
+    assert result == 1
+    assert "8-bit groups" in capsys.readouterr().err
