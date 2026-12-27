@@ -1,10 +1,14 @@
-
 import random
 
 import pytest
 
 from fixit.cli import main
-from fixit.games import play_rock_paper_scissors
+from fixit.games import (
+    ANSWERS,
+    magic_8_ball,
+    play_rock_paper_scissors,
+)
+
 
 def test_rock_paper_scissors_cli(capsys):
     result = main(["rps", "rock"])
@@ -58,3 +62,26 @@ def test_rock_paper_scissors_draw():
 def test_rock_paper_scissors_invalid_choice(choice):
     with pytest.raises(ValueError):
         play_rock_paper_scissors(choice, random.Random(1))
+
+
+def test_magic_8_ball():
+    rng = random.Random(10)
+
+    result = magic_8_ball("Will I pass?", rng)
+
+    assert result in ANSWERS
+
+
+def test_magic_8_ball_deterministic():
+    rng1 = random.Random(10)
+    rng2 = random.Random(10)
+
+    result1 = magic_8_ball("Will I pass?", rng1)
+    result2 = magic_8_ball("Will I pass?", rng2)
+
+    assert result1 == result2
+
+
+def test_magic_8_ball_empty_question():
+    with pytest.raises(ValueError):
+        magic_8_ball("")
