@@ -38,6 +38,7 @@ from fixit import (
     numbers,
     password,
     percent,
+    playful,
     primes,
     roman,
     rot13,
@@ -244,6 +245,9 @@ def run_rot13(args: argparse.Namespace) -> None:
     """Print the text with every letter shifted by 13 places."""
     print(rot13.rot13(args.text))
 
+def run_playful(args: argparse.Namespace) -> None:
+    """Replace letters a, e, i, o, s, and t with 4, 3, 1, 0, 5, and 7, regardless of case. Preserve all other characters."""
+    print(playful.leetspeak(args.text))
 
 def run_leap_year(args: argparse.Namespace) -> None:
     try:
@@ -462,6 +466,7 @@ COMMAND_DESCRIPTIONS = {
     "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
     "rot13": "shift every letter by 13 places",
+    "leet":"leetspeak conversion",
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
     "stats": "calculate the mean, median and mode of numbers",
@@ -557,6 +562,7 @@ COMMAND_TABLE = {
     "calendar": run_calendar,
     "color": run_color,
     "rot13": run_rot13,
+    "leet" : run_playful,
     "leap-year": run_leap_year,
     "fibonacci": run_fibonacci,
     "prime": run_prime,
@@ -771,6 +777,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     rot = sub.add_parser("rot13", help="shift every letter by 13 places")
     rot.add_argument("text", help="text to shift")
+
+    leet=sub.add_parser("leet",help="Print text converted to leetspeak")
+    leet.add_argument("text", help ="text to convert leetspeak" )
 
     ly = sub.add_parser("leap-year", help="check if a year is a leap year")
     ly.add_argument("year")
