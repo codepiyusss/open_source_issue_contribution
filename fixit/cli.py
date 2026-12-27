@@ -526,7 +526,8 @@ COMMAND_DESCRIPTIONS = {
     "rps": "play rock paper scissors against the computer",
     "wrap": "wrap text to a specified width",
     "isbn": "validate an ISBN-13 number",
-    "indian-format":"format a number using the Indian numbering system"
+    "indian-format":"format a number using the Indian numbering system",
+    "longest":"find the longest word in given text"
 }
 
 
@@ -539,6 +540,8 @@ def run_wrap(args: argparse.Namespace) -> None:
     """Print the text wrapped to the specified width."""
     print(wordtools.wrap_text(args.text, width=args.width))
 
+def run_longest(args: argparse.Namespace) -> None:
+    print(wordtools.longest(args.text))
 
 def run_unique(args: argparse.Namespace) -> None:
     """Print the text with repeated words removed."""
@@ -581,6 +584,7 @@ def run_completion(args: argparse.Namespace) -> None:
         if isinstance(action, argparse._SubParsersAction)
     )
     print(bash_completion_script(list(subparsers.choices)), end="")
+
 
 COMMAND_TABLE = {
     "wc": run_wc,
@@ -651,6 +655,7 @@ COMMAND_TABLE = {
     "indian-format":run_indian_format,
     "temp-table": run_table,
     "isbn": run_isbn,
+    "longest":run_longest,
 }
 
 def finite_float(value: str) -> float:
@@ -1073,6 +1078,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="investment duration in years",
     )
 
+    longest_parser = sub.add_parser(
+    "longest",help="find the longest word in given text")
+
+    longest_parser.add_argument("text",help="text to analyze")
     discount = sub.add_parser("discount", help="show the final price after a discount")
     discount.add_argument("price", type=finite_float, help="original price (0 or more)")
     discount.add_argument(
