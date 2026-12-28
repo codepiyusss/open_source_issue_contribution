@@ -57,6 +57,7 @@ from fixit import (
     words,
 )
 from fixit.completion import bash_completion_script
+from fixit.config import load_config
 from fixit.dates import days_until
 
 logger = logging.getLogger(__name__)
@@ -740,7 +741,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     pw = sub.add_parser("password", help="generate a password")
-    pw.add_argument("--length", type=int, default=12)
+    pw.add_argument(
+        "--length", type=int, help="password length (default: 12 or configured length)"
+    )
     pw.add_argument("--symbols", action="store_true")
     pw.add_argument(
         "--exclude-ambiguous",
@@ -1153,8 +1156,12 @@ def command_logging(verbose: bool):
         logger.propagate = previous_propagate
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(
+    argv: Optional[Sequence[str]] = None, config_path: Optional[Path] = None
+) -> int:
     """Run a fixit command and return its exit status.
+
+    Read defaults from config_path or ~/.fixit.json only when needed.
 
     Example:
         main(["convert", "100", "c2f"]) prints 212.0 and returns 0.
@@ -1179,6 +1186,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
                 run_shell()
                 return 0
+
+            if args.command == "password" and args.length is None:
+                try:
+                    config = load_config(config_path)
+                except (TypeError, ValueError) as exc:
+                    print(str(exc), file=sys.stderr)
+                    return 1
+
+                args.length = config.get("password", {}).get("length", 12)
 
             COMMAND_TABLE[args.command](args)
             return 0
