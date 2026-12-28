@@ -1,5 +1,6 @@
 import io
 import json
+import logging
 
 import pytest
 
@@ -315,6 +316,33 @@ def test_without_verbose_does_not_log_debug(capsys):
     assert result == 0
     assert captured.out.strip() == "words=2 lines=1 chars=11"
     assert "DEBUG" not in captured.err
+
+
+def test_verbose_preserves_logging_configuration(capsys):
+    root = logging.getLogger()
+    cli_logger = logging.getLogger("fixit.cli")
+    handlers, level = root.handlers[:], root.level
+    cli_state = (cli_logger.level, cli_logger.propagate, cli_logger.handlers[:])
+
+    assert main(["--verbose", "wc", "hello"]) == 0
+    assert "running command wc" in capsys.readouterr().err
+    assert root.handlers == handlers
+    assert root.level == level
+    assert (cli_logger.level, cli_logger.propagate, cli_logger.handlers) == cli_state
+
+    assert main(["wc", "hello"]) == 0
+    assert capsys.readouterr().err == ""
+
+
+def test_verbose_restores_logging_after_command_error(capsys):
+    cli_logger = logging.getLogger("fixit.cli")
+    state = (cli_logger.level, cli_logger.propagate, cli_logger.handlers[:])
+
+    assert main(["-v", "wc", "--file", "missing_file.txt"]) == 1
+    captured = capsys.readouterr()
+    assert "running command wc" in captured.err
+    assert "missing_file.txt" in captured.err
+    assert (cli_logger.level, cli_logger.propagate, cli_logger.handlers) == state
 
 
 def test_no_command_shows_error(capsys):

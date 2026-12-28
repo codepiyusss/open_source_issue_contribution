@@ -8,6 +8,7 @@ import random
 import sys
 import uuid
 from collections.abc import Sequence
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Optional
 
@@ -1130,6 +1131,28 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+@contextmanager
+def command_logging(verbose: bool):
+    """Send verbose CLI messages to stderr without changing root logging."""
+    if not verbose:
+        yield
+        return
+
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
+    previous_level, previous_propagate = logger.level, logger.propagate
+    logger.addHandler(handler)
+    logger.setLevel(logging.DEBUG)
+    logger.propagate = False
+    try:
+        yield
+    finally:
+        logger.removeHandler(handler)
+        handler.close()
+        logger.setLevel(previous_level)
+        logger.propagate = previous_propagate
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     """Run a fixit command and return its exit status.
 
@@ -1147,27 +1170,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             parser.print_usage(sys.stderr)
             sys.exit(2)
 
-        logging.basicConfig(
-            level=logging.DEBUG if args.verbose else logging.WARNING,
-            format="%(levelname)s: %(message)s",
-            stream=sys.stderr,
-            force=True,
-        )
+        with command_logging(args.verbose):
+            if args.verbose:
+                logger.debug("running command %s", args.command)
 
-        logger.debug("running command %s", args.command)
+            if args.command == "shell":
+                from fixit.shell import run_shell
 
-        if args.command is None:
-            parser.print_usage(sys.stderr)
-            parser.exit(2)
+                run_shell()
+                return 0
 
-        if args.command == "shell":
-            from fixit.shell import run_shell
-
-            run_shell()
+            COMMAND_TABLE[args.command](args)
             return 0
-
-        COMMAND_TABLE[args.command](args)
-        return 0
     except ValueError as e:
         print(str(e), file=sys.stderr)
         return 1
