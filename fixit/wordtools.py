@@ -2,7 +2,7 @@
 
 import textwrap
 from collections import Counter
-
+import re 
 
 def remove_duplicate_words(text: str) -> str:
     """Remove repeated words, keeping the first occurrence and the original order.
@@ -131,3 +131,22 @@ def wrap_text(text: str, width: int = 40) -> str:
         raise ValueError("width must be an integer of at least 5")
 
     return textwrap.fill(text, width=width)
+def longest(text:str):
+    if not isinstance(text,str):
+        raise TypeError("text must be a string")
+    text = re.sub(r"[^\w\s]|_"," " ,text)
+    list_of_text = text.split()
+    length = 0
+    word = ""
+
+    if not list_of_text:
+            return "(0)"
+
+    
+    for i in list_of_text:
+        if len(i) > length:
+            length = len(i)
+            word = i
+    
+    return f"{word} ({length})"
+

@@ -8,6 +8,7 @@ import random
 import sys
 import uuid
 from collections.abc import Sequence
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Optional
 
@@ -37,6 +38,7 @@ from fixit import (
     numbers,
     password,
     percent,
+    playful,
     primes,
     roman,
     rot13,
@@ -52,6 +54,7 @@ from fixit import (
     vowels,
     wordcount,
     wordtools,
+    words,
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
@@ -225,6 +228,10 @@ def run_roman(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
 
+def run_words(args: argparse.Namespace) -> None:
+    """Print a number as words"""
+    print(words.number_to_words(args.number))
+
 def run_html_escape(args: argparse.Namespace) -> None:
     """Escape or unescape HTML text."""
     print(htmltools.html_escape(args.text, unescape=args.unescape))
@@ -264,6 +271,9 @@ def run_rot13(args: argparse.Namespace) -> None:
     """Print the text with every letter shifted by 13 places."""
     print(rot13.rot13(args.text))
 
+def run_playful(args: argparse.Namespace) -> None:
+    """Replace letters a, e, i, o, s, and t with 4, 3, 1, 0, 5, and 7, regardless of case. Preserve all other characters."""
+    print(playful.leetspeak(args.text))
 
 def run_leap_year(args: argparse.Namespace) -> None:
     try:
@@ -509,8 +519,10 @@ COMMAND_DESCRIPTIONS = {
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
+    "words": "convert a number into words",
     "html-escape": "escape or unescape HTML special characters",
     "rot13": "shift every letter by 13 places",
+    "leet":"leetspeak conversion",
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
     "stats": "calculate the mean, median and mode of numbers",
@@ -527,7 +539,8 @@ COMMAND_DESCRIPTIONS = {
     "rps": "play rock paper scissors against the computer",
     "wrap": "wrap text to a specified width",
     "isbn": "validate an ISBN-13 number",
-    "indian-format":"format a number using the Indian numbering system"
+    "indian-format":"format a number using the Indian numbering system",
+    "longest":"find the longest word in given text"
 }
 
 
@@ -540,6 +553,8 @@ def run_wrap(args: argparse.Namespace) -> None:
     """Print the text wrapped to the specified width."""
     print(wordtools.wrap_text(args.text, width=args.width))
 
+def run_longest(args: argparse.Namespace) -> None:
+    print(wordtools.longest(args.text))
 
 def run_unique(args: argparse.Namespace) -> None:
     """Print the text with repeated words removed."""
@@ -583,6 +598,7 @@ def run_completion(args: argparse.Namespace) -> None:
     )
     print(bash_completion_script(list(subparsers.choices)), end="")
 
+
 COMMAND_TABLE = {
     "wc": run_wc,
     "convert": run_convert,
@@ -606,10 +622,12 @@ COMMAND_TABLE = {
     "unique": run_unique,
     "reading-time": run_reading_time,
     "roman": run_roman,
+    "words": run_words,
     "html-escape": run_html_escape,
     "calendar": run_calendar,
     "color": run_color,
     "rot13": run_rot13,
+    "leet" : run_playful,
     "leap-year": run_leap_year,
     "fibonacci": run_fibonacci,
     "prime": run_prime,
@@ -652,6 +670,7 @@ COMMAND_TABLE = {
     "indian-format":run_indian_format,
     "temp-table": run_table,
     "isbn": run_isbn,
+    "longest":run_longest,
 }
 
 def finite_float(value: str) -> float:
@@ -823,6 +842,16 @@ def build_parser() -> argparse.ArgumentParser:
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
 
+    words_parser = sub.add_parser(
+        "words",
+        help="convert a number into words",
+    )
+
+    words_parser.add_argument(
+        "number",
+        type=int,
+        help="integer between 0 and 999999",
+    )
     html_parser = sub.add_parser(
     "html-escape",
     help="escape or unescape HTML special characters",
@@ -862,6 +891,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     rot = sub.add_parser("rot13", help="shift every letter by 13 places")
     rot.add_argument("text", help="text to shift")
+
+    leet=sub.add_parser("leet",help="Print text converted to leetspeak")
+    leet.add_argument("text", help ="text to convert leetspeak" )
 
     ly = sub.add_parser("leap-year", help="check if a year is a leap year")
     ly.add_argument("year")
@@ -1076,6 +1108,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="investment duration in years",
     )
 
+    longest_parser = sub.add_parser(
+    "longest",help="find the longest word in given text")
+
+    longest_parser.add_argument("text",help="text to analyze")
     discount = sub.add_parser("discount", help="show the final price after a discount")
     discount.add_argument("price", type=finite_float, help="original price (0 or more)")
     discount.add_argument(
@@ -1096,6 +1132,50 @@ def build_parser() -> argparse.ArgumentParser:
     indian_parser = sub.add_parser("indian-format",help="format a number using the Indian numbering system")
     indian_parser.add_argument("number",type=int,help="integer to format")
     return parser
+
+
+@contextmanager
+def command_logging(verbose: bool):
+    """Send verbose CLI messages to stderr without changing root logging."""
+    if not verbose:
+        yield
+        return
+
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
+    previous_level, previous_propagate = logger.level, logger.propagate
+    logger.addHandler(handler)
+    logger.setLevel(logging.DEBUG)
+    logger.propagate = False
+    try:
+        yield
+    finally:
+        logger.removeHandler(handler)
+        handler.close()
+        logger.setLevel(previous_level)
+        logger.propagate = previous_propagate
+
+
+@contextmanager
+def command_logging(verbose: bool):
+    """Send verbose CLI messages to stderr without changing root logging."""
+    if not verbose:
+        yield
+        return
+
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
+    previous_level, previous_propagate = logger.level, logger.propagate
+    logger.addHandler(handler)
+    logger.setLevel(logging.DEBUG)
+    logger.propagate = False
+    try:
+        yield
+    finally:
+        logger.removeHandler(handler)
+        handler.close()
+        logger.setLevel(previous_level)
+        logger.propagate = previous_propagate
 
 
 def main(
@@ -1119,24 +1199,15 @@ def main(
             parser.print_usage(sys.stderr)
             sys.exit(2)
 
-        logging.basicConfig(
-            level=logging.DEBUG if args.verbose else logging.WARNING,
-            format="%(levelname)s: %(message)s",
-            stream=sys.stderr,
-            force=True,
-        )
+        with command_logging(args.verbose):
+            if args.verbose:
+                logger.debug("running command %s", args.command)
 
-        logger.debug("running command %s", args.command)
+            if args.command == "shell":
+                from fixit.shell import run_shell
 
-        if args.command is None:
-            parser.print_usage(sys.stderr)
-            parser.exit(2)
-
-        if args.command == "shell":
-            from fixit.shell import run_shell
-
-            run_shell()
-            return 0
+                run_shell()
+                return 0
 
         if args.command == "password" and args.length is None:
             try:
@@ -1147,8 +1218,8 @@ def main(
 
             args.length = config.get("password", {}).get("length", 12)
 
-        COMMAND_TABLE[args.command](args)
-        return 0
+            COMMAND_TABLE[args.command](args)
+            return 0
     except ValueError as e:
         print(str(e), file=sys.stderr)
         return 1
