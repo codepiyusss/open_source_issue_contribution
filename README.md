@@ -69,7 +69,33 @@ fixit uuid
 
 Run `fixit --help` to see every command, and `fixit <command> --help` for its options. If the command is not found, use `python -m fixit` instead.
 
-Some answers will be wrong. That is the point.
+Some answers will be wrong. That is the point. 😉
+
+## Configuration
+
+To set a default password length, create a file named `.fixit.json` in your home directory (`~/.fixit.json`) and save it as UTF-8.
+
+For example, the configuration below sets the length to 16:
+
+```json
+{
+  "password": {
+    "length": 16
+  }
+}
+```
+
+With this configuration, `fixit password` generates a 16-character password. If the file is missing or you leave out `password.length`, the default is 12.
+
+When you specify `--length`, `fixit password` uses that value without reading `~/.fixit.json`. For example, `fixit password --length 8` generates an 8-character password even if the configuration file contains invalid JSON.
+
+If you set `password.length`, use a positive integer. The generated password must be at least 2 characters long, or at least 3 characters when using `--symbols`.
+
+When you omit `--length`, `fixit password` reads `~/.fixit.json` if it exists. In any of the following cases, `fixit` prints an error message and exits with status 1.
+
+- The file exists but `fixit` cannot read it.
+- The file contains invalid JSON.
+- The password setting is invalid. For example, `password.length` is `0` or `"16"` (a string).
 
 ## Issue labels
 
