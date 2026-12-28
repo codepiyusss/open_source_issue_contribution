@@ -91,3 +91,23 @@ def test_pascal_triangle_thirty_rows():
 def test_pascal_triangle_invalid_input(n):
     with pytest.raises(ValueError):
         numbers.pascal_triangle(n)
+
+
+def test_factorial_normal():
+    assert numbers.factorial(5) == 120
+    assert numbers.factorial(10) == 3628800
+
+
+@pytest.mark.parametrize("n", [0, 1])
+def test_factorial_edge_cases(n):
+    assert numbers.factorial(n) == 1
+
+
+def test_factorial_upper_bound():
+    assert len(str(numbers.factorial(1000))) == 2568
+
+
+@pytest.mark.parametrize("n", [-1, -10, 1001, True, "5", 2.5])
+def test_factorial_invalid_input(n):
+    with pytest.raises(ValueError):
+        numbers.factorial(n)

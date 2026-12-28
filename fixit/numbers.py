@@ -56,6 +56,7 @@ def gcd_lcm(a: int, b: int) -> Tuple[int, int]:
     divisor = math.gcd(a, b)
     return divisor, a // divisor * b
 
+
 def pascal_triangle(n: int) -> list[list[int]]:
     """Return the first n rows of Pascal's triangle."""
     if not 1 <= n <= 30:
@@ -72,6 +73,7 @@ def pascal_triangle(n: int) -> list[list[int]]:
         rows.append(row)
 
     return rows
+
 
 def collatz_sequence(n: int) -> List[int]:
     """Return the Collatz sequence starting at ``n`` and ending at 1.
@@ -119,6 +121,7 @@ def is_armstrong(n: int) -> bool:
     power = len(digits)
     return sum(int(digit) ** power for digit in digits) == n
 
+
 def fibonacci(n):
     """
     Behavior: N must be between 1 and 1000. The sequence starts 0 1 1 2 3 5. Print the numbers separated by spaces.
@@ -133,4 +136,17 @@ def fibonacci(n):
         result.append(a)
         a, b = b, a + b
 
+    return result
+
+
+def factorial(n: int) -> int:
+    """
+    Return the factorial of a non-negative integer.
+    """
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0 or n > 1000:
+        raise ValueError("number must be between 0 and 1000")
+
+    result = 1
+    for value in range(2, n + 1):
+        result *= value
     return result

@@ -380,6 +380,10 @@ def run_fibonacci(args: argparse.Namespace) -> None:
     result = numbers.fibonacci(args.n)
     print(" ".join(map(str, result)))
 
+def run_factorial(args: argparse.Namespace) -> None:
+    """Print the factorial of a non-negative integer."""
+    print(numbers.factorial(args.number))
+
 def run_collatz(args: argparse.Namespace) -> None:
     """Print the Collatz sequence of a positive integer."""
     print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
@@ -494,6 +498,7 @@ COMMAND_DESCRIPTIONS = {
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
     "doctor": "check that fixit is installed correctly",
+    "factorial": "calculate the factorial of a non-negative integer",
     "fizzbuzz": "print FizzBuzz sequence up to n",
     "times-table": "print a multiplication table",
     "gcd": "greatest common divisor and least common multiple of two numbers",
@@ -630,6 +635,7 @@ COMMAND_TABLE = {
     "leet" : run_playful,
     "leap-year": run_leap_year,
     "fibonacci": run_fibonacci,
+    "factorial": run_factorial,
     "prime": run_prime,
     "lorem": run_lorem,
     "coin": run_coin,
@@ -974,6 +980,12 @@ def build_parser() -> argparse.ArgumentParser:
         "n",
         type=int,
         help="number of Fibonacci numbers to print (1-1000)",
+    )
+    factorial_parser = sub.add_parser(
+        "factorial", help="calculate the factorial of a non-negative integer"
+    )
+    factorial_parser.add_argument(
+        "number", type=int, help="non-negative integer (0-1000)"
     )
     collatz_parser = sub.add_parser(
         "collatz", help="print the Collatz sequence of a positive integer"
