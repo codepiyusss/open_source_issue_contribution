@@ -53,6 +53,7 @@ from fixit import (
     vowels,
     wordcount,
     wordtools,
+    words,
 )
 from fixit.completion import bash_completion_script
 from fixit.dates import days_until
@@ -224,6 +225,10 @@ def run_roman(args: argparse.Namespace) -> None:
         print(roman.to_roman(number))
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
+
+def run_words(args: argparse.Namespace) -> None:
+    """Print a number as words"""
+    print(words.number_to_words(args.number))
 
 def run_html_escape(args: argparse.Namespace) -> None:
     """Escape or unescape HTML text."""
@@ -512,6 +517,7 @@ COMMAND_DESCRIPTIONS = {
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
     "roman": "convert numbers and Roman numerals",
+    "words": "convert a number into words",
     "html-escape": "escape or unescape HTML special characters",
     "rot13": "shift every letter by 13 places",
     "leet":"leetspeak conversion",
@@ -610,6 +616,7 @@ COMMAND_TABLE = {
     "unique": run_unique,
     "reading-time": run_reading_time,
     "roman": run_roman,
+    "words": run_words,
     "html-escape": run_html_escape,
     "calendar": run_calendar,
     "color": run_color,
@@ -826,6 +833,16 @@ def build_parser() -> argparse.ArgumentParser:
     rom = sub.add_parser("roman", help="convert numbers and Roman numerals")
     rom.add_argument("value")
 
+    words_parser = sub.add_parser(
+        "words",
+        help="convert a number into words",
+    )
+
+    words_parser.add_argument(
+        "number",
+        type=int,
+        help="integer between 0 and 999999",
+    )
     html_parser = sub.add_parser(
     "html-escape",
     help="escape or unescape HTML special characters",
