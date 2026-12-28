@@ -1156,28 +1156,6 @@ def command_logging(verbose: bool):
         logger.propagate = previous_propagate
 
 
-@contextmanager
-def command_logging(verbose: bool):
-    """Send verbose CLI messages to stderr without changing root logging."""
-    if not verbose:
-        yield
-        return
-
-    handler = logging.StreamHandler(sys.stderr)
-    handler.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
-    previous_level, previous_propagate = logger.level, logger.propagate
-    logger.addHandler(handler)
-    logger.setLevel(logging.DEBUG)
-    logger.propagate = False
-    try:
-        yield
-    finally:
-        logger.removeHandler(handler)
-        handler.close()
-        logger.setLevel(previous_level)
-        logger.propagate = previous_propagate
-
-
 def main(
     argv: Optional[Sequence[str]] = None, config_path: Optional[Path] = None
 ) -> int:
@@ -1209,14 +1187,14 @@ def main(
                 run_shell()
                 return 0
 
-        if args.command == "password" and args.length is None:
-            try:
-                config = load_config(config_path)
-            except (TypeError, ValueError) as exc:
-                print(str(exc), file=sys.stderr)
-                return 1
+            if args.command == "password" and args.length is None:
+                try:
+                    config = load_config(config_path)
+                except (TypeError, ValueError) as exc:
+                    print(str(exc), file=sys.stderr)
+                    return 1
 
-            args.length = config.get("password", {}).get("length", 12)
+                args.length = config.get("password", {}).get("length", 12)
 
             COMMAND_TABLE[args.command](args)
             return 0
