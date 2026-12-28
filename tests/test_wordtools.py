@@ -6,6 +6,7 @@ from fixit.wordtools import (
     remove_duplicate_words,
     sort_words,
     wrap_text,
+    longest,
 )
 
 
@@ -25,6 +26,18 @@ def test_non_string_input_raises_value_error():
     with pytest.raises(ValueError):
         remove_duplicate_words(None)
 
+def test_longest_with_equal_length_words():
+    assert longest("apple grape") == "apple (5)"
+
+def test_longest_with_only_punctuation():
+    assert longest("!!! ... ???") == "(0)"
+
+def test_longest_with_multiple_spaces():
+    assert longest("I    love    programming") == "programming (11)"
+
+def test_longest_with_wrong_type():
+    with pytest.raises(TypeError):
+        longest(123)
 
 def test_unique_command_prints_result(capsys):
     # Imported here: fixit.cli loads textutils, which needs the dev-only hypothesis package.
