@@ -44,3 +44,9 @@ def test_generated_passwords_are_not_all_equal():
     passwords = {generate(length=16) for _ in range(50)}
 
     assert len(passwords) > 1
+
+def test_exclude_ambiguous():
+    password = generate(length=500, exclude_ambiguous=True)
+    for char in "0Oo1lI":
+        assert char not in password
+
