@@ -496,3 +496,14 @@ def test_binary_text_invalid_binary(capsys):
 
     assert result == 1
     assert "8-bit groups" in capsys.readouterr().err
+
+
+def test_keyboard_interrupt_handled(capsys, monkeypatch):
+    def mock_command(args):
+        raise KeyboardInterrupt()
+
+    monkeypatch.setitem(fixit.cli.COMMAND_TABLE, "palindrome", mock_command)
+    result = main(["palindrome", "test"])
+
+    assert result == 130
+    assert capsys.readouterr().err.strip() == "Cancelled"

@@ -1189,27 +1189,31 @@ def main(
             parser.print_usage(sys.stderr)
             sys.exit(2)
 
-        with command_logging(args.verbose):
-            if args.verbose:
-                logger.debug("running command %s", args.command)
+        try:
+            with command_logging(args.verbose):
+                if args.verbose:
+                    logger.debug("running command %s", args.command)
 
-            if args.command == "shell":
-                from fixit.shell import run_shell
+                if args.command == "shell":
+                    from fixit.shell import run_shell
 
-                run_shell()
+                    run_shell()
+                    return 0
+
+                if args.command == "password" and args.length is None:
+                    try:
+                        config = load_config(config_path)
+                    except (TypeError, ValueError) as exc:
+                        print(str(exc), file=sys.stderr)
+                        return 1
+
+                    args.length = config.get("password", {}).get("length", 12)
+
+                COMMAND_TABLE[args.command](args)
                 return 0
-
-            if args.command == "password" and args.length is None:
-                try:
-                    config = load_config(config_path)
-                except (TypeError, ValueError) as exc:
-                    print(str(exc), file=sys.stderr)
-                    return 1
-
-                args.length = config.get("password", {}).get("length", 12)
-
-            COMMAND_TABLE[args.command](args)
-            return 0
+        except KeyboardInterrupt:
+            print("Cancelled", file=sys.stderr)
+            return 130
     except ValueError as e:
         print(str(e), file=sys.stderr)
         return 1
