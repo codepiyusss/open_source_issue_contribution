@@ -50,3 +50,15 @@ def test_exclude_ambiguous():
     for char in "0Oo1lI":
         assert char not in password
 
+
+def test_password_never_contains_whitespace_with_symbols():
+    password = generate(length=500, use_digits=True, use_symbols=True)
+    assert len(password) == 500
+    assert not any(c.isspace() for c in password)
+
+
+def test_password_never_contains_whitespace_without_symbols():
+    password = generate(length=500, use_digits=True, use_symbols=False)
+    assert len(password) == 500
+    assert not any(c.isspace() for c in password)
+
