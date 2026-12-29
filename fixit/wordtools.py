@@ -131,22 +131,46 @@ def wrap_text(text: str, width: int = 40) -> str:
         raise ValueError("width must be an integer of at least 5")
 
     return textwrap.fill(text, width=width)
-def longest(text:str):
-    if not isinstance(text,str):
+
+
+def longest(text: str) -> str:
+    """Find the longest word in a sentence.
+
+    Punctuation is removed and words are separated by whitespace. If multiple
+    words have the same length, the first one encountered is returned. The result
+    is formatted as ``word (length)``. If the text contains no words, returns
+    ``(0)``.
+
+    Args:
+        text: The sentence to analyze.
+
+    Returns:
+        A string in the format ``word (length)`` or ``(0)`` if no words found.
+
+    Raises:
+        TypeError: If text is not a string.
+
+    Example:
+        >>> longest("I love programming")
+        'programming (11)'
+        >>> longest("!!! ... ???")
+        '(0)'
+    """
+    if not isinstance(text, str):
         raise TypeError("text must be a string")
-    text = re.sub(r"[^\w\s]|_"," " ,text)
-    list_of_text = text.split()
-    length = 0
-    word = ""
 
-    if not list_of_text:
-            return "(0)"
+    # Remove punctuation and underscores, replace with spaces
+    cleaned_text = re.sub(r"[^\w\s]|_", " ", text)
+    words = cleaned_text.split()
 
-    
-    for i in list_of_text:
-        if len(i) > length:
-            length = len(i)
-            word = i
-    
-    return f"{word} ({length})"
+    if not words:
+        return "(0)"
+
+    # Find the longest word (first one if there's a tie)
+    longest_word = words[0]
+    for word in words[1:]:
+        if len(word) > len(longest_word):
+            longest_word = word
+
+    return f"{longest_word} ({len(longest_word)})"
 

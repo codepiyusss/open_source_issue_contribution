@@ -39,6 +39,14 @@ def test_longest_with_wrong_type():
     with pytest.raises(TypeError):
         longest(123)
 
+
+def test_longest_command_prints_result(capsys):
+    from fixit.cli import main
+
+    assert main(["longest", "I love programming"]) == 0
+    assert capsys.readouterr().out == "programming (11)\n"
+
+
 def test_unique_command_prints_result(capsys):
     # Imported here: fixit.cli loads textutils, which needs the dev-only hypothesis package.
     from fixit.cli import main
