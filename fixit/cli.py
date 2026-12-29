@@ -55,6 +55,7 @@ from fixit import (
     wordcount,
     wordtools,
     words,
+    masking,
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
@@ -209,6 +210,10 @@ def run_prime(args: argparse.Namespace) -> None:
         print(f"{number} is prime")
     else:
         print(f"{number} is not prime")
+
+
+def run_mask_number(args: argparse.Namespace) -> None:
+    print(masking.mask_number(args.number))
 
 
 def run_roman(args: argparse.Namespace) -> None:
@@ -545,7 +550,8 @@ COMMAND_DESCRIPTIONS = {
     "wrap": "wrap text to a specified width",
     "isbn": "validate an ISBN-13 number",
     "indian-format":"format a number using the Indian numbering system",
-    "longest":"find the longest word in given text"
+    "longest":"find the longest word in given text",
+    "mask-number": "hide all but the last 4 digits of a number"
 }
 
 
@@ -677,6 +683,7 @@ COMMAND_TABLE = {
     "temp-table": run_table,
     "isbn": run_isbn,
     "longest":run_longest,
+    "mask-number": run_mask_number,
 }
 
 def finite_float(value: str) -> float:
@@ -1143,6 +1150,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     indian_parser = sub.add_parser("indian-format",help="format a number using the Indian numbering system")
     indian_parser.add_argument("number",type=int,help="integer to format")
+
+    mask_parser = sub.add_parser("mask-number", help="hide all but the last 4 digits of a number")
+    mask_parser.add_argument("number", help="number to mask")
     return parser
 
 
