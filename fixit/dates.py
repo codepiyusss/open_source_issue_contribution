@@ -57,3 +57,7 @@ def days_until(target_date: str, today: Optional[Union[date, str]] = None) -> in
     else:
         base = today
     return (target - base).days
+
+def weekday_name(value):
+    d = date.fromisoformat(value)
+    return d.strftime("%A")
