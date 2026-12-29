@@ -17,8 +17,8 @@ authors = [
 
 [project.urls]
 Homepage = "https://github.com/codepiyusss/open_source_issue_contribution"
-Repository = "https://github.com/codepiyusss/open_source_issue_contribution"
 Issues = "https://github.com/codepiyusss/open_source_issue_contribution/issues"
+Source = "https://github.com/codepiyusss/open_source_issue_contribution"
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff>=0.17.8", "mypy>=2.5.0,<3", "pytest-cov", "hypothesis>=6.0"]
