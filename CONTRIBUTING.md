@@ -11,6 +11,7 @@ For quick answers, see the [Beginner FAQ](docs/FAQ.md).
 
 For guidance on how to review pull requests, please check our [Reviewing Guide](docs/REVIEWING.md).
 - Browse [open issues](../../issues) and filter by `good first issue`.
+- You can also run `python scripts/find_issues.py` locally to list unassigned good first issues from your terminal.
 - See the [Labels Guide](docs/LABELS.md) to understand the repository labels.
 - New to GitHub terms? See the [Glossary](docs/GLOSSARY.md).
 - Comment on the issue to claim it. Wait for a maintainer to assign it to you.
