@@ -496,3 +496,19 @@ def test_binary_text_invalid_binary(capsys):
 
     assert result == 1
     assert "8-bit groups" in capsys.readouterr().err
+
+
+def test_json_minify_command(capsys):
+    result = main(["json", '{"a": 1}', "--minify"])
+
+    assert result == 0
+    assert capsys.readouterr().out == '{"a":1}\n'
+
+
+def test_json_minify_invalid_input(capsys):
+    result = main(["json", "{bad", "--minify"])
+
+    captured = capsys.readouterr()
+    assert result == 1
+    assert captured.out == ""
+    assert "invalid JSON" in captured.err

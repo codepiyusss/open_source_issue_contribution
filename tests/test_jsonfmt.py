@@ -7,6 +7,15 @@ def test_format_json():
     assert format_json('{"a":1}') == '{\n  "a": 1\n}'
 
 
+def test_format_json_minify():
+    assert format_json('{"a": 1, "b": 2}', minify=True) == '{"a":1,"b":2}'
+
+
+def test_format_json_minify_preserves_spaces_in_strings():
+    raw = '{"items": ["hello world", 2]}'
+    assert format_json(raw, minify=True) == '{"items":["hello world",2]}'
+
+
 def test_invalid_json_friendly_error():
     with pytest.raises(ValueError, match="Invalid JSON"):
         format_json("{not json")
