@@ -101,3 +101,10 @@ def test_km_to_miles_negative():
 def test_km_to_miles_large_distance():
     assert km_to_miles(1e9) == pytest.approx(621371000)
     
+
+def test_all_conversions_work():
+    from fixit.cli import CONVERSIONS
+    for name, func in CONVERSIONS.items():
+        result = func(1)
+        assert isinstance(result, (int, float))
+
