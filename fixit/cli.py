@@ -55,6 +55,7 @@ from fixit import (
     wordcount,
     wordtools,
     words,
+    masking
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
@@ -477,7 +478,9 @@ def run_table(args: argparse.Namespace) -> None:
     """Print a Celsius to Fahrenheit conversion table."""
     print(tables.celsius_to_fahrenheit_table(args.start,args.end,args.step))
 
-
+def run_mask_email(args: argparse.Namespace) -> None:
+    """Mask an email address."""
+    print(masking.mask_email(args.email))
 
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
@@ -550,6 +553,7 @@ COMMAND_DESCRIPTIONS = {
     "isbn": "validate an ISBN-13 number",
     "indian-format":"format a number using the Indian numbering system",
     "longest":"find the longest word in given text",
+    "mask-email": "mask an email address for display",
     "weekday": "show the day of the week for a date",
 }
 
@@ -683,6 +687,7 @@ COMMAND_TABLE = {
     "temp-table": run_table,
     "isbn": run_isbn,
     "longest":run_longest,
+    "mask-email": run_mask_email
 }
 
 def finite_float(value: str) -> float:
@@ -1155,6 +1160,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     indian_parser = sub.add_parser("indian-format",help="format a number using the Indian numbering system")
     indian_parser.add_argument("number",type=int,help="integer to format")
+
+    mask_email_parser = sub.add_parser("mask-email",help="mask an email address for display")
+    mask_email_parser.add_argument("email",help="email address to mask")
+
     return parser
 
 
