@@ -59,7 +59,7 @@ from fixit import (
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
-from fixit.dates import days_until
+from fixit.dates import days_until, weekday_name
 
 logger = logging.getLogger(__name__)
 CONVERSIONS = {
@@ -150,7 +150,7 @@ def run_stats(args: argparse.Namespace) -> None:
 
 def run_json(args: argparse.Namespace) -> None:
     try:
-        print(jsonfmt.format_json(args.raw))
+        print(jsonfmt.format_json(args.raw, minify=args.minify))
     except ValueError as e:
         raise ValueError(f"Error: invalid JSON - {e}")
 
@@ -355,6 +355,10 @@ def run_age(args: argparse.Namespace) -> None:
     """Print the age in completed years for a birth date."""
     print(dates.age_in_years(args.birth))
 
+def run_weekday(args: argparse.Namespace) -> None:
+    """Print the day of the week for a date."""
+    print(weekday_name(args.date))
+
 
 def run_timestamp(args: argparse.Namespace) -> None:
     """Print a Unix timestamp as a readable UTC date."""
@@ -549,7 +553,8 @@ COMMAND_DESCRIPTIONS = {
     "isbn": "validate an ISBN-13 number",
     "indian-format":"format a number using the Indian numbering system",
     "longest":"find the longest word in given text",
-    "mask-email": "mask an email address for display"
+    "mask-email": "mask an email address for display",
+    "weekday": "show the day of the week for a date",
 }
 
 
@@ -658,6 +663,7 @@ COMMAND_TABLE = {
     "hash": run_hash,
     "days-until": run_days_until,
     "age": run_age,
+    "weekday": run_weekday,
     "timestamp": run_timestamp,
     "morse": run_morse,
     "mobile": run_mobile,
@@ -781,6 +787,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     js = sub.add_parser("json", help="pretty-print JSON")
     js.add_argument("raw")
+    js.add_argument(
+        "--minify",
+        action="store_true",
+        help="print compact JSON without indentation or spaces between items",
+    )
 
     pal = sub.add_parser("palindrome", help="check if text is a palindrome")
     pal.add_argument("text")
@@ -1016,7 +1027,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     age_parser = sub.add_parser("age", help="calculate age from a birth date")
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
-
+    weekday_parser = sub.add_parser("weekday", help="show the day of the week for a date")
+    weekday_parser.add_argument("date", help="date in YYYY-MM-DD format")
     ts = sub.add_parser(
         "timestamp", help="convert a Unix timestamp to a readable UTC date"
     )
