@@ -1,5 +1,6 @@
 # Contributing to issue
 
+Read this guide in [French](CONTRIBUTING.fr.md).
 Read this guide in [Hindi](CONTRIBUTING.hi.md).
 
 Thanks for helping! This guide walks you through your first pull request.
