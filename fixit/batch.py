@@ -33,7 +33,7 @@ def batch_execution(filepath):
                 result = main(line)
 
             except SystemExit:
-                print(f"Invalid command: {unsplit_line.strip()}")
+                print(f"Invalid command: {unsplit_line}")
 
             
                 
