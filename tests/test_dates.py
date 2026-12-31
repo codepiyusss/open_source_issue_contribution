@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from fixit.cli import main
-from fixit.dates import weekday_name, days_until
+from fixit.dates import add_days, days_until, weekday_name
 
 
 def test_days_until_future_date():
@@ -38,3 +38,39 @@ def test_weekday_name():
 def test_weekday_name_invalid():
     with pytest.raises(ValueError):
         weekday_name("2026-02-30")
+
+def test_add_days_positive():
+    assert add_days("2026-12-20", 15) == "2027-01-04"
+
+
+def test_add_days_negative():
+    assert add_days("2026-12-20", -15) == "2026-12-05"
+
+
+def test_add_days_zero():
+    assert add_days("2026-12-20", 0) == "2026-12-20"
+
+
+def test_add_days_leap_year():
+    assert add_days("2024-02-28", 1) == "2024-02-29"
+
+
+def test_add_days_invalid_date():
+    with pytest.raises(ValueError):
+        add_days("2026-02-30", 5)
+
+    with pytest.raises(ValueError):
+        add_days("25-12-2026", 5)
+
+
+def test_add_days_invalid_offset():
+    with pytest.raises(ValueError):
+        add_days("2026-12-20", 1.5)
+
+    with pytest.raises(ValueError):
+        add_days("2026-12-20", True)
+
+
+def test_add_days_cli(capsys):
+    assert main(["add-days", "2026-12-20", "15"]) == 0
+    assert capsys.readouterr().out == "2027-01-04\n"
