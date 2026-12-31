@@ -15,6 +15,7 @@ from typing import Optional
 from fixit import (
     __version__,
     bases,
+    batch,
     bintext,
     boxes,
     calendars,
@@ -482,6 +483,10 @@ def run_mask_email(args: argparse.Namespace) -> None:
     """Mask an email address."""
     print(masking.mask_email(args.email))
 
+def run_batch_execute(args: argparse.Namespace) -> None:
+    """Execute commands in bulk"""
+    batch.batch_execution(args.filepath)
+
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
@@ -554,6 +559,7 @@ COMMAND_DESCRIPTIONS = {
     "indian-format":"format a number using the Indian numbering system",
     "longest":"find the longest word in given text",
     "mask-email": "mask an email address for display",
+    "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
 }
 
@@ -687,7 +693,8 @@ COMMAND_TABLE = {
     "temp-table": run_table,
     "isbn": run_isbn,
     "longest":run_longest,
-    "mask-email": run_mask_email
+    "mask-email": run_mask_email,
+    "batch_execute" : run_batch_execute
 }
 
 def finite_float(value: str) -> float:
@@ -1164,6 +1171,8 @@ def build_parser() -> argparse.ArgumentParser:
     mask_email_parser = sub.add_parser("mask-email",help="mask an email address for display")
     mask_email_parser.add_argument("email",help="email address to mask")
 
+    batch_execute_parser = sub.add_parser("batch_execute",help="executes fixit commands from a .txt file")
+    batch_execute_parser.add_argument("filepath",help="file to execute commands from")
     return parser
 
 

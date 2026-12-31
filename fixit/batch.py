@@ -1,9 +1,12 @@
 import sys
 import shlex
+from pathlib import Path
 
 def batch_execution(filepath):
+    path = Path(__file__).with_name(filepath)
+    cmd_file_path = str(path.absolute())
     try:
-         cmd_file = open(filepath)
+         cmd_file = open(cmd_file_path)
     except IOError:
         print("file Not Found")
         sys.exit(1)
@@ -16,7 +19,3 @@ def batch_execution(filepath):
             continue
         else:
            continue
-           
-    
-
-batch_execution("commands.txt")
