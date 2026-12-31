@@ -1,0 +1,4 @@
+# Hi
+wc hello
+
+wc hi again
