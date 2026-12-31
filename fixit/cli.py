@@ -1038,6 +1038,10 @@ def build_parser() -> argparse.ArgumentParser:
         "collatz", help="print the Collatz sequence of a positive integer"
     )
     collatz_parser.add_argument("n", type=int, help="starting positive integer")
+    divisors_parser = sub.add_parser(
+            "divisors", help="print all divisors of a positive integer"
+            )
+    divisors_parser.add_argument("n", type=int, help="positive integer")
 
     base = sub.add_parser(
         "base", help="show a non-negative integer in binary, octal and hex"
