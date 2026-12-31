@@ -1,4 +1,4 @@
 # Hi
 wc hello
-
-wc hi again
+ws 
+wc "hi again"
