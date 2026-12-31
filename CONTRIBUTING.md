@@ -12,6 +12,17 @@ For quick answers, see the [Beginner FAQ](docs/FAQ.md).
 
 For guidance on how to review pull requests, please check our [Reviewing Guide](docs/REVIEWING.md).
 - Browse [open issues](../../issues) and filter by `good first issue`.
+### Find unassigned good first issues
+
+You can use the helper script to find open issues labeled `good first issue` that have not been assigned to anyone.
+
+The script requires [GitHub CLI](https://cli.github.com/) to be installed and authenticated. If you haven't authenticated yet, run `gh auth login`.
+
+From the repository root, run:
+
+```bash
+python scripts/find_issues.py
+```
 - See the [Labels Guide](docs/LABELS.md) to understand the repository labels.
 - New to GitHub terms? See the [Glossary](docs/GLOSSARY.md).
 - Comment on the issue to claim it. Wait for a maintainer to assign it to you.
