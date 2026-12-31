@@ -33,6 +33,7 @@ from fixit import (
     health,
     htmltools,
     jsonfmt,
+    jokes,
     lorem,
     morse,
     numbers,
@@ -55,7 +56,7 @@ from fixit import (
     wordcount,
     wordtools,
     words,
-    masking
+    masking,
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
@@ -473,7 +474,7 @@ def run_url_decode(args: argparse.Namespace) -> None:
 
 def run_indian_format(args:argparse.Namespace) -> None:
     print(formatting.indian_format(args.number))
-    
+
 def run_table(args: argparse.Namespace) -> None:
     """Print a Celsius to Fahrenheit conversion table."""
     print(tables.celsius_to_fahrenheit_table(args.start,args.end,args.step))
@@ -481,6 +482,10 @@ def run_table(args: argparse.Namespace) -> None:
 def run_mask_email(args: argparse.Namespace) -> None:
     """Mask an email address."""
     print(masking.mask_email(args.email))
+
+def run_joke(args: argparse.Namespace) -> None:
+    """Print a random programming joke."""
+    print(jokes.get_random_joke())
 
 COMMAND_DESCRIPTIONS = {
     "about": "show the fixit version, Python version and repository URL",
@@ -514,6 +519,7 @@ COMMAND_DESCRIPTIONS = {
     "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
+    "joke": "print a random programming joke",
     "email-check": "check the basic shape of an email address",
     "emi": "calculate monthly loan EMI",
     "sip": "estimate the value of a monthly investment (SIP)",
@@ -686,8 +692,9 @@ COMMAND_TABLE = {
     "indian-format":run_indian_format,
     "temp-table": run_table,
     "isbn": run_isbn,
-    "longest":run_longest,
-    "mask-email": run_mask_email
+    "longest": run_longest,
+    "mask-email": run_mask_email,
+    "joke": run_joke,
 }
 
 def finite_float(value: str) -> float:
@@ -947,7 +954,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     cn = sub.add_parser("coin", help="flip a coin")
     cn.add_argument("--count", type=int, default=1, help="number of flips (default: 1)")
-    
+
     eb = sub.add_parser("eightball", help="answer a yes/no question")
     eb.add_argument("question", help="the question to ask")
 
@@ -1163,6 +1170,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     mask_email_parser = sub.add_parser("mask-email",help="mask an email address for display")
     mask_email_parser.add_argument("email",help="email address to mask")
+
+    sub.add_parser("joke", help="print a random programming joke")
 
     return parser
 

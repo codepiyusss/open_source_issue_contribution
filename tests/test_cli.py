@@ -5,6 +5,7 @@ import logging
 import pytest
 
 from fixit.cli import build_parser, main
+from fixit.jokes import JOKES
 
 
 def test_box_command(capsys):
@@ -512,3 +513,9 @@ def test_json_minify_invalid_input(capsys):
     assert result == 1
     assert captured.out == ""
     assert "invalid JSON" in captured.err
+
+def test_joke_command(capsys):
+    result = main(["joke"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() in JOKES
