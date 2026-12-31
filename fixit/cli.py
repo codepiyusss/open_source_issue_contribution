@@ -35,6 +35,7 @@ from fixit import (
     jsonfmt,
     jokes,
     lorem,
+    masking,
     morse,
     numbers,
     password,
@@ -54,9 +55,8 @@ from fixit import (
     validators,
     vowels,
     wordcount,
-    wordtools,
     words,
-    masking,
+    wordtools,
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
@@ -309,6 +309,12 @@ def run_rps(args: argparse.Namespace) -> None:
     print(f"You: {args.choice}, Computer: {computer_choice}. {result}")
 
 
+def run_tictactoe(args: argparse.Namespace) -> None:
+    """Check the state of a Tic-Tac-Toe board."""
+    result = games.check_tictactoe(args.board)
+    print(result)
+
+
 def run_bmi(args: argparse.Namespace) -> None:
     bmi = health.calculate_bmi(args.kg, args.cm)
 
@@ -488,6 +494,7 @@ def run_joke(args: argparse.Namespace) -> None:
     print(jokes.get_random_joke())
 
 COMMAND_DESCRIPTIONS = {
+    "tictactoe": "check the state of a Tic-Tac-Toe board",
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
     "age": "calculate age from a birth date",
@@ -656,6 +663,7 @@ COMMAND_TABLE = {
     "coin": run_coin,
     "eightball": run_eightball,
     "dice": run_dice,
+    "tictactoe": run_tictactoe,
     "binary-text": run_binary_text,
     "bmi": run_bmi,
     "box": run_box,
@@ -733,6 +741,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="enable verbose logging",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+    tictactoe_parser = sub.add_parser(
+        "tictactoe",
+        help="check the state of a Tic-Tac-Toe board",
+    )
+
+    tictactoe_parser.add_argument(
+        "board",
+        help="9-character board using X, O, and -",
+    )
 
     box_parser = sub.add_parser(
         "box", help="draw an ASCII box around text"
@@ -1154,7 +1171,7 @@ def build_parser() -> argparse.ArgumentParser:
         "discount", type=finite_float, help="discount percentage (0-100)"
     )
 
-    lst = sub.add_parser("list", help="list every command with a short description")
+    sub.add_parser("list", help="list every command with a short description")
 
     sub.add_parser(
         "about", help="show the fixit version, Python version and repository URL"
