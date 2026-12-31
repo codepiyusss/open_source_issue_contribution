@@ -55,3 +55,47 @@ def magic_8_ball(question: str, rng: random.Random | None = None) -> str:
 
     index = rng.randint(0, len(ANSWERS) - 1)
     return ANSWERS[index]
+
+
+def check_tictactoe(board: str) -> str:
+    """Return the current state of a 3x3 Tic-Tac-Toe board."""
+    if len(board) != 9:
+        raise ValueError("Board must contain exactly 9 characters.")
+
+    if any(cell not in "XO-" for cell in board):
+        raise ValueError("Board can contain only X, O, and -.")
+
+    winning_lines = (
+        (0, 1, 2),
+        (3, 4, 5),
+        (6, 7, 8),
+        (0, 3, 6),
+        (1, 4, 7),
+        (2, 5, 8),
+        (0, 4, 8),
+        (2, 4, 6),
+    )
+
+    x_wins = any(
+        all(board[index] == "X" for index in line)
+        for line in winning_lines
+    )
+
+    o_wins = any(
+        all(board[index] == "O" for index in line)
+        for line in winning_lines
+    )
+
+    if x_wins and o_wins:
+        raise ValueError("Both players cannot win.")
+
+    if x_wins:
+        return "X wins"
+
+    if o_wins:
+        return "O wins"
+
+    if "-" not in board:
+        return "Draw"
+
+    return "In progress"

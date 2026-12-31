@@ -18,6 +18,7 @@ from fixit import (
     batch,
     bintext,
     boxes,
+    calc,
     calendars,
     coin,
     colorize,
@@ -33,8 +34,10 @@ from fixit import (
     hashing,
     health,
     htmltools,
+    jokes,
     jsonfmt,
     lorem,
+    masking,
     morse,
     numbers,
     password,
@@ -54,9 +57,8 @@ from fixit import (
     validators,
     vowels,
     wordcount,
-    wordtools,
     words,
-    masking
+    wordtools,
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
@@ -309,6 +311,12 @@ def run_rps(args: argparse.Namespace) -> None:
     print(f"You: {args.choice}, Computer: {computer_choice}. {result}")
 
 
+def run_tictactoe(args: argparse.Namespace) -> None:
+    """Check the state of a Tic-Tac-Toe board."""
+    result = games.check_tictactoe(args.board)
+    print(result)
+
+
 def run_bmi(args: argparse.Namespace) -> None:
     bmi = health.calculate_bmi(args.kg, args.cm)
 
@@ -474,7 +482,7 @@ def run_url_decode(args: argparse.Namespace) -> None:
 
 def run_indian_format(args:argparse.Namespace) -> None:
     print(formatting.indian_format(args.number))
-    
+
 def run_table(args: argparse.Namespace) -> None:
     """Print a Celsius to Fahrenheit conversion table."""
     print(tables.celsius_to_fahrenheit_table(args.start,args.end,args.step))
@@ -483,11 +491,21 @@ def run_mask_email(args: argparse.Namespace) -> None:
     """Mask an email address."""
     print(masking.mask_email(args.email))
 
+def run_joke(args: argparse.Namespace) -> None:
+    """Print a random programming joke."""
+    print(jokes.get_random_joke())
+
+def run_calc(args: argparse.Namespace) -> None:
+    """Evaluate a mathematical expression."""
+    print(calc.calculate(args.expression))
+
 def run_batch_execute(args: argparse.Namespace) -> None:
     """Execute commands in bulk"""
     batch.batch_execution(args.filepath)
 
+
 COMMAND_DESCRIPTIONS = {
+    "tictactoe": "check the state of a Tic-Tac-Toe board",
     "about": "show the fixit version, Python version and repository URL",
     "acronym": "build an acronym from the first letter of every word",
     "age": "calculate age from a birth date",
@@ -500,6 +518,7 @@ COMMAND_DESCRIPTIONS = {
     "vowels": "count vowels and consonants in a text",
     "bytes": "show a byte count in a human-readable unit",
     "calendar": "print a calendar for a month",
+    "calc": "evaluate a mathematical expression",
     "case": "convert text between naming conventions",
     "char-freq": "count how often each letter or digit appears",
     "coin": "flip a coin",
@@ -519,6 +538,7 @@ COMMAND_DESCRIPTIONS = {
     "discount": "show the final price after a discount",
     "hash": "print the hash of a text",
     "interest": "calculate simple or compound interest",
+    "joke": "print a random programming joke",
     "email-check": "check the basic shape of an email address",
     "emi": "calculate monthly loan EMI",
     "sip": "estimate the value of a monthly investment (SIP)",
@@ -656,6 +676,7 @@ COMMAND_TABLE = {
     "coin": run_coin,
     "eightball": run_eightball,
     "dice": run_dice,
+    "tictactoe": run_tictactoe,
     "binary-text": run_binary_text,
     "bmi": run_bmi,
     "box": run_box,
@@ -694,7 +715,9 @@ COMMAND_TABLE = {
     "isbn": run_isbn,
     "longest":run_longest,
     "mask-email": run_mask_email,
-    "batch_execute" : run_batch_execute
+    "joke": run_joke,
+    "calc": run_calc,
+    "batch_execute" : run_batch_execute,
 }
 
 def finite_float(value: str) -> float:
@@ -733,6 +756,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="enable verbose logging",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+    tictactoe_parser = sub.add_parser(
+        "tictactoe",
+        help="check the state of a Tic-Tac-Toe board",
+    )
+
+    tictactoe_parser.add_argument(
+        "board",
+        help="9-character board using X, O, and -",
+    )
 
     box_parser = sub.add_parser(
         "box", help="draw an ASCII box around text"
@@ -954,7 +986,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     cn = sub.add_parser("coin", help="flip a coin")
     cn.add_argument("--count", type=int, default=1, help="number of flips (default: 1)")
-    
+
     eb = sub.add_parser("eightball", help="answer a yes/no question")
     eb.add_argument("question", help="the question to ask")
 
@@ -1154,7 +1186,7 @@ def build_parser() -> argparse.ArgumentParser:
         "discount", type=finite_float, help="discount percentage (0-100)"
     )
 
-    lst = sub.add_parser("list", help="list every command with a short description")
+    sub.add_parser("list", help="list every command with a short description")
 
     sub.add_parser(
         "about", help="show the fixit version, Python version and repository URL"
@@ -1170,9 +1202,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     mask_email_parser = sub.add_parser("mask-email",help="mask an email address for display")
     mask_email_parser.add_argument("email",help="email address to mask")
+    
+    sub.add_parser("joke", help="print a random programming joke")
+
+    calc_parser = sub.add_parser("calc", help="evaluate a mathematical expression")
+    calc_parser.add_argument("expression", help="mathematical expression to evaluate")
 
     batch_execute_parser = sub.add_parser("batch_execute",help="executes fixit commands from a .txt file")
     batch_execute_parser.add_argument("filepath",help="file to execute commands from")
+    
     return parser
 
 
