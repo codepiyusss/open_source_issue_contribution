@@ -17,6 +17,7 @@ from fixit import (
     bases,
     bintext,
     boxes,
+    calc,
     calendars,
     coin,
     colorize,
@@ -32,8 +33,8 @@ from fixit import (
     hashing,
     health,
     htmltools,
-    jsonfmt,
     jokes,
+    jsonfmt,
     lorem,
     masking,
     morse,
@@ -493,6 +494,10 @@ def run_joke(args: argparse.Namespace) -> None:
     """Print a random programming joke."""
     print(jokes.get_random_joke())
 
+def run_calc(args: argparse.Namespace) -> None:
+    """Evaluate a mathematical expression."""
+    print(calc.calculate(args.expression))
+
 COMMAND_DESCRIPTIONS = {
     "tictactoe": "check the state of a Tic-Tac-Toe board",
     "about": "show the fixit version, Python version and repository URL",
@@ -507,6 +512,7 @@ COMMAND_DESCRIPTIONS = {
     "vowels": "count vowels and consonants in a text",
     "bytes": "show a byte count in a human-readable unit",
     "calendar": "print a calendar for a month",
+    "calc": "evaluate a mathematical expression",
     "case": "convert text between naming conventions",
     "char-freq": "count how often each letter or digit appears",
     "coin": "flip a coin",
@@ -703,6 +709,7 @@ COMMAND_TABLE = {
     "longest": run_longest,
     "mask-email": run_mask_email,
     "joke": run_joke,
+    "calc": run_calc,
 }
 
 def finite_float(value: str) -> float:
@@ -1189,6 +1196,9 @@ def build_parser() -> argparse.ArgumentParser:
     mask_email_parser.add_argument("email",help="email address to mask")
 
     sub.add_parser("joke", help="print a random programming joke")
+
+    calc_parser = sub.add_parser("calc", help="evaluate a mathematical expression")
+    calc_parser.add_argument("expression", help="mathematical expression to evaluate")
 
     return parser
 
