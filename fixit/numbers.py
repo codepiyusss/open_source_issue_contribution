@@ -150,3 +150,13 @@ def factorial(n: int) -> int:
     for value in range(2, n + 1):
         result *= value
     return result
+
+
+def divisors(n: int) -> List[int]:
+    """Return all divisors of n in ascending order."""
+    _check_positive(n)
+    result = []
+    for i in range(1, n + 1):
+        if n % i == 0:
+            result.append(i)
+        return result
