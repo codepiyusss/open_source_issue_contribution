@@ -400,7 +400,10 @@ def run_factorial(args: argparse.Namespace) -> None:
 def run_collatz(args: argparse.Namespace) -> None:
     """Print the Collatz sequence of a positive integer."""
     print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
-
+    
+def run_divisors(args: argparse.Namespace) -> None:
+    """Print all divisors of a positive integer."""
+    print(" ".join(str(value) for value in numbers.divisors(args.n)))
 
 def run_morse(args: argparse.Namespace) -> None:
     try:
@@ -519,6 +522,7 @@ COMMAND_DESCRIPTIONS = {
     "eightball": "answer a yes/no question using a Magic 8-Ball",
     "completion": "print a shell completion script",
     "collatz": "print the Collatz sequence of a positive integer",
+    "divisors": "print all divisors of a positive integer",
     "convert": "convert units",
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
@@ -678,6 +682,7 @@ COMMAND_TABLE = {
     "gcd": run_gcd,
     "digit-sum": run_digit_sum,
     "collatz": run_collatz,
+    "divisors": run_divisors,
     "armstrong": run_armstrong,
     "base": run_base,
     "hash": run_hash,
