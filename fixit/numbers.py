@@ -155,7 +155,7 @@ def factorial(n: int) -> int:
 def divisors(n: int) -> List[int]:
     """Return all divisors of n in ascending order."""
     if not isinstance(n, int) or isinstance(n, bool) or n < 1:
-    raise ValueError("n must be a positive integer")
+        raise ValueError("n must be a positive integer")
 
     
     result = []
