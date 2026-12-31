@@ -231,6 +231,10 @@ def run_roman(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
 
+def run_add_days(args: argparse.Namespace) -> None:
+    """Add or subtract days from a date."""
+    print(dates.add_days(args.date, args.days))
+
 def run_words(args: argparse.Namespace) -> None:
     """Print a number as words"""
     print(words.number_to_words(args.number))
@@ -521,6 +525,7 @@ COMMAND_DESCRIPTIONS = {
     "collatz": "print the Collatz sequence of a positive integer",
     "convert": "convert units",
     "days-until": "count the days until a date",
+    "add-days": "add or subtract days from a date",
     "dice": "roll dice using NdM notation",
     "doctor": "check that fixit is installed correctly",
     "factorial": "calculate the factorial of a non-negative integer",
@@ -682,6 +687,7 @@ COMMAND_TABLE = {
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
+    "add-days": run_add_days,
     "age": run_age,
     "weekday": run_weekday,
     "timestamp": run_timestamp,
@@ -1055,7 +1061,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     du = sub.add_parser("days-until", help="count the days until a date")
     du.add_argument("date", help="target date in YYYY-MM-DD format")
-
+    add_days_parser = sub.add_parser("add-days",help="add or subtract days from a date",)
+    add_days_parser.add_argument("date", help="date in YYYY-MM-DD format")
+    add_days_parser.add_argument("days", type=int, help="number of days to add (negative to subtract)")
     age_parser = sub.add_parser("age", help="calculate age from a birth date")
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
     weekday_parser = sub.add_parser("weekday", help="show the day of the week for a date")
