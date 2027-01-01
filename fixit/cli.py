@@ -508,6 +508,11 @@ def run_mask_email(args: argparse.Namespace) -> None:
     """Mask an email address."""
     print(masking.mask_email(args.email))
 
+
+def run_mask_number(args: argparse.Namespace) -> None:
+    """Print a number with all but the last four digits masked."""
+    print(masking.mask_number(args.number))
+
 def run_joke(args: argparse.Namespace) -> None:
     """Print a random programming joke."""
     print(jokes.get_random_joke())
@@ -600,6 +605,7 @@ COMMAND_DESCRIPTIONS = {
     "indian-format":"format a number using the Indian numbering system",
     "longest":"find the longest word in given text",
     "mask-email": "mask an email address for display",
+    "mask-number": "mask all but the last four digits of a number",
     "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
 }
@@ -740,6 +746,7 @@ COMMAND_TABLE = {
     "isbn": run_isbn,
     "longest":run_longest,
     "mask-email": run_mask_email,
+    "mask-number": run_mask_number,
     "joke": run_joke,
     "calc": run_calc,
     "batch_execute" : run_batch_execute,
@@ -1241,6 +1248,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     mask_email_parser = sub.add_parser("mask-email",help="mask an email address for display")
     mask_email_parser.add_argument("email",help="email address to mask")
+
+    mask_number_parser = sub.add_parser(
+        "mask-number", help="mask all but the last four digits of a number"
+    )
+    mask_number_parser.add_argument("number", help="number to mask")
     
     sub.add_parser("joke", help="print a random programming joke")
 
