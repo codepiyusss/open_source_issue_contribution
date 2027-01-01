@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from fixit.cli import main
-from fixit.dates import add_days, days_until, weekday_name, date_diffrence
+from fixit.dates import add_days, days_until, weekday_name, date_difference
 
 
 def test_days_until_future_date():
@@ -76,8 +76,8 @@ def test_add_days_cli(capsys):
     assert capsys.readouterr().out == "2027-01-04\n"
 
 def test_date_difference():
-    assert date_diffrence("01/01/2025", "05/01/2025") == 4
+    assert date_difference("01/01/2025", "05/01/2025") == 4
 
 
 def test_date_difference_edge_case():
-    assert date_diffrence("01/01/2025", "01/01/2025") == 0
+    assert date_difference("01/01/2025", "01/01/2025") == 0
