@@ -79,7 +79,7 @@ def weekday_name(value):
     d = date.fromisoformat(value)
     return d.strftime("%A")
 
-def date_diffrence(date_1, date_2):
+def date_difference(date_1, date_2):
 
     try:
         start_date = datetime.strptime(str(date_1), "%d/%m/%Y")
