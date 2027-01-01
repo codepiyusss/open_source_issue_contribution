@@ -378,6 +378,11 @@ def run_age(args: argparse.Namespace) -> None:
     """Print the age in completed years for a birth date."""
     print(dates.age_in_years(args.birth))
 
+def run_next_birthday(args: argparse.Namespace) -> None:
+    """Print the number of days until the next birthday."""
+    # Delegate the calculation to fixit.dates.next_birthday and print the result.
+    print(dates.next_birthday(args.birth))
+
 def run_weekday(args: argparse.Namespace) -> None:
     """Print the day of the week for a date."""
     print(weekday_name(args.date))
@@ -568,6 +573,7 @@ COMMAND_DESCRIPTIONS = {
     "morse": "encode or decode Morse code",
     "nato": "spell text with the NATO phonetic alphabet",
     "mobile": "validate an Indian mobile number",
+    "next-birthday": "count the days until the next birthday",
     "palindrome": "check if text is a palindrome",
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
@@ -715,6 +721,7 @@ COMMAND_TABLE = {
     "days-until": run_days_until,
     "add-days": run_add_days,
     "age": run_age,
+    "next-birthday": run_next_birthday,
     "weekday": run_weekday,
     "timestamp": run_timestamp,
     "morse": run_morse,
@@ -1105,6 +1112,11 @@ def build_parser() -> argparse.ArgumentParser:
     add_days_parser.add_argument("days", type=int, help="number of days to add (negative to subtract)")
     age_parser = sub.add_parser("age", help="calculate age from a birth date")
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
+    # Register the `next-birthday` subcommand matching the `age` command pattern.
+    next_birthday_parser = sub.add_parser(
+        "next-birthday", help="count the days until the next birthday"
+    )
+    next_birthday_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
     weekday_parser = sub.add_parser("weekday", help="show the day of the week for a date")
     weekday_parser.add_argument("date", help="date in YYYY-MM-DD format")
     ts = sub.add_parser(
