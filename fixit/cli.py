@@ -278,6 +278,11 @@ def run_playful(args: argparse.Namespace) -> None:
     """Replace letters a, e, i, o, s, and t with 4, 3, 1, 0, 5, and 7, regardless of case. Preserve all other characters."""
     print(playful.leetspeak(args.text))
 
+
+def run_nato(args: argparse.Namespace) -> None:
+    """Spell text with the NATO phonetic alphabet."""
+    print(playful.nato(args.text))
+
 def run_leap_year(args: argparse.Namespace) -> None:
     try:
         year = int(args.year)
@@ -541,6 +546,7 @@ COMMAND_DESCRIPTIONS = {
     "list": "list every command with a short description",
     "lorem": "generate lorem ipsum text",
     "morse": "encode or decode Morse code",
+    "nato": "spell text with the NATO phonetic alphabet",
     "mobile": "validate an Indian mobile number",
     "palindrome": "check if text is a palindrome",
     "password": "generate a password",
@@ -661,6 +667,7 @@ COMMAND_TABLE = {
     "color": run_color,
     "rot13": run_rot13,
     "leet" : run_playful,
+    "nato": run_nato,
     "leap-year": run_leap_year,
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
@@ -947,6 +954,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     leet=sub.add_parser("leet",help="Print text converted to leetspeak")
     leet.add_argument("text", help ="text to convert leetspeak" )
+
+    nato_parser = sub.add_parser(
+        "nato", help="spell text with the NATO phonetic alphabet"
+    )
+    nato_parser.add_argument("text", help="text to spell")
 
     ly = sub.add_parser("leap-year", help="check if a year is a leap year")
     ly.add_argument("year")
