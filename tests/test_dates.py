@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from fixit.cli import main
-from fixit.dates import add_days, days_until, weekday_name
+from fixit.dates import add_days, days_until, week_number, weekday_name
 
 
 def test_days_until_future_date():
@@ -74,3 +74,31 @@ def test_add_days_invalid_offset():
 def test_add_days_cli(capsys):
     assert main(["add-days", "2026-12-20", "15"]) == 0
     assert capsys.readouterr().out == "2027-01-04\n"
+
+
+def test_week_number_normal():
+    assert week_number("2026-12-29") == "2026-W53"
+
+
+def test_week_number_iso_year_before_calendar_year():
+    assert week_number("2027-01-01") == "2026-W53"
+
+
+def test_week_number_iso_year_after_calendar_year():
+    assert week_number("2025-12-29") == "2026-W01"
+
+
+@pytest.mark.parametrize("value", ["2026-02-30", "29-12-2026", "not-a-date"])
+def test_week_number_invalid(value):
+    with pytest.raises(ValueError):
+        week_number(value)
+
+
+def test_week_number_cli(capsys):
+    assert main(["week-number", "2026-12-29"]) == 0
+    assert capsys.readouterr().out == "2026-W53\n"
+
+
+def test_week_number_cli_invalid(capsys):
+    assert main(["week-number", "not-a-date"]) == 1
+    assert "YYYY-MM-DD" in capsys.readouterr().err
