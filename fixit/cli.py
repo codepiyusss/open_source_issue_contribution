@@ -32,8 +32,8 @@ from fixit import (
     hashing,
     health,
     htmltools,
-    jsonfmt,
     jokes,
+    jsonfmt,
     lorem,
     masking,
     morse,
@@ -276,6 +276,11 @@ def run_rot13(args: argparse.Namespace) -> None:
 def run_playful(args: argparse.Namespace) -> None:
     """Replace letters a, e, i, o, s, and t with 4, 3, 1, 0, 5, and 7, regardless of case. Preserve all other characters."""
     print(playful.leetspeak(args.text))
+
+
+def run_scramble(args: argparse.Namespace) -> None:
+    """Print a word with its letters scrambled."""
+    print(playful.scramble_word(args.word))
 
 def run_leap_year(args: argparse.Namespace) -> None:
     try:
@@ -548,6 +553,7 @@ COMMAND_DESCRIPTIONS = {
     "html-escape": "escape or unescape HTML special characters",
     "rot13": "shift every letter by 13 places",
     "leet":"leetspeak conversion",
+    "scramble": "shuffle the letters of a word",
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
     "stats": "calculate the mean, median and mode of numbers",
@@ -655,6 +661,7 @@ COMMAND_TABLE = {
     "color": run_color,
     "rot13": run_rot13,
     "leet" : run_playful,
+    "scramble": run_scramble,
     "leap-year": run_leap_year,
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
@@ -940,6 +947,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     leet=sub.add_parser("leet",help="Print text converted to leetspeak")
     leet.add_argument("text", help ="text to convert leetspeak" )
+
+    scramble = sub.add_parser("scramble", help="shuffle the letters of a word")
+    scramble.add_argument("word", help="word to scramble")
 
     ly = sub.add_parser("leap-year", help="check if a year is a leap year")
     ly.add_argument("year")
