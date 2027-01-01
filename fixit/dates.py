@@ -3,6 +3,7 @@
 import re
 from datetime import date, timedelta, datetime
 from typing import Optional, Union
+from sys import exit as sys_exit
 
 
 def add_days(value: str, days: int) -> str:
@@ -85,6 +86,7 @@ def date_diffrence(date_1, date_2):
         end_date = datetime.strptime(str(date_2), "%d/%m/%Y")
     except ValueError:
         print("Invalid Args, format is DD/MM/YYYY")
+        sys_exit(1)
 
     return abs((end_date-start_date).days)
 
