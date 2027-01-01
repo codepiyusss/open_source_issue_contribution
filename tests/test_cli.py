@@ -519,3 +519,21 @@ def test_joke_command(capsys):
 
     assert result == 0
     assert capsys.readouterr().out.strip() in JOKES
+
+
+def test_scramble_command(capsys):
+    result = main(["scramble", "python"])
+    output = capsys.readouterr().out.strip()
+
+    assert result == 0
+    assert sorted(output) == sorted("python")
+    assert output != "python"
+
+
+def test_scramble_command_invalid_input(capsys):
+    result = main(["scramble", "123"])
+    captured = capsys.readouterr()
+
+    assert result == 1
+    assert captured.out == ""
+    assert "letters" in captured.err
