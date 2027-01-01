@@ -284,6 +284,11 @@ def run_playful(args: argparse.Namespace) -> None:
     print(playful.leetspeak(args.text))
 
 
+def run_nato(args: argparse.Namespace) -> None:
+    """Spell text with the NATO phonetic alphabet."""
+    print(playful.nato(args.text))
+
+
 def run_scramble(args: argparse.Namespace) -> None:
     """Print a word with its letters scrambled."""
     print(playful.scramble_word(args.word))
@@ -561,6 +566,7 @@ COMMAND_DESCRIPTIONS = {
     "list": "list every command with a short description",
     "lorem": "generate lorem ipsum text",
     "morse": "encode or decode Morse code",
+    "nato": "spell text with the NATO phonetic alphabet",
     "mobile": "validate an Indian mobile number",
     "palindrome": "check if text is a palindrome",
     "password": "generate a password",
@@ -683,6 +689,7 @@ COMMAND_TABLE = {
     "color": run_color,
     "rot13": run_rot13,
     "leet" : run_playful,
+    "nato": run_nato,
     "scramble": run_scramble,
     "leap-year": run_leap_year,
     "fibonacci": run_fibonacci,
@@ -973,6 +980,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     leet=sub.add_parser("leet",help="Print text converted to leetspeak")
     leet.add_argument("text", help ="text to convert leetspeak" )
+
+    nato_parser = sub.add_parser(
+        "nato", help="spell text with the NATO phonetic alphabet"
+    )
+    nato_parser.add_argument("text", help="text to spell")
 
     scramble = sub.add_parser("scramble", help="shuffle the letters of a word")
     scramble.add_argument("word", help="word to scramble")
