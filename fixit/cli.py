@@ -15,6 +15,7 @@ from typing import Optional
 from fixit import (
     __version__,
     bases,
+    batch,
     bintext,
     boxes,
     calc,
@@ -505,6 +506,11 @@ def run_calc(args: argparse.Namespace) -> None:
     """Evaluate a mathematical expression."""
     print(calc.calculate(args.expression))
 
+def run_batch_execute(args: argparse.Namespace) -> None:
+    """Execute commands in bulk"""
+    batch.batch_execution(args.filepath)
+
+
 COMMAND_DESCRIPTIONS = {
     "tictactoe": "check the state of a Tic-Tac-Toe board",
     "about": "show the fixit version, Python version and repository URL",
@@ -582,6 +588,7 @@ COMMAND_DESCRIPTIONS = {
     "indian-format":"format a number using the Indian numbering system",
     "longest":"find the longest word in given text",
     "mask-email": "mask an email address for display",
+    "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
 }
 
@@ -717,10 +724,11 @@ COMMAND_TABLE = {
     "indian-format":run_indian_format,
     "temp-table": run_table,
     "isbn": run_isbn,
-    "longest": run_longest,
+    "longest":run_longest,
     "mask-email": run_mask_email,
     "joke": run_joke,
     "calc": run_calc,
+    "batch_execute" : run_batch_execute,
 }
 
 def finite_float(value: str) -> float:
@@ -1211,12 +1219,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     mask_email_parser = sub.add_parser("mask-email",help="mask an email address for display")
     mask_email_parser.add_argument("email",help="email address to mask")
-
+    
     sub.add_parser("joke", help="print a random programming joke")
 
     calc_parser = sub.add_parser("calc", help="evaluate a mathematical expression")
     calc_parser.add_argument("expression", help="mathematical expression to evaluate")
 
+    batch_execute_parser = sub.add_parser("batch_execute",help="executes fixit commands from a .txt file")
+    batch_execute_parser.add_argument("filepath",help="file to execute commands from")
+    
     return parser
 
 
