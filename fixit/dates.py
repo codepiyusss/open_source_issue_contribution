@@ -77,3 +77,17 @@ def days_until(target_date: str, today: Optional[Union[date, str]] = None) -> in
 def weekday_name(value):
     d = date.fromisoformat(value)
     return d.strftime("%A")
+
+
+def week_number(value: str) -> str:
+    """Return the ISO week of a date as YYYY-Www."""
+    if not isinstance(value, str) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) is None:
+        raise ValueError("date must use YYYY-MM-DD format")
+
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError("date must be a valid YYYY-MM-DD date") from exc
+
+    iso = parsed.isocalendar()
+    return f"{iso.year:04d}-W{iso.week:02d}"

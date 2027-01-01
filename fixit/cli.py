@@ -62,7 +62,7 @@ from fixit import (
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
-from fixit.dates import days_until, weekday_name
+from fixit.dates import days_until, week_number, weekday_name
 
 logger = logging.getLogger(__name__)
 CONVERSIONS = {
@@ -383,6 +383,11 @@ def run_weekday(args: argparse.Namespace) -> None:
     print(weekday_name(args.date))
 
 
+def run_week_number(args: argparse.Namespace) -> None:
+    """Print the ISO week number of a date."""
+    print(week_number(args.date))
+
+
 def run_timestamp(args: argparse.Namespace) -> None:
     """Print a Unix timestamp as a readable UTC date."""
     print(timestamps.format_timestamp(args.timestamp))
@@ -602,6 +607,7 @@ COMMAND_DESCRIPTIONS = {
     "mask-email": "mask an email address for display",
     "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
+    "week-number": "show the ISO week number of a date",
 }
 
 
@@ -716,6 +722,7 @@ COMMAND_TABLE = {
     "add-days": run_add_days,
     "age": run_age,
     "weekday": run_weekday,
+    "week-number": run_week_number,
     "timestamp": run_timestamp,
     "morse": run_morse,
     "mobile": run_mobile,
@@ -1107,6 +1114,10 @@ def build_parser() -> argparse.ArgumentParser:
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
     weekday_parser = sub.add_parser("weekday", help="show the day of the week for a date")
     weekday_parser.add_argument("date", help="date in YYYY-MM-DD format")
+    week_number_parser = sub.add_parser(
+        "week-number", help="show the ISO week number of a date"
+    )
+    week_number_parser.add_argument("date", help="date in YYYY-MM-DD format")
     ts = sub.add_parser(
         "timestamp", help="convert a Unix timestamp to a readable UTC date"
     )
