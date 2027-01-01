@@ -520,6 +520,9 @@ def run_batch_execute(args: argparse.Namespace) -> None:
     """Execute commands in bulk"""
     batch.batch_execution(args.filepath)
 
+def run_date_diffrence(args: argparse.Namespace):
+    print(dates.date_diffrence(args.date_1, args.date_2))
+
 
 COMMAND_DESCRIPTIONS = {
     "tictactoe": "check the state of a Tic-Tac-Toe board",
@@ -601,6 +604,7 @@ COMMAND_DESCRIPTIONS = {
     "longest":"find the longest word in given text",
     "mask-email": "mask an email address for display",
     "batch_execute" : "executes fixit commands from a .txt file",
+    "date_diffrence" : "Finds the diffrence between two dates",
     "weekday": "show the day of the week for a date",
 }
 
@@ -743,6 +747,7 @@ COMMAND_TABLE = {
     "joke": run_joke,
     "calc": run_calc,
     "batch_execute" : run_batch_execute,
+    "date_diffrence" : run_date_diffrence,
 }
 
 def finite_float(value: str) -> float:
@@ -1249,6 +1254,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     batch_execute_parser = sub.add_parser("batch_execute",help="executes fixit commands from a .txt file")
     batch_execute_parser.add_argument("filepath",help="file to execute commands from")
+
+    date_diffrence_parser = sub.add_parser("date_diffrence",help="Find the difference between two dates")
+    date_diffrence_parser.add_argument("date_1",help="The first date")
+    date_diffrence_parser.add_argument("date_2",help="The second date")
     
     return parser
 
