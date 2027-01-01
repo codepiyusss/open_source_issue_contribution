@@ -45,3 +45,8 @@ def test_format_json_keeps_key_order_by_default():
     output = format_json('{"b": 1, "a": 2}')
 
     assert output.index('"b"') < output.index('"a"')
+def test_format_json_idempotent():
+    output1 = format_json('{"a":1}')
+    output2 = format_json('{"a":1}')
+    assert output1 == output2
+

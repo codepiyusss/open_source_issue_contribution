@@ -10,6 +10,8 @@ from fixit.numbers import digit_sum
 
 from fixit.numbers import pascal_triangle
 
+from fixit.numbers import divisors
+
 
 def test_digit_sum_normal():
     assert digit_sum(1234) == 10
@@ -111,3 +113,20 @@ def test_factorial_upper_bound():
 def test_factorial_invalid_input(n):
     with pytest.raises(ValueError):
         numbers.factorial(n)
+
+
+def test_divisors_of_28():
+    assert divisors(28) == [1, 2, 4, 7, 14, 28]
+
+
+def test_divisors_of_one():
+    assert divisors(1) == [1]
+
+
+def test_divisors_of_prime():
+    assert divisors(7) == [1, 7]
+
+
+def test_divisors_rejects_zero():
+    with pytest.raises(ValueError):
+        divisors(0)

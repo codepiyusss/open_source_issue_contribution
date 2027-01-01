@@ -1,9 +1,25 @@
 """Date-related calculations."""
 
 import re
-from datetime import date
+from datetime import date, timedelta
 from typing import Optional, Union
 
+
+def add_days(value: str, days: int) -> str:
+    """Return the date after adding the specified number of days."""
+    if not isinstance(value, str) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) is None:
+        raise ValueError("date must use YYYY-MM-DD format")
+
+    if isinstance(days, bool) or not isinstance(days, int):
+        raise ValueError("days must be an integer")
+
+    try:
+        start_date = date.fromisoformat(value)
+        result = start_date + timedelta(days=days)
+    except (ValueError, OverflowError) as exc:
+        raise ValueError("invalid date or day offset") from exc
+
+    return result.isoformat()
 
 def age_in_years(birth: str, today: Optional[date] = None) -> int:
     """Return completed years between a birth date and today.

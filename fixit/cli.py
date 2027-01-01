@@ -15,6 +15,7 @@ from typing import Optional
 from fixit import (
     __version__,
     bases,
+    batch,
     bintext,
     boxes,
     calc,
@@ -231,6 +232,10 @@ def run_roman(args: argparse.Namespace) -> None:
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
 
+def run_add_days(args: argparse.Namespace) -> None:
+    """Add or subtract days from a date."""
+    print(dates.add_days(args.date, args.days))
+
 def run_words(args: argparse.Namespace) -> None:
     """Print a number as words"""
     print(words.number_to_words(args.number))
@@ -282,6 +287,11 @@ def run_playful(args: argparse.Namespace) -> None:
 def run_nato(args: argparse.Namespace) -> None:
     """Spell text with the NATO phonetic alphabet."""
     print(playful.nato(args.text))
+
+
+def run_scramble(args: argparse.Namespace) -> None:
+    """Print a word with its letters scrambled."""
+    print(playful.scramble_word(args.word))
 
 def run_leap_year(args: argparse.Namespace) -> None:
     try:
@@ -405,7 +415,10 @@ def run_factorial(args: argparse.Namespace) -> None:
 def run_collatz(args: argparse.Namespace) -> None:
     """Print the Collatz sequence of a positive integer."""
     print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
-
+    
+def run_divisors(args: argparse.Namespace) -> None:
+    """Print all divisors of a positive integer."""
+    print(" ".join(str(value) for value in numbers.divisors(args.n)))
 
 def run_morse(args: argparse.Namespace) -> None:
     try:
@@ -503,6 +516,11 @@ def run_calc(args: argparse.Namespace) -> None:
     """Evaluate a mathematical expression."""
     print(calc.calculate(args.expression))
 
+def run_batch_execute(args: argparse.Namespace) -> None:
+    """Execute commands in bulk"""
+    batch.batch_execution(args.filepath)
+
+
 COMMAND_DESCRIPTIONS = {
     "tictactoe": "check the state of a Tic-Tac-Toe board",
     "about": "show the fixit version, Python version and repository URL",
@@ -524,8 +542,10 @@ COMMAND_DESCRIPTIONS = {
     "eightball": "answer a yes/no question using a Magic 8-Ball",
     "completion": "print a shell completion script",
     "collatz": "print the Collatz sequence of a positive integer",
+    "divisors": "print all divisors of a positive integer",
     "convert": "convert units",
     "days-until": "count the days until a date",
+    "add-days": "add or subtract days from a date",
     "dice": "roll dice using NdM notation",
     "doctor": "check that fixit is installed correctly",
     "factorial": "calculate the factorial of a non-negative integer",
@@ -560,6 +580,7 @@ COMMAND_DESCRIPTIONS = {
     "html-escape": "escape or unescape HTML special characters",
     "rot13": "shift every letter by 13 places",
     "leet":"leetspeak conversion",
+    "scramble": "shuffle the letters of a word",
     "slugify": "convert text into a URL-friendly slug",
     "sort-words": "sort the words of a sentence",
     "stats": "calculate the mean, median and mode of numbers",
@@ -579,6 +600,7 @@ COMMAND_DESCRIPTIONS = {
     "indian-format":"format a number using the Indian numbering system",
     "longest":"find the longest word in given text",
     "mask-email": "mask an email address for display",
+    "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
 }
 
@@ -668,6 +690,7 @@ COMMAND_TABLE = {
     "rot13": run_rot13,
     "leet" : run_playful,
     "nato": run_nato,
+    "scramble": run_scramble,
     "leap-year": run_leap_year,
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
@@ -685,10 +708,12 @@ COMMAND_TABLE = {
     "gcd": run_gcd,
     "digit-sum": run_digit_sum,
     "collatz": run_collatz,
+    "divisors": run_divisors,
     "armstrong": run_armstrong,
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
+    "add-days": run_add_days,
     "age": run_age,
     "weekday": run_weekday,
     "timestamp": run_timestamp,
@@ -713,10 +738,11 @@ COMMAND_TABLE = {
     "indian-format":run_indian_format,
     "temp-table": run_table,
     "isbn": run_isbn,
-    "longest": run_longest,
+    "longest":run_longest,
     "mask-email": run_mask_email,
     "joke": run_joke,
     "calc": run_calc,
+    "batch_execute" : run_batch_execute,
 }
 
 def finite_float(value: str) -> float:
@@ -960,6 +986,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     nato_parser.add_argument("text", help="text to spell")
 
+    scramble = sub.add_parser("scramble", help="shuffle the letters of a word")
+    scramble.add_argument("word", help="word to scramble")
+
     ly = sub.add_parser("leap-year", help="check if a year is a leap year")
     ly.add_argument("year")
 
@@ -1050,6 +1079,10 @@ def build_parser() -> argparse.ArgumentParser:
         "collatz", help="print the Collatz sequence of a positive integer"
     )
     collatz_parser.add_argument("n", type=int, help="starting positive integer")
+    divisors_parser = sub.add_parser(
+            "divisors", help="print all divisors of a positive integer"
+            )
+    divisors_parser.add_argument("n", type=int, help="positive integer")
 
     base = sub.add_parser(
         "base", help="show a non-negative integer in binary, octal and hex"
@@ -1067,7 +1100,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     du = sub.add_parser("days-until", help="count the days until a date")
     du.add_argument("date", help="target date in YYYY-MM-DD format")
-
+    add_days_parser = sub.add_parser("add-days",help="add or subtract days from a date",)
+    add_days_parser.add_argument("date", help="date in YYYY-MM-DD format")
+    add_days_parser.add_argument("days", type=int, help="number of days to add (negative to subtract)")
     age_parser = sub.add_parser("age", help="calculate age from a birth date")
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
     weekday_parser = sub.add_parser("weekday", help="show the day of the week for a date")
@@ -1206,12 +1241,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     mask_email_parser = sub.add_parser("mask-email",help="mask an email address for display")
     mask_email_parser.add_argument("email",help="email address to mask")
-
+    
     sub.add_parser("joke", help="print a random programming joke")
 
     calc_parser = sub.add_parser("calc", help="evaluate a mathematical expression")
     calc_parser.add_argument("expression", help="mathematical expression to evaluate")
 
+    batch_execute_parser = sub.add_parser("batch_execute",help="executes fixit commands from a .txt file")
+    batch_execute_parser.add_argument("filepath",help="file to execute commands from")
+    
     return parser
 
 

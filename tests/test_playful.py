@@ -1,7 +1,9 @@
+import random
+
 import pytest
 
 from fixit.cli import main
-from fixit.playful import leetspeak, nato
+from fixit.playful import leetspeak, nato, scramble_word
 
 
 def test_normal_input():
@@ -66,3 +68,46 @@ def test_nato_command_rejects_invalid_character(capsys):
     assert result == 1
     assert captured.out == ""
     assert "unsupported character" in captured.err
+
+
+def test_scramble_word_normal_input():
+    result = scramble_word("python", random.Random(42))
+
+    assert sorted(result) == sorted("python")
+    assert result != "python"
+
+
+def test_scramble_word_deterministic_with_seed():
+    first = scramble_word("python", random.Random(42))
+    second = scramble_word("python", random.Random(42))
+
+    assert first == second
+
+
+def test_scramble_word_two_distinct_letters():
+    for seed in range(20):
+        assert scramble_word("ab", random.Random(seed)) == "ba"
+
+
+def test_scramble_word_repeated_letters():
+    assert scramble_word("aaa", random.Random(42)) == "aaa"
+
+
+def test_scramble_word_single_letter():
+    assert scramble_word("a", random.Random(42)) == "a"
+
+
+def test_scramble_word_preserves_case():
+    result = scramble_word("Python", random.Random(7))
+
+    assert sorted(result) == sorted("Python")
+    assert result != "Python"
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["", "   ", "hello world", "123", "py!", 123, None],
+)
+def test_scramble_word_invalid_input(value):
+    with pytest.raises(ValueError):
+        scramble_word(value, random.Random(42))
