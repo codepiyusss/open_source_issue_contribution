@@ -79,8 +79,13 @@ def weekday_name(value):
     return d.strftime("%A")
 
 def date_diffrence(date_1, date_2):
-    start_date = datetime.strptime(str(date_1), "%d/%m/%Y")
-    end_date = datetime.strptime(str(date_2), "%d/%m/%Y")
+
+    try:
+        start_date = datetime.strptime(str(date_1), "%d/%m/%Y")
+        end_date = datetime.strptime(str(date_2), "%d/%m/%Y")
+    except ValueError:
+        print("Invalid Args, format is DD/MM/YYYY")
+
     return abs((end_date-start_date).days)
 
    
