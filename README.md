@@ -54,6 +54,10 @@ You do not need to be a good programmer. You need to be willing to read, try and
 
 The complete guide is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Print this one-page cheat sheet and keep it next to your screen. Select the image to open the full-size file.
+
+[![One-page printable cheat sheet of the contribution steps, from picking an issue to a merged pull request, with the key Git and pytest commands.](docs/images/cheatsheet.png)](docs/images/cheatsheet.png)
+
 ## Try the tool
 
 ```bash
