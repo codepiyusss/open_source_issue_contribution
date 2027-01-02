@@ -226,7 +226,7 @@ def test_cli_sip_missing_rate_is_usage_error(capsys):
     assert "--rate" in capsys.readouterr().err
 
 def test_calculate_cagr_normal_input():
-    assert calculate_cagr(1000, 2000, 5) == pytest.approx(0.148698)
+    assert calculate_cagr(1000, 2000, 5) == pytest.approx(0.1486983549970351)
 
 
 def test_calculate_cagr_no_growth():
