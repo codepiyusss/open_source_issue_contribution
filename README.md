@@ -9,6 +9,10 @@
 ![License](https://img.shields.io/github/license/codepiyusss/open_source_issue_contribution)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 [![Good first issues](https://img.shields.io/badge/good%20first%20issues-browse-orange)](https://github.com/codepiyusss/open_source_issue_contribution/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
+[![GitHub Stars](https://img.shields.io/github/stars/codepiyusss/open_source_issue_contribution)](https://github.com/codepiyusss/open_source_issue_contribution/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/codepiyusss/open_source_issue_contribution)](https://github.com/codepiyusss/open_source_issue_contribution/forks)
+[![Open Issues](https://img.shields.io/github/issues/codepiyusss/open_source_issue_contribution)](https://github.com/codepiyusss/open_source_issue_contribution/issues)
+[![Last Commit](https://img.shields.io/github/last-commit/codepiyusss/open_source_issue_contribution)](https://github.com/codepiyusss/open_source_issue_contribution/commits/main)
 
 ![Terminal demo of the fixit CLI](docs/images/demo.gif)
 
