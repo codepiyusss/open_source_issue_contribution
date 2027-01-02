@@ -374,6 +374,11 @@ def run_days_until(args: argparse.Namespace) -> None:
         print(days)
 
 
+def run_working_days(args: argparse.Namespace) -> None:
+    """Print the number of working days between two dates."""
+    print(dates.working_days(args.start, args.end))
+
+
 def run_age(args: argparse.Namespace) -> None:
     """Print the age in completed years for a birth date."""
     print(dates.age_in_years(args.birth))
@@ -545,6 +550,7 @@ COMMAND_DESCRIPTIONS = {
     "divisors": "print all divisors of a positive integer",
     "convert": "convert units",
     "days-until": "count the days until a date",
+    "working-days": "count working days between two dates",
     "add-days": "add or subtract days from a date",
     "dice": "roll dice using NdM notation",
     "doctor": "check that fixit is installed correctly",
@@ -713,6 +719,7 @@ COMMAND_TABLE = {
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
+    "working-days": run_working_days,
     "add-days": run_add_days,
     "age": run_age,
     "weekday": run_weekday,
@@ -1100,6 +1107,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     du = sub.add_parser("days-until", help="count the days until a date")
     du.add_argument("date", help="target date in YYYY-MM-DD format")
+
+    working_days_parser = sub.add_parser(
+        "working-days", help="count working days between two dates"
+    )
+    working_days_parser.add_argument("start", help="start date in YYYY-MM-DD format")
+    working_days_parser.add_argument("end", help="end date in YYYY-MM-DD format")
     add_days_parser = sub.add_parser("add-days",help="add or subtract days from a date",)
     add_days_parser.add_argument("date", help="date in YYYY-MM-DD format")
     add_days_parser.add_argument("days", type=int, help="number of days to add (negative to subtract)")
