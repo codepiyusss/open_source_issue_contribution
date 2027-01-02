@@ -1,6 +1,7 @@
 """Command line entry point: `fixit <command>`."""
 
 import argparse
+import difflib
 import logging
 import math
 import platform
@@ -27,6 +28,7 @@ from fixit import (
     dates,
     dice,
     doctor,
+    equations,
     finance,
     fizzbuzz,
     formatting,
@@ -39,11 +41,13 @@ from fixit import (
     lorem,
     masking,
     morse,
+    network,
     numbers,
     password,
     percent,
     playful,
     primes,
+    quotes,
     roman,
     rot13,
     shopping,
@@ -55,10 +59,12 @@ from fixit import (
     timestamps,
     urls,
     validators,
+    versions,
     vowels,
     wordcount,
     words,
     wordtools,
+    zodiac,
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
@@ -75,6 +81,18 @@ CONVERSIONS = {
     "kmh2ms": convert.kmh_to_ms,
     "ms2kmh": convert.ms_to_kmh,
     "kmh2mph": convert.kmh_to_mph,
+}
+
+CONVERSION_DESCRIPTIONS = {
+    "c2f": "Celsius to Fahrenheit",
+    "f2c": "Fahrenheit to Celsius",
+    "c2k": "Celsius to Kelvin",
+    "k2c": "Kelvin to Celsius",
+    "km2mi": "kilometres to miles",
+    "mi2km": "miles to kilometres",
+    "kmh2ms": "kilometres per hour to metres per second",
+    "ms2kmh": "metres per second to kilometres per hour",
+    "kmh2mph": "kilometres per hour to miles per hour",
 }
 
 
@@ -104,6 +122,10 @@ def run_wc(args: argparse.Namespace) -> None:
 
 
 def run_convert(args: argparse.Namespace) -> None:
+    if args.list:
+        for kind in sorted(CONVERSIONS):
+            print(f"{kind}: {CONVERSION_DESCRIPTIONS[kind]}")
+        return
     try:
         result = CONVERSIONS[args.kind](args.value)
         print(round(result, args.decimals))
@@ -137,9 +159,20 @@ def run_uuid(args: argparse.Namespace) -> None:
         print(uuid.uuid4())
 
 
+def run_zodiac(args: argparse.Namespace) -> None:
+    """Print the Western zodiac sign for a birth date."""
+    print(zodiac.zodiac_sign(args.date))
+
+
 def run_percent(args: argparse.Namespace) -> None:
     """Print what percent one number is of another."""
     print(percent.percent_of(args.part, args.whole))
+
+
+def run_percent_change(args: argparse.Namespace) -> None:
+    """Print the percentage change from old to new."""
+    result = percent.percent_change(args.old, args.new)
+    print(f"{result:+}%")
 
 
 def run_stats(args: argparse.Namespace) -> None:
@@ -215,6 +248,33 @@ def run_prime(args: argparse.Namespace) -> None:
         print(f"{number} is not prime")
 
 
+def run_prime_factors(args: argparse.Namespace) -> None:
+    """Print the prime factors of a number, separated by spaces."""
+    factors = numbers.prime_factors(args.number)
+    print(" ".join(map(str, factors)))
+    
+    
+def run_ip_check(args: argparse.Namespace) -> None:
+    """Print the version and kind (private/loopback/public) of an IP."""
+    info = network.ip_check(args.address)
+    print(f"{info['version']} {info['kind']}")
+
+
+def run_subnet(args: argparse.Namespace) -> None:
+    """Print network, netmask, broadcast and usable hosts for a CIDR."""
+    info = network.subnet_info(args.cidr)
+    print(f"network={info['network']}")
+    print(f"netmask={info['netmask']}")
+    print(f"broadcast={info['broadcast']}")
+    print(f"usable_hosts={info['usable_hosts']}")
+
+
+def run_quadratic(args: argparse.Namespace) -> None:
+    """Print the roots of a*x^2 + b*x + c = 0 as x1=... x2=..."""
+    x1, x2 = equations.solve_quadratic(args.a, args.b, args.c)
+    print(f"x1={x1} x2={x2}")
+
+
 def run_roman(args: argparse.Namespace) -> None:
     value = args.value
 
@@ -235,6 +295,11 @@ def run_roman(args: argparse.Namespace) -> None:
 def run_add_days(args: argparse.Namespace) -> None:
     """Add or subtract days from a date."""
     print(dates.add_days(args.date, args.days))
+
+
+def run_semver_compare(args: argparse.Namespace) -> None:
+    """Compare two semantic version numbers."""
+    print(versions.compare_versions(args.first, args.second))
 
 def run_words(args: argparse.Namespace) -> None:
     """Print a number as words"""
@@ -273,6 +338,12 @@ def run_pascal(args):
 def run_color(args: argparse.Namespace) -> None:
     """Print the hex color as RGB, or the RGB triple as hex."""
     print(colors.convert_color(args.value))
+
+
+def run_contrast(args: argparse.Namespace) -> None:
+    """Print the contrast ratio and normal-text result."""
+    ratio = colors.contrast_ratio(args.first, args.second)
+    print(f"{ratio:.2f}:1 {'pass' if ratio >= 4.5 else 'fail'}")
 
 
 def run_rot13(args: argparse.Namespace) -> None:
@@ -374,9 +445,19 @@ def run_days_until(args: argparse.Namespace) -> None:
         print(days)
 
 
+def run_working_days(args: argparse.Namespace) -> None:
+    """Print the number of working days between two dates."""
+    print(dates.working_days(args.start, args.end))
+
+
 def run_age(args: argparse.Namespace) -> None:
     """Print the age in completed years for a birth date."""
     print(dates.age_in_years(args.birth))
+
+def run_next_birthday(args: argparse.Namespace) -> None:
+    """Print the number of days until the next birthday."""
+    # Delegate the calculation to fixit.dates.next_birthday and print the result.
+    print(dates.next_birthday(args.birth))
 
 def run_weekday(args: argparse.Namespace) -> None:
     """Print the day of the week for a date."""
@@ -420,7 +501,7 @@ def run_factorial(args: argparse.Namespace) -> None:
 def run_collatz(args: argparse.Namespace) -> None:
     """Print the Collatz sequence of a positive integer."""
     print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
-    
+
 def run_divisors(args: argparse.Namespace) -> None:
     """Print all divisors of a positive integer."""
     print(" ".join(str(value) for value in numbers.divisors(args.n)))
@@ -487,12 +568,26 @@ def run_sip(args: argparse.Namespace) -> None:
     )
 
 
+def run_fd(args: argparse.Namespace) -> None:
+    """Print the maturity amount and interest earned on a fixed deposit."""
+    result = finance.calculate_fd(args.principal, args.rate, args.years)
+    print(
+        f"maturity={result['maturity']:.2f} "
+        f"interest={result['interest']:.2f}"
+    )
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
     print(f"final={result['final']} saved={result['saved']}")
 
-
+def run_fuel_cost(args: argparse.Namespace) -> None:
+    """Print the fuel required and estimated fuel cost."""
+    result = shopping.calculate_fuel_cost(
+        args.distance, args.mileage, args.price
+    )
+    print(f"liters={result['liters']} cost={result['cost']}")
 def run_url_encode(args: argparse.Namespace) -> None:
     """Print the text percent-encoded for use in a URL."""
     print(urls.url_encode(args.text))
@@ -513,9 +608,19 @@ def run_mask_email(args: argparse.Namespace) -> None:
     """Mask an email address."""
     print(masking.mask_email(args.email))
 
+
+def run_mask_number(args: argparse.Namespace) -> None:
+    """Print a number with all but the last four digits masked."""
+    print(masking.mask_number(args.number))
+
 def run_joke(args: argparse.Namespace) -> None:
     """Print a random programming joke."""
     print(jokes.get_random_joke())
+
+def run_quote(args: argparse.Namespace) -> None:
+    """Print a random quote with its author."""
+    text, author = quotes.random_quote()
+    print(f'"{text}" - {author}')
 
 def run_calc(args: argparse.Namespace) -> None:
     """Evaluate a mathematical expression."""
@@ -550,6 +655,7 @@ COMMAND_DESCRIPTIONS = {
     "divisors": "print all divisors of a positive integer",
     "convert": "convert units",
     "days-until": "count the days until a date",
+    "working-days": "count working days between two dates",
     "add-days": "add or subtract days from a date",
     "dice": "roll dice using NdM notation",
     "doctor": "check that fixit is installed correctly",
@@ -566,6 +672,7 @@ COMMAND_DESCRIPTIONS = {
     "email-check": "check the basic shape of an email address",
     "emi": "calculate monthly loan EMI",
     "sip": "estimate the value of a monthly investment (SIP)",
+    "fd": "calculate fixed deposit maturity and interest",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
     "list": "list every command with a short description",
@@ -573,13 +680,19 @@ COMMAND_DESCRIPTIONS = {
     "morse": "encode or decode Morse code",
     "nato": "spell text with the NATO phonetic alphabet",
     "mobile": "validate an Indian mobile number",
+    "next-birthday": "count the days until the next birthday",
     "palindrome": "check if text is a palindrome",
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
+    "prime-factors": "print the prime factors of a number",
+    "ip-check": "validate an IP address and describe it",
+    "subnet": "show details of a network in CIDR notation",
+    "quadratic": "solve a quadratic equation a*x^2 + b*x + c = 0",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
+    "contrast": "check color contrast for normal text",
     "roman": "convert numbers and Roman numerals",
     "words": "convert a number into words",
     "html-escape": "escape or unescape HTML special characters",
@@ -605,9 +718,13 @@ COMMAND_DESCRIPTIONS = {
     "indian-format":"format a number using the Indian numbering system",
     "longest":"find the longest word in given text",
     "mask-email": "mask an email address for display",
+    "mask-number": "mask all but the last four digits of a number",
     "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
     "week-number": "show the ISO week number of a date",
+    "zodiac": "find the Western zodiac sign for a birth date",
+    "quote": "print an inspiring quote with its author",
+    "semver-compare": "compare two semantic version numbers",
 }
 
 
@@ -671,6 +788,7 @@ COMMAND_TABLE = {
     "convert": run_convert,
     "password": run_password,
     "percent": run_percent,
+    "percent-change": run_percent_change,
     "stats": run_stats,
     "vowels": run_vowels,
     "strength": run_strength,
@@ -693,6 +811,7 @@ COMMAND_TABLE = {
     "html-escape": run_html_escape,
     "calendar": run_calendar,
     "color": run_color,
+    "contrast": run_contrast,
     "rot13": run_rot13,
     "leet" : run_playful,
     "nato": run_nato,
@@ -701,6 +820,10 @@ COMMAND_TABLE = {
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
     "prime": run_prime,
+    "prime-factors": run_prime_factors,
+    "ip-check": run_ip_check,
+    "subnet": run_subnet,
+    "quadratic": run_quadratic,
     "lorem": run_lorem,
     "coin": run_coin,
     "eightball": run_eightball,
@@ -719,8 +842,10 @@ COMMAND_TABLE = {
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
+    "working-days": run_working_days,
     "add-days": run_add_days,
     "age": run_age,
+    "next-birthday": run_next_birthday,
     "weekday": run_weekday,
     "week-number": run_week_number,
     "timestamp": run_timestamp,
@@ -733,7 +858,9 @@ COMMAND_TABLE = {
     "interest": run_interest,
     "emi": run_emi,
     "sip": run_sip,
+    "fd": run_fd,
     "discount": run_discount,
+    "fuel-cost": run_fuel_cost,
     "list": run_list,
     "about": run_about,
     "doctor": run_doctor,
@@ -747,9 +874,13 @@ COMMAND_TABLE = {
     "isbn": run_isbn,
     "longest":run_longest,
     "mask-email": run_mask_email,
+    "mask-number": run_mask_number,
     "joke": run_joke,
     "calc": run_calc,
     "batch_execute" : run_batch_execute,
+    "zodiac": run_zodiac,
+    "quote": run_quote,
+    "semver-compare": run_semver_compare,
 }
 
 def finite_float(value: str) -> float:
@@ -760,6 +891,22 @@ def finite_float(value: str) -> float:
 
     return number
 
+class CommandParser(argparse.ArgumentParser):
+    """Suggest a close command when a subcommand name is invalid."""
+
+    def _check_value(self, action, value):
+        try:
+            super()._check_value(action, value)
+        except argparse.ArgumentError as exc:
+            if isinstance(action, argparse._SubParsersAction):
+                matches = difflib.get_close_matches(value, action.choices, n=1)
+                if matches:
+                    raise argparse.ArgumentError(
+                        action, f"{exc.message}\nDid you mean {matches[0]}?"
+                    ) from exc
+            raise
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the fixit command-line interface.
 
@@ -768,7 +915,7 @@ def build_parser() -> argparse.ArgumentParser:
         args = parser.parse_args(["wc", "hello world"])
         assert args.command == "wc"
     """
-    parser = argparse.ArgumentParser(
+    parser = CommandParser(
         prog="fixit",
         description="A tiny toolbox to practice open source.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -822,8 +969,11 @@ def build_parser() -> argparse.ArgumentParser:
     wc.add_argument("--chars", action="store_true", help="show only the character count")
 
     cv = sub.add_parser("convert", help="convert units")
-    cv.add_argument("value", type=finite_float)
-    cv.add_argument("kind", choices=sorted(CONVERSIONS))
+    cv.add_argument("value", nargs="?", type=finite_float)
+    cv.add_argument("kind", nargs="?", choices=sorted(CONVERSIONS))
+    cv.add_argument(
+        "--list", action="store_true", help="list all conversion types"
+    )
     cv.add_argument(
         "--decimals", type=int, default=2, help="digits after the decimal point (default: 2)"
     )
@@ -842,6 +992,12 @@ def build_parser() -> argparse.ArgumentParser:
     pc = sub.add_parser("percent", help="calculate a percentage of a number")
     pc.add_argument("part", type=finite_float, help="percentage to take, such as 15 for 15%%")
     pc.add_argument("whole", type=finite_float, help="number to take the percentage of")
+
+    percent_change_parser = sub.add_parser(
+        "percent-change", help="calculate the percentage change between two values"
+    )
+    percent_change_parser.add_argument("old", type=finite_float, help="original value")
+    percent_change_parser.add_argument("new", type=finite_float, help="updated value")
 
     stats_parser = sub.add_parser(
         "stats", help="calculate the mean, median and mode of numbers"
@@ -982,6 +1138,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="hex color like '#ff8800' or RGB triple like '255,136,0'",
     )
 
+    contrast = sub.add_parser("contrast", help="check color contrast for normal text")
+    contrast.add_argument("first", help="first six-digit hex color")
+    contrast.add_argument("second", help="second six-digit hex color")
+
     rot = sub.add_parser("rot13", help="shift every letter by 13 places")
     rot.add_argument("text", help="text to shift")
 
@@ -1001,6 +1161,30 @@ def build_parser() -> argparse.ArgumentParser:
 
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
+
+    prime_factors = sub.add_parser(
+        "prime-factors", help="print the prime factors of a number"
+    )
+    prime_factors.add_argument(
+        "number", type=int, help="integer of at least 2"
+    )
+    
+    ip_check = sub.add_parser(
+        "ip-check", help="validate an IP address and describe it"
+    )
+    ip_check.add_argument("address", help="IP address, e.g. 192.168.1.1")
+
+    subnet = sub.add_parser(
+        "subnet", help="show details of a network in CIDR notation"
+    )
+    subnet.add_argument("cidr", help="network in CIDR notation, e.g. 192.168.1.0/24")
+
+    quadratic = sub.add_parser(
+        "quadratic", help="solve a quadratic equation a*x^2 + b*x + c = 0"
+    )
+    quadratic.add_argument("a", type=finite_float, help="coefficient of x^2")
+    quadratic.add_argument("b", type=finite_float, help="coefficient of x")
+    quadratic.add_argument("c", type=finite_float, help="constant term")
 
 
     digit_sum_parser = sub.add_parser(
@@ -1107,11 +1291,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     du = sub.add_parser("days-until", help="count the days until a date")
     du.add_argument("date", help="target date in YYYY-MM-DD format")
+
+    working_days_parser = sub.add_parser(
+        "working-days", help="count working days between two dates"
+    )
+    working_days_parser.add_argument("start", help="start date in YYYY-MM-DD format")
+    working_days_parser.add_argument("end", help="end date in YYYY-MM-DD format")
     add_days_parser = sub.add_parser("add-days",help="add or subtract days from a date",)
     add_days_parser.add_argument("date", help="date in YYYY-MM-DD format")
     add_days_parser.add_argument("days", type=int, help="number of days to add (negative to subtract)")
     age_parser = sub.add_parser("age", help="calculate age from a birth date")
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
+    # Register the `next-birthday` subcommand matching the `age` command pattern.
+    next_birthday_parser = sub.add_parser(
+        "next-birthday", help="count the days until the next birthday"
+    )
+    next_birthday_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
     weekday_parser = sub.add_parser("weekday", help="show the day of the week for a date")
     weekday_parser.add_argument("date", help="date in YYYY-MM-DD format")
     week_number_parser = sub.add_parser(
@@ -1226,6 +1421,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="investment duration in years",
     )
 
+    fd = sub.add_parser("fd", help="calculate fixed deposit maturity and interest")
+    fd.add_argument("principal", type=finite_float, help="starting amount")
+    fd.add_argument(
+        "--rate",
+        type=finite_float,
+        required=True,
+        help="annual interest rate in percent",
+    )
+    fd.add_argument(
+        "--years",
+        type=finite_float,
+        required=True,
+        help="investment duration in years",
+    )
+
     longest_parser = sub.add_parser(
     "longest",help="find the longest word in given text")
 
@@ -1234,6 +1444,21 @@ def build_parser() -> argparse.ArgumentParser:
     discount.add_argument("price", type=finite_float, help="original price (0 or more)")
     discount.add_argument(
         "discount", type=finite_float, help="discount percentage (0-100)"
+    )
+    fuel_cost = sub.add_parser(
+    "fuel-cost",
+    help="calculate fuel required and estimated fuel cost",
+    )
+    fuel_cost.add_argument(
+        "distance", type=finite_float, help="travel distance in kilometers"
+    )
+    fuel_cost.add_argument(
+        "--mileage", type=finite_float, required=True,
+        help="vehicle mileage in kilometers per liter",
+    )
+    fuel_cost.add_argument(
+        "--price", type=finite_float, required=True,
+        help="fuel price per liter",
     )
 
     sub.add_parser("list", help="list every command with a short description")
@@ -1252,15 +1477,31 @@ def build_parser() -> argparse.ArgumentParser:
 
     mask_email_parser = sub.add_parser("mask-email",help="mask an email address for display")
     mask_email_parser.add_argument("email",help="email address to mask")
-    
+
+    mask_number_parser = sub.add_parser(
+        "mask-number", help="mask all but the last four digits of a number"
+    )
+    mask_number_parser.add_argument("number", help="number to mask")
+
     sub.add_parser("joke", help="print a random programming joke")
 
+    sub.add_parser("quote", help="print an inspiring quote with its author")
+    
     calc_parser = sub.add_parser("calc", help="evaluate a mathematical expression")
     calc_parser.add_argument("expression", help="mathematical expression to evaluate")
 
     batch_execute_parser = sub.add_parser("batch_execute",help="executes fixit commands from a .txt file")
     batch_execute_parser.add_argument("filepath",help="file to execute commands from")
-    
+
+    zodiac_parser = sub.add_parser("zodiac", help="find the Western zodiac sign for a birth date")
+    zodiac_parser.add_argument("date", help="birth date in YYYY-MM-DD format")
+
+    semver_parser = sub.add_parser(
+        "semver-compare", help="compare two semantic version numbers"
+    )
+    semver_parser.add_argument("first", help="first version in MAJOR.MINOR.PATCH format")
+    semver_parser.add_argument("second", help="second version in MAJOR.MINOR.PATCH format")
+
     return parser
 
 
@@ -1317,6 +1558,13 @@ def main(
                 run_shell()
                 return 0
 
+            if args.command == "convert" and not args.list and (
+                args.value is None or args.kind is None
+            ):
+                parser.error(
+                    "the following arguments are required: value, kind "
+                    "(or use --list)"
+                )
             if args.command == "password" and args.length is None:
                 try:
                     config = load_config(config_path)
