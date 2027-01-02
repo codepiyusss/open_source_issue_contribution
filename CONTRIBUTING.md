@@ -23,7 +23,7 @@ For guidance on how to review pull requests, please check our [Reviewing Guide](
 git clone https://github.com/<your-username>/issue.git
 cd issue
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+source venv/bin/activate            # Windows: venv\Scripts\activate
 pip install -e ".[dev]"
 pytest
 ```
@@ -69,7 +69,7 @@ pytest
 
 Use a clear message (see [Writing Good Commit Messages](docs/COMMIT_MESSAGES.md) for structure and examples):
 ```bash
-git commit -m "Fix: ignore extra spaces in count_words (closes #3)"
+commit -m "Fix: ignore extra spaces in count_words (closes #3)"
 git push origin fix-short-description
 ```
 
@@ -79,7 +79,7 @@ Fill in the PR template and write `Closes #<issue-number>`. Not sure what to wri
 
 ## Frequently Asked Questions
 
-### How do I keep my fork up to date?
+## How do I keep my fork up to date?
 
 First, make sure your working tree is clean. Commit or stash any uncommitted changes before switching branches.
 
@@ -100,7 +100,7 @@ git push origin main
 
 This updates your fork's `main` branch with the latest changes from the original repository.
 
-### How do I resolve a merge conflict?
+## How do I resolve a merge conflict?
 
 Merge conflicts happen when Git cannot automatically combine changes.
 
@@ -121,7 +121,7 @@ git merge --continue
 
 If you want to cancel the merge instead, run `git merge --abort`.
 
-### What should I do if CI fails?
+## What should I do if CI fails?
 
 1. Open your pull request on GitHub.
 2. Check the failed status checks and open the corresponding logs.
@@ -132,15 +132,13 @@ If you want to cancel the merge instead, run `git merge --abort`.
 After fixing the issue, stage, commit, and push your changes:
 
 ```bash
-pytest
-git add <file-name>
 git commit -m "Fix failing CI checks"
 git push origin <your-branch-name>
 ```
 
 If the failure is unrelated to your changes, check the logs and ask a maintainer for guidance. A red check on a first try is normal — see [When CI fails](docs/WHEN_CI_FAILS.md) for how to read the failed run and reproduce it locally.
 
-### How do I add more changes to an already-open pull request?
+## How do I add more changes to an already-open pull request?
 
 You do not need to open another pull request.
 
@@ -176,13 +174,14 @@ GitHub will automatically update your existing pull request with the new commits
 - Changing many unrelated files.
 - AI-generated bulk PRs with no understanding of the change.
 
-Questions? Ask in the issue thread. No question is too basic — see [Asking for Help](docs/ASKING_FOR_HELP.md) for what to include so you get a faster answer. 💚
+Questions? Ask in the issue thread. No question is too basic — see [Asking for Help](docs/ASKING_FOR_HELP.md) for what to include so you get a faster answer.
 
-### Find unassigned good first issues
+## Scaffolding a new command
 
-Run the helper script to find open, unassigned good first issues:
+Run the helper to create the module and test stubs for a new command:
 
-``bash
-python scripts/find_issues.py
+```bash
+python scripts/new_command.py <name>
 ```
-Requires GitHub CLI (gh) to be installed and authenticated.
+
+It creates `fixit/<name>.py` and `tests/test_<name>.py` without overwriting existing files, and prints the lines to add to `fixit/cli.py`. It never edits `cli.py` automatically.
