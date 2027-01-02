@@ -19,6 +19,20 @@ def hex_to_rgb(value: str) -> Tuple[int, int, int]:
     return (int(digits[0:2], 16), int(digits[2:4], 16), int(digits[4:6], 16))
 
 
+def contrast_ratio(first: str, second: str) -> float:
+    """Return the WCAG contrast ratio between two six-digit hex colors."""
+    def luminance(value: str) -> float:
+        channels = (component / 255 for component in hex_to_rgb(value))
+        linear = (
+            c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+            for c in channels
+        )
+        return sum(weight * c for weight, c in zip((0.2126, 0.7152, 0.0722), linear))
+
+    lighter, darker = sorted((luminance(first), luminance(second)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
 def rgb_to_hex(red: int, green: int, blue: int) -> str:
     """Return the lowercase hex notation for an RGB triple.
 

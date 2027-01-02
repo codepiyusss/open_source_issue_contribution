@@ -327,6 +327,12 @@ def run_color(args: argparse.Namespace) -> None:
     print(colors.convert_color(args.value))
 
 
+def run_contrast(args: argparse.Namespace) -> None:
+    """Print the contrast ratio and normal-text result."""
+    ratio = colors.contrast_ratio(args.first, args.second)
+    print(f"{ratio:.2f}:1 {'pass' if ratio >= 4.5 else 'fail'}")
+
+
 def run_rot13(args: argparse.Namespace) -> None:
     """Print the text with every letter shifted by 13 places."""
     print(rot13.rot13(args.text))
@@ -668,6 +674,7 @@ COMMAND_DESCRIPTIONS = {
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
+    "contrast": "check color contrast for normal text",
     "roman": "convert numbers and Roman numerals",
     "words": "convert a number into words",
     "html-escape": "escape or unescape HTML special characters",
@@ -783,6 +790,7 @@ COMMAND_TABLE = {
     "html-escape": run_html_escape,
     "calendar": run_calendar,
     "color": run_color,
+    "contrast": run_contrast,
     "rot13": run_rot13,
     "leet" : run_playful,
     "nato": run_nato,
@@ -1084,6 +1092,10 @@ def build_parser() -> argparse.ArgumentParser:
         "value",
         help="hex color like '#ff8800' or RGB triple like '255,136,0'",
     )
+
+    contrast = sub.add_parser("contrast", help="check color contrast for normal text")
+    contrast.add_argument("first", help="first six-digit hex color")
+    contrast.add_argument("second", help="second six-digit hex color")
 
     rot = sub.add_parser("rot13", help="shift every letter by 13 places")
     rot.add_argument("text", help="text to shift")
