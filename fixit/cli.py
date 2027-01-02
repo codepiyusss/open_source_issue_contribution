@@ -487,7 +487,12 @@ def run_discount(args: argparse.Namespace) -> None:
     result = shopping.apply_discount(args.price, args.discount)
     print(f"final={result['final']} saved={result['saved']}")
 
-
+def run_fuel_cost(args: argparse.Namespace) -> None:
+    """Print the fuel required and estimated fuel cost."""
+    result = shopping.calculate_fuel_cost(
+        args.distance, args.mileage, args.price
+    )
+    print(f"liters={result['liters']} cost={result['cost']}")
 def run_url_encode(args: argparse.Namespace) -> None:
     """Print the text percent-encoded for use in a URL."""
     print(urls.url_encode(args.text))
@@ -727,6 +732,7 @@ COMMAND_TABLE = {
     "emi": run_emi,
     "sip": run_sip,
     "discount": run_discount,
+    "fuel-cost": run_fuel_cost,
     "list": run_list,
     "about": run_about,
     "doctor": run_doctor,
@@ -1223,6 +1229,21 @@ def build_parser() -> argparse.ArgumentParser:
     discount.add_argument("price", type=finite_float, help="original price (0 or more)")
     discount.add_argument(
         "discount", type=finite_float, help="discount percentage (0-100)"
+    )
+    fuel_cost = sub.add_parser(
+    "fuel-cost",
+    help="calculate fuel required and estimated fuel cost",
+    )
+    fuel_cost.add_argument(
+        "distance", type=finite_float, help="travel distance in kilometers"
+    )
+    fuel_cost.add_argument(
+        "--mileage", type=finite_float, required=True,
+        help="vehicle mileage in kilometers per liter",
+    )
+    fuel_cost.add_argument(
+        "--price", type=finite_float, required=True,
+        help="fuel price per liter",
     )
 
     sub.add_parser("list", help="list every command with a short description")
