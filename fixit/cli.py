@@ -537,6 +537,15 @@ def run_sip(args: argparse.Namespace) -> None:
     )
 
 
+def run_cagr(args: argparse.Namespace) -> None:
+    """Print the compound annual growth rate as a percentage."""
+    result = finance.calculate_cagr(args.start, args.end, args.years)
+    print(f"{result:.2%}")
+
+
+
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
@@ -576,6 +585,8 @@ def run_mask_number(args: argparse.Namespace) -> None:
 def run_joke(args: argparse.Namespace) -> None:
     """Print a random programming joke."""
     print(jokes.get_random_joke())
+
+
 
 def run_calc(args: argparse.Namespace) -> None:
     """Evaluate a mathematical expression."""
@@ -803,6 +814,7 @@ COMMAND_TABLE = {
     "interest": run_interest,
     "emi": run_emi,
     "sip": run_sip,
+    "cagr": run_cagr,
     "discount": run_discount,
     "fuel-cost": run_fuel_cost,
     "list": run_list,
@@ -1325,7 +1337,12 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="investment duration in years",
     )
-
+    cagr = sub.add_parser("cagr", help="calculate compound annual growth rate")
+    cagr.add_argument("start", type=finite_float, help="starting value")
+    cagr.add_argument("end", type=finite_float, help="ending value")
+    cagr.add_argument(
+        "--years", type=finite_float, required=True, help="number of years"
+    )
     longest_parser = sub.add_parser(
     "longest",help="find the longest word in given text")
 

@@ -3,7 +3,7 @@
 import pytest
 
 from fixit.cli import main
-from fixit.finance import calculate_emi, calculate_interest, calculate_sip
+from fixit.finance import calculate_cagr, calculate_emi, calculate_interest, calculate_sip
 
 
 def test_calculate_interest_simple_normal_input():
@@ -224,3 +224,31 @@ def test_cli_sip_missing_rate_is_usage_error(capsys):
 
     assert exc.value.code == 2
     assert "--rate" in capsys.readouterr().err
+
+def test_calculate_cagr_normal_input():
+    assert calculate_cagr(1000, 2000, 5) == pytest.approx(0.1486983549970351)
+
+
+def test_calculate_cagr_no_growth():
+    assert calculate_cagr(1000, 1000, 5) == 0.0
+
+
+@pytest.mark.parametrize(
+    "start,end,years",
+    [
+        (0, 2000, 5),
+        (1000, 0, 5),
+        (1000, 2000, 0),
+        (-1000, 2000, 5),
+        (1000, -2000, 5),
+    ],
+)
+def test_calculate_cagr_invalid_input(start, end, years):
+    with pytest.raises(ValueError):
+        calculate_cagr(start, end, years)
+
+
+def test_cli_cagr(capsys):
+    result = main(["cagr", "1000", "2000", "--years", "5"])
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "14.87%"
