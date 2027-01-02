@@ -59,6 +59,7 @@ from fixit import (
     wordcount,
     words,
     wordtools,
+    zodiac,
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
@@ -75,6 +76,18 @@ CONVERSIONS = {
     "kmh2ms": convert.kmh_to_ms,
     "ms2kmh": convert.ms_to_kmh,
     "kmh2mph": convert.kmh_to_mph,
+}
+
+CONVERSION_DESCRIPTIONS = {
+    "c2f": "Celsius to Fahrenheit",
+    "f2c": "Fahrenheit to Celsius",
+    "c2k": "Celsius to Kelvin",
+    "k2c": "Kelvin to Celsius",
+    "km2mi": "kilometres to miles",
+    "mi2km": "miles to kilometres",
+    "kmh2ms": "kilometres per hour to metres per second",
+    "ms2kmh": "metres per second to kilometres per hour",
+    "kmh2mph": "kilometres per hour to miles per hour",
 }
 
 
@@ -104,6 +117,10 @@ def run_wc(args: argparse.Namespace) -> None:
 
 
 def run_convert(args: argparse.Namespace) -> None:
+    if args.list:
+        for kind in sorted(CONVERSIONS):
+            print(f"{kind}: {CONVERSION_DESCRIPTIONS[kind]}")
+        return
     try:
         result = CONVERSIONS[args.kind](args.value)
         print(round(result, args.decimals))
@@ -135,6 +152,11 @@ def run_box(args: argparse.Namespace) -> None:
 def run_uuid(args: argparse.Namespace) -> None:
     for _ in range(args.count):
         print(uuid.uuid4())
+
+
+def run_zodiac(args: argparse.Namespace) -> None:
+    """Print the Western zodiac sign for a birth date."""
+    print(zodiac.zodiac_sign(args.date))
 
 
 def run_percent(args: argparse.Namespace) -> None:
@@ -374,6 +396,11 @@ def run_days_until(args: argparse.Namespace) -> None:
         print(days)
 
 
+def run_working_days(args: argparse.Namespace) -> None:
+    """Print the number of working days between two dates."""
+    print(dates.working_days(args.start, args.end))
+
+
 def run_age(args: argparse.Namespace) -> None:
     """Print the age in completed years for a birth date."""
     print(dates.age_in_years(args.birth))
@@ -513,6 +540,11 @@ def run_mask_email(args: argparse.Namespace) -> None:
     """Mask an email address."""
     print(masking.mask_email(args.email))
 
+
+def run_mask_number(args: argparse.Namespace) -> None:
+    """Print a number with all but the last four digits masked."""
+    print(masking.mask_number(args.number))
+
 def run_joke(args: argparse.Namespace) -> None:
     """Print a random programming joke."""
     print(jokes.get_random_joke())
@@ -550,6 +582,7 @@ COMMAND_DESCRIPTIONS = {
     "divisors": "print all divisors of a positive integer",
     "convert": "convert units",
     "days-until": "count the days until a date",
+    "working-days": "count working days between two dates",
     "add-days": "add or subtract days from a date",
     "dice": "roll dice using NdM notation",
     "doctor": "check that fixit is installed correctly",
@@ -606,8 +639,10 @@ COMMAND_DESCRIPTIONS = {
     "indian-format":"format a number using the Indian numbering system",
     "longest":"find the longest word in given text",
     "mask-email": "mask an email address for display",
+    "mask-number": "mask all but the last four digits of a number",
     "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
+    "zodiac": "find the Western zodiac sign for a birth date",
 }
 
 
@@ -719,6 +754,7 @@ COMMAND_TABLE = {
     "base": run_base,
     "hash": run_hash,
     "days-until": run_days_until,
+    "working-days": run_working_days,
     "add-days": run_add_days,
     "age": run_age,
     "next-birthday": run_next_birthday,
@@ -747,9 +783,11 @@ COMMAND_TABLE = {
     "isbn": run_isbn,
     "longest":run_longest,
     "mask-email": run_mask_email,
+    "mask-number": run_mask_number,
     "joke": run_joke,
     "calc": run_calc,
     "batch_execute" : run_batch_execute,
+    "zodiac": run_zodiac,
 }
 
 def finite_float(value: str) -> float:
@@ -822,8 +860,11 @@ def build_parser() -> argparse.ArgumentParser:
     wc.add_argument("--chars", action="store_true", help="show only the character count")
 
     cv = sub.add_parser("convert", help="convert units")
-    cv.add_argument("value", type=finite_float)
-    cv.add_argument("kind", choices=sorted(CONVERSIONS))
+    cv.add_argument("value", nargs="?", type=finite_float)
+    cv.add_argument("kind", nargs="?", choices=sorted(CONVERSIONS))
+    cv.add_argument(
+        "--list", action="store_true", help="list all conversion types"
+    )
     cv.add_argument(
         "--decimals", type=int, default=2, help="digits after the decimal point (default: 2)"
     )
@@ -1107,6 +1148,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     du = sub.add_parser("days-until", help="count the days until a date")
     du.add_argument("date", help="target date in YYYY-MM-DD format")
+
+    working_days_parser = sub.add_parser(
+        "working-days", help="count working days between two dates"
+    )
+    working_days_parser.add_argument("start", help="start date in YYYY-MM-DD format")
+    working_days_parser.add_argument("end", help="end date in YYYY-MM-DD format")
     add_days_parser = sub.add_parser("add-days",help="add or subtract days from a date",)
     add_days_parser.add_argument("date", help="date in YYYY-MM-DD format")
     add_days_parser.add_argument("days", type=int, help="number of days to add (negative to subtract)")
@@ -1253,6 +1300,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     mask_email_parser = sub.add_parser("mask-email",help="mask an email address for display")
     mask_email_parser.add_argument("email",help="email address to mask")
+
+    mask_number_parser = sub.add_parser(
+        "mask-number", help="mask all but the last four digits of a number"
+    )
+    mask_number_parser.add_argument("number", help="number to mask")
     
     sub.add_parser("joke", help="print a random programming joke")
 
@@ -1261,7 +1313,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     batch_execute_parser = sub.add_parser("batch_execute",help="executes fixit commands from a .txt file")
     batch_execute_parser.add_argument("filepath",help="file to execute commands from")
-    
+
+    zodiac_parser = sub.add_parser("zodiac", help="find the Western zodiac sign for a birth date")
+    zodiac_parser.add_argument("date", help="birth date in YYYY-MM-DD format")
+
     return parser
 
 
@@ -1318,6 +1373,13 @@ def main(
                 run_shell()
                 return 0
 
+            if args.command == "convert" and not args.list and (
+                args.value is None or args.kind is None
+            ):
+                parser.error(
+                    "the following arguments are required: value, kind "
+                    "(or use --list)"
+                )
             if args.command == "password" and args.length is None:
                 try:
                     config = load_config(config_path)
