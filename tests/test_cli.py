@@ -640,3 +640,20 @@ def test_quadratic_command_zero_a(capsys):
 
     assert result == 1
     assert "a must not be 0" in capsys.readouterr().err
+
+
+def _subcommand_names():
+    parser = build_parser()
+    for action in parser._actions:
+        choices = getattr(action, "choices", None)
+        if isinstance(choices, dict) and choices:
+            return sorted(choices)
+    return []
+
+
+@pytest.mark.parametrize("name", _subcommand_names())
+def test_command_help_exits_with_code_zero(capsys, name):
+    with pytest.raises(SystemExit) as exc_info:
+        main([name, "--help"])
+
+    assert exc_info.value.code == 0
