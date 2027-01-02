@@ -77,3 +77,27 @@ def days_until(target_date: str, today: Optional[Union[date, str]] = None) -> in
 def weekday_name(value):
     d = date.fromisoformat(value)
     return d.strftime("%A")
+def working_days(start: str, end: str) -> int:
+    """Return the number of weekdays between two dates, inclusive."""
+    if not isinstance(start, str) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", start) is None:
+        raise ValueError("start date must use YYYY-MM-DD format")
+    if not isinstance(end, str) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", end) is None:
+        raise ValueError("end date must use YYYY-MM-DD format")
+
+    try:
+        start_date = date.fromisoformat(start)
+        end_date = date.fromisoformat(end)
+    except ValueError as exc:
+        raise ValueError("invalid date") from exc
+
+    if start_date > end_date:
+        raise ValueError("start date cannot be after end date")
+
+    count = 0
+    current = start_date
+    while current <= end_date:
+        if current.weekday() < 5:
+            count += 1
+        current += timedelta(days=1)
+
+    return count
