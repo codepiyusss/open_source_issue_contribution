@@ -163,3 +163,21 @@ def divisors(n: int) -> List[int]:
         if n % i == 0:
             result.append(i)
     return result
+
+
+def prime_factors(n: int) -> List[int]:
+    """Return the prime factors of n in ascending order, with repeats."""
+    if not isinstance(n, int) or isinstance(n, bool) or n < 2:
+        raise ValueError("n must be an integer of at least 2")
+
+    factors = []
+    remaining = n
+    divisor = 2
+    while divisor * divisor <= remaining:
+        while remaining % divisor == 0:
+            factors.append(divisor)
+            remaining //= divisor
+        divisor += 1 if divisor == 2 else 2
+    if remaining > 1:
+        factors.append(remaining)
+    return factors

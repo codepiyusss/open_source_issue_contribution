@@ -239,6 +239,12 @@ def run_prime(args: argparse.Namespace) -> None:
         print(f"{number} is not prime")
 
 
+def run_prime_factors(args: argparse.Namespace) -> None:
+    """Print the prime factors of a number, separated by spaces."""
+    factors = numbers.prime_factors(args.number)
+    print(" ".join(map(str, factors)))
+    
+    
 def run_ip_check(args: argparse.Namespace) -> None:
     """Print the version and kind (private/loopback/public) of an IP."""
     info = network.ip_check(args.address)
@@ -639,6 +645,7 @@ COMMAND_DESCRIPTIONS = {
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
+    "prime-factors": "print the prime factors of a number",
     "ip-check": "validate an IP address and describe it",
     "subnet": "show details of a network in CIDR notation",
     "quadratic": "solve a quadratic equation a*x^2 + b*x + c = 0",
@@ -767,6 +774,7 @@ COMMAND_TABLE = {
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
     "prime": run_prime,
+    "prime-factors": run_prime_factors,
     "ip-check": run_ip_check,
     "subnet": run_subnet,
     "quadratic": run_quadratic,
@@ -1078,6 +1086,13 @@ def build_parser() -> argparse.ArgumentParser:
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
 
+    prime_factors = sub.add_parser(
+        "prime-factors", help="print the prime factors of a number"
+    )
+    prime_factors.add_argument(
+        "number", type=int, help="integer of at least 2"
+    )
+    
     ip_check = sub.add_parser(
         "ip-check", help="validate an IP address and describe it"
     )
