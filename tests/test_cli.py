@@ -577,3 +577,17 @@ def test_subnet_command_invalid(capsys):
 
     assert result == 1
     assert "invalid CIDR" in capsys.readouterr().err
+    
+    
+def test_quadratic_command(capsys):
+    result = main(["quadratic", "1", "-3", "2"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "x1=2.0 x2=1.0"
+
+
+def test_quadratic_command_zero_a(capsys):
+    result = main(["quadratic", "0", "2", "1"])
+
+    assert result == 1
+    assert "a must not be 0" in capsys.readouterr().err
