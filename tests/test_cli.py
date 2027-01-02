@@ -397,7 +397,28 @@ def test_unknown_command_shows_usage_error(capsys):
 
     captured = capsys.readouterr()
     assert "usage" in captured.err.lower()
+    assert "Did you mean" not in captured.err
     assert captured.out == ""
+
+
+@pytest.mark.parametrize("prefix", [[], ["--verbose"]])
+def test_mistyped_command_suggests_closest_command(capsys, prefix):
+    with pytest.raises(SystemExit) as exc_info:
+        main(prefix + ["pallindrome", "level"])
+
+    assert exc_info.value.code == 2
+    captured = capsys.readouterr()
+    assert "usage:" in captured.err
+    assert "invalid choice" in captured.err
+    assert "Did you mean palindrome?" in captured.err
+    assert captured.out == ""
+
+
+def test_invalid_argument_choice_does_not_suggest_a_command(capsys):
+    with pytest.raises(SystemExit):
+        main(["case", "pallindrome", "text"])
+
+    assert "Did you mean" not in capsys.readouterr().err
 
 
 def test_help_shows_examples(capsys):
@@ -537,3 +558,85 @@ def test_scramble_command_invalid_input(capsys):
     assert result == 1
     assert captured.out == ""
     assert "letters" in captured.err
+
+def test_prime_factors_command(capsys):
+    result = main(["prime-factors", "84"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "2 2 3 7"
+
+
+def test_prime_factors_command_invalid_input(capsys):
+    result = main(["prime-factors", "1"])
+
+    assert result == 1
+    assert "at least 2" in capsys.readouterr().err
+
+
+def test_convert_list_shows_all_conversion_types(capsys):
+    result = main(["convert", "--list"])
+
+    assert result == 0
+    out = capsys.readouterr().out
+    for kind in ("c2f", "f2c", "c2k", "k2c", "km2mi", "mi2km",
+                 "kmh2ms", "ms2kmh", "kmh2mph"):
+        assert f"{kind}: " in out
+
+
+def test_convert_without_value_or_kind_is_usage_error(capsys):
+    with pytest.raises(SystemExit) as excinfo:
+        main(["convert"])
+
+    assert excinfo.value.code == 2
+    assert "required" in capsys.readouterr().err
+
+
+def test_convert_without_kind_is_usage_error(capsys):
+    with pytest.raises(SystemExit) as excinfo:
+        main(["convert", "100"])
+
+    assert excinfo.value.code == 2
+    assert "required" in capsys.readouterr().err
+
+def test_ip_check_command(capsys):
+    result = main(["ip-check", "192.168.1.1"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "IPv4 private"
+
+
+def test_ip_check_command_invalid(capsys):
+    result = main(["ip-check", "not-an-ip"])
+
+    assert result == 1
+    assert "invalid IP address" in capsys.readouterr().err
+    
+    
+def test_subnet_command(capsys):
+    result = main(["subnet", "192.168.1.0/24"])
+
+    assert result == 0
+    out = capsys.readouterr().out
+    assert "network=192.168.1.0" in out
+    assert "usable_hosts=254" in out
+
+
+def test_subnet_command_invalid(capsys):
+    result = main(["subnet", "bad"])
+
+    assert result == 1
+    assert "invalid CIDR" in capsys.readouterr().err
+    
+    
+def test_quadratic_command(capsys):
+    result = main(["quadratic", "1", "-3", "2"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "x1=2.0 x2=1.0"
+
+
+def test_quadratic_command_zero_a(capsys):
+    result = main(["quadratic", "0", "2", "1"])
+
+    assert result == 1
+    assert "a must not be 0" in capsys.readouterr().err

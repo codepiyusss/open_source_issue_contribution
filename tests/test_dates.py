@@ -4,6 +4,7 @@ import pytest
 
 from fixit.cli import main
 from fixit.dates import add_days, days_until, weekday_name, date_difference
+from fixit.dates import working_days
 
 
 def test_days_until_future_date():
@@ -81,3 +82,39 @@ def test_date_difference():
 
 def test_date_difference_edge_case():
     assert date_difference("01/01/2025", "01/01/2025") == 0
+
+
+def test_working_days_full_week():
+    assert working_days("2026-12-21", "2026-12-25") == 5
+
+
+def test_working_days_includes_endpoints():
+    assert working_days("2026-12-25", "2026-12-28") == 2
+
+
+def test_working_days_weekend_only():
+    assert working_days("2026-12-26", "2026-12-27") == 0
+
+
+def test_working_days_same_day():
+    assert working_days("2026-12-21", "2026-12-21") == 1
+
+
+def test_working_days_invalid_date():
+    with pytest.raises(ValueError):
+        working_days("2026-02-30", "2026-03-02")
+
+
+def test_working_days_invalid_format():
+    with pytest.raises(ValueError):
+        working_days("21-12-2026", "2026-12-25")
+
+
+def test_working_days_start_after_end():
+    with pytest.raises(ValueError):
+        working_days("2026-12-28", "2026-12-21")
+
+
+def test_working_days_cli(capsys):
+    assert main(["working-days", "2026-12-21", "2026-12-25"]) == 0
+    assert capsys.readouterr().out.strip() == "5"

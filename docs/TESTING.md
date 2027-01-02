@@ -68,3 +68,53 @@ An `xfail` test does not block CI — pytest reports it separately
   marker** so the test must pass from then on (the pull request
   template has a checklist item for this).
 - Never `xfail` a test just to make CI go green without a reason.
+## Pytest fixtures
+
+A fixture is a function that prepares something a test needs. Fixtures help avoid repeating setup code across multiple tests.
+
+### The `clear_no_color` fixture
+
+In `tests/test_colorize.py`, the `clear_no_color` fixture is defined as:
+
+```python
+@pytest.fixture(autouse=True)
+def clear_no_color(monkeypatch):
+    monkeypatch.delenv("NO_COLOR", raising=False)
+```
+
+Here's what each part does:
+
+- `@pytest.fixture` tells pytest that this function is a fixture.
+- `autouse=True` makes pytest run it automatically for tests in that module. Tests do not need to request it explicitly.
+- `monkeypatch` is a built-in pytest fixture for safely changing environment variables and other test state.
+- `delenv("NO_COLOR", raising=False)` removes the `NO_COLOR` environment variable if it exists. `raising=False` prevents an error if the variable is already absent.
+
+This ensures color-related tests start without an inherited `NO_COLOR` setting. Pytest restores the environment after each test.
+
+### Parametrized tests
+
+You may also see `@pytest.mark.parametrize` in the test files. This is not a fixture. It lets one test function run multiple times with different inputs and expected results.
+
+For example, in `tests/test_colorize.py`:
+
+```python
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (True, "\033[32mTrue\033[0m"),
+        (False, "\033[31mFalse\033[0m"),
+    ],
+)
+def test_colorize_bool_uses_exact_ansi_codes(value, expected):
+    assert colorize_bool(value, stream=FakeStream(isatty=True)) == expected
+```
+
+Pytest runs this test once for each input pair. This avoids writing separate test functions for similar cases.
+
+### When to use each
+
+- Use a **fixture** when a test needs setup, shared test data, or cleanup.
+- Use **parametrize** when the same test logic should be checked against several inputs.
+- Use `monkeypatch` when a test needs to temporarily change environment variables or other state.
+
+For more details, see the [official pytest fixture documentation](https://docs.pytest.org/en/stable/how-to/fixtures.html) and [parametrize documentation](https://docs.pytest.org/en/stable/how-to/parametrize.html).

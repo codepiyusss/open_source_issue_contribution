@@ -177,3 +177,12 @@ GitHub will automatically update your existing pull request with the new commits
 - AI-generated bulk PRs with no understanding of the change.
 
 Questions? Ask in the issue thread. No question is too basic — see [Asking for Help](docs/ASKING_FOR_HELP.md) for what to include so you get a faster answer. 💚
+
+### Find unassigned good first issues
+
+Run the helper script to find open, unassigned good first issues:
+
+``bash
+python scripts/find_issues.py
+```
+Requires GitHub CLI (gh) to be installed and authenticated.
