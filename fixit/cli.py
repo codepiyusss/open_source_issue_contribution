@@ -40,6 +40,7 @@ from fixit import (
     lorem,
     masking,
     morse,
+    network,
     numbers,
     password,
     percent,
@@ -238,6 +239,15 @@ def run_prime(args: argparse.Namespace) -> None:
         print(f"{number} is not prime")
 
 
+def run_subnet(args: argparse.Namespace) -> None:
+    """Print network, netmask, broadcast and usable hosts for a CIDR."""
+    info = network.subnet_info(args.cidr)
+    print(f"network={info['network']}")
+    print(f"netmask={info['netmask']}")
+    print(f"broadcast={info['broadcast']}")
+    print(f"usable_hosts={info['usable_hosts']}")
+
+    
 def run_quadratic(args: argparse.Namespace) -> None:
     """Print the roots of a*x^2 + b*x + c = 0 as x1=... x2=..."""
     x1, x2 = equations.solve_quadratic(args.a, args.b, args.c)
@@ -623,6 +633,7 @@ COMMAND_DESCRIPTIONS = {
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
+    "subnet": "show details of a network in CIDR notation",
     "quadratic": "solve a quadratic equation a*x^2 + b*x + c = 0",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
@@ -749,6 +760,7 @@ COMMAND_TABLE = {
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
     "prime": run_prime,
+    "subnet": run_subnet,
     "quadratic": run_quadratic,
     "lorem": run_lorem,
     "coin": run_coin,
@@ -1058,6 +1070,11 @@ def build_parser() -> argparse.ArgumentParser:
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
 
+    subnet = sub.add_parser(
+        "subnet", help="show details of a network in CIDR notation"
+    )
+    subnet.add_argument("cidr", help="network in CIDR notation, e.g. 192.168.1.0/24")
+    
     quadratic = sub.add_parser(
         "quadratic", help="solve a quadratic equation a*x^2 + b*x + c = 0"
     )
