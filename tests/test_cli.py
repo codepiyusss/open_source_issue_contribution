@@ -537,3 +537,16 @@ def test_scramble_command_invalid_input(capsys):
     assert result == 1
     assert captured.out == ""
     assert "letters" in captured.err
+
+def test_prime_factors_command(capsys):
+    result = main(["prime-factors", "84"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "2 2 3 7"
+
+
+def test_prime_factors_command_invalid_input(capsys):
+    result = main(["prime-factors", "1"])
+
+    assert result == 1
+    assert "at least 2" in capsys.readouterr().err
