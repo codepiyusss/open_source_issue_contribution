@@ -537,3 +537,28 @@ def test_scramble_command_invalid_input(capsys):
     assert result == 1
     assert captured.out == ""
     assert "letters" in captured.err
+
+def test_convert_list_shows_all_conversion_types(capsys):
+    result = main(["convert", "--list"])
+
+    assert result == 0
+    out = capsys.readouterr().out
+    for kind in ("c2f", "f2c", "c2k", "k2c", "km2mi", "mi2km",
+                 "kmh2ms", "ms2kmh", "kmh2mph"):
+        assert f"{kind}: " in out
+
+
+def test_convert_without_value_or_kind_is_usage_error(capsys):
+    with pytest.raises(SystemExit) as excinfo:
+        main(["convert"])
+
+    assert excinfo.value.code == 2
+    assert "required" in capsys.readouterr().err
+
+
+def test_convert_without_kind_is_usage_error(capsys):
+    with pytest.raises(SystemExit) as excinfo:
+        main(["convert", "100"])
+
+    assert excinfo.value.code == 2
+    assert "required" in capsys.readouterr().err
