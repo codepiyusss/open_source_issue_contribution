@@ -619,3 +619,34 @@ def test_quadratic_command_zero_a(capsys):
 
     assert result == 1
     assert "a must not be 0" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("raw", "path", "expected"),
+    [
+        ('{"a":{"b":100}}', "a.b", "100\n"),
+        ('{"name":"Arun"}', "name", '"Arun"\n'),
+        ('{"a":[10,20]}', "a.1", "20\n"),
+        ('{"active":true}', "active", "true\n"),
+        ('{"value":null}', "value", "null\n"),
+    ],
+)
+def test_json_get_command(capsys, raw, path, expected):
+    result = main(["json-get", raw, path])
+
+    assert result == 0
+    assert capsys.readouterr().out == expected
+
+
+def test_json_get_command_missing_path(capsys):
+    result = main(["json-get", '{"a":100}', "b"])
+
+    assert result == 1
+    assert "Path not found" in capsys.readouterr().err
+
+
+def test_json_get_command_invalid_json(capsys):
+    result = main(["json-get", "invalid json", "a"])
+
+    assert result == 1
+    assert "Invalid JSON" in capsys.readouterr().err
