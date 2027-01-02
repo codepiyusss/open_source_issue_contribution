@@ -3,7 +3,7 @@
 import pytest
 
 from fixit.cli import main
-from fixit.finance import calculate_emi, calculate_interest, calculate_sip
+from fixit.finance import calculate_emi, calculate_interest, calculate_sip,calculate_fd
 
 
 def test_calculate_interest_simple_normal_input():
@@ -221,6 +221,88 @@ def test_cli_sip_negative_amount_fails(capsys):
 def test_cli_sip_missing_rate_is_usage_error(capsys):
     with pytest.raises(SystemExit) as exc:
         main(["sip", "5000", "--years", "10"])
+
+    assert exc.value.code == 2
+    assert "--rate" in capsys.readouterr().err
+
+
+def test_calculate_fd_normal_input():
+    assert calculate_fd(10000, 4, 0.25) == {
+        "maturity": 10100.0,
+        "interest": 100.0,
+    }
+
+
+def test_calculate_fd_another_normal_input():
+    assert calculate_fd(10000, 4, 1) == {
+        "maturity": 10406.04,
+        "interest": 406.04,
+    }
+
+
+def test_calculate_fd_zero_rate():
+    assert calculate_fd(20000, 0, 1) == {
+        "maturity": 20000.0,
+        "interest": 0.0,
+    }
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        (-10000, 4, 3),
+        (10000, -4, 3),
+        (10000, 4, -3),
+        (0, 4, 3),
+        (10000, 4, 0),
+        ("10000", 4, 3),
+        (10000, None, 3),
+        (10000, 4, True),
+        (float("nan"), 4, 3),
+        (10000, float("inf"), 3),
+        (10000, 4, float("nan")),
+    ],
+)
+def test_calculate_fd_invalid_input_raises_value_error(args):
+    with pytest.raises(ValueError):
+        calculate_fd(*args)
+
+
+def test_calculate_fd_overflow_raises_value_error():
+    with pytest.raises(ValueError):
+        calculate_fd(10000, 1000, 1000)
+
+
+def test_cli_fd_normal_input(capsys):
+    result = main(["fd", "10000", "--rate", "4", "--years", "1"])
+
+    assert result == 0
+    assert (
+        capsys.readouterr().out.strip()
+        == "maturity=10406.04 interest=406.04"
+    )
+
+
+def test_cli_fd_zero_rate(capsys):
+    result = main(["fd", "20000", "--rate", "0", "--years", "1"])
+
+    assert result == 0
+    assert (
+        capsys.readouterr().out.strip()
+        == "maturity=20000.00 interest=0.00"
+    )
+
+
+def test_cli_fd_negative_principal_fails(capsys):
+    result = main(["fd", "-10000", "--rate", "4", "--years", "3"])
+
+    assert result == 1
+    assert "must not be negative" in capsys.readouterr().err
+
+
+def test_cli_fd_missing_rate_is_usage_error(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["fd", "10000", "--years", "3"])
 
     assert exc.value.code == 2
     assert "--rate" in capsys.readouterr().err

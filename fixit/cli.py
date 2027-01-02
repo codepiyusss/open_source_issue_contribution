@@ -259,7 +259,7 @@ def run_subnet(args: argparse.Namespace) -> None:
     print(f"broadcast={info['broadcast']}")
     print(f"usable_hosts={info['usable_hosts']}")
 
-    
+
 def run_quadratic(args: argparse.Namespace) -> None:
     """Print the roots of a*x^2 + b*x + c = 0 as x1=... x2=..."""
     x1, x2 = equations.solve_quadratic(args.a, args.b, args.c)
@@ -476,7 +476,7 @@ def run_factorial(args: argparse.Namespace) -> None:
 def run_collatz(args: argparse.Namespace) -> None:
     """Print the Collatz sequence of a positive integer."""
     print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
-    
+
 def run_divisors(args: argparse.Namespace) -> None:
     """Print all divisors of a positive integer."""
     print(" ".join(str(value) for value in numbers.divisors(args.n)))
@@ -540,6 +540,15 @@ def run_sip(args: argparse.Namespace) -> None:
         f"invested={result['invested']:.2f} "
         f"value={result['value']:.2f} "
         f"gain={result['gain']:.2f}"
+    )
+
+
+def run_fd(args: argparse.Namespace) -> None:
+    """Print the maturity amount and interest earned on a fixed deposit."""
+    result = finance.calculate_fd(args.principal, args.rate, args.years)
+    print(
+        f"maturity={result['maturity']:.2f} "
+        f"interest={result['interest']:.2f}"
     )
 
 
@@ -633,6 +642,7 @@ COMMAND_DESCRIPTIONS = {
     "email-check": "check the basic shape of an email address",
     "emi": "calculate monthly loan EMI",
     "sip": "estimate the value of a monthly investment (SIP)",
+    "fd": "calculate fixed deposit maturity and interest",
     "json": "pretty-print JSON",
     "leap-year": "check if a year is a leap year",
     "list": "list every command with a short description",
@@ -811,6 +821,7 @@ COMMAND_TABLE = {
     "interest": run_interest,
     "emi": run_emi,
     "sip": run_sip,
+    "fd": run_fd,
     "discount": run_discount,
     "fuel-cost": run_fuel_cost,
     "list": run_list,
@@ -1102,7 +1113,7 @@ def build_parser() -> argparse.ArgumentParser:
         "subnet", help="show details of a network in CIDR notation"
     )
     subnet.add_argument("cidr", help="network in CIDR notation, e.g. 192.168.1.0/24")
-    
+
     quadratic = sub.add_parser(
         "quadratic", help="solve a quadratic equation a*x^2 + b*x + c = 0"
     )
@@ -1341,6 +1352,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="investment duration in years",
     )
 
+    fd = sub.add_parser("fd", help="calculate fixed deposit maturity and interest")
+    fd.add_argument("principal", type=finite_float, help="starting amount")
+    fd.add_argument(
+        "--rate",
+        type=finite_float,
+        required=True,
+        help="annual interest rate in percent",
+    )
+    fd.add_argument(
+        "--years",
+        type=finite_float,
+        required=True,
+        help="investment duration in years",
+    )
+
     longest_parser = sub.add_parser(
     "longest",help="find the longest word in given text")
 
@@ -1387,7 +1413,7 @@ def build_parser() -> argparse.ArgumentParser:
         "mask-number", help="mask all but the last four digits of a number"
     )
     mask_number_parser.add_argument("number", help="number to mask")
-    
+
     sub.add_parser("joke", help="print a random programming joke")
 
     calc_parser = sub.add_parser("calc", help="evaluate a mathematical expression")
