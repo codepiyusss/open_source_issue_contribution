@@ -59,6 +59,7 @@ from fixit import (
     wordcount,
     words,
     wordtools,
+    zodiac,
 )
 from fixit.completion import bash_completion_script
 from fixit.config import load_config
@@ -135,6 +136,11 @@ def run_box(args: argparse.Namespace) -> None:
 def run_uuid(args: argparse.Namespace) -> None:
     for _ in range(args.count):
         print(uuid.uuid4())
+
+
+def run_zodiac(args: argparse.Namespace) -> None:
+    """Print the Western zodiac sign for a birth date."""
+    print(zodiac.zodiac_sign(args.date))
 
 
 def run_percent(args: argparse.Namespace) -> None:
@@ -614,6 +620,7 @@ COMMAND_DESCRIPTIONS = {
     "mask-number": "mask all but the last four digits of a number",
     "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
+    "zodiac": "find the Western zodiac sign for a birth date",
 }
 
 
@@ -757,6 +764,7 @@ COMMAND_TABLE = {
     "joke": run_joke,
     "calc": run_calc,
     "batch_execute" : run_batch_execute,
+    "zodiac": run_zodiac,
 }
 
 def finite_float(value: str) -> float:
@@ -1274,7 +1282,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     batch_execute_parser = sub.add_parser("batch_execute",help="executes fixit commands from a .txt file")
     batch_execute_parser.add_argument("filepath",help="file to execute commands from")
-    
+
+    zodiac_parser = sub.add_parser("zodiac", help="find the Western zodiac sign for a birth date")
+    zodiac_parser.add_argument("date", help="birth date in YYYY-MM-DD format")
+
     return parser
 
 
