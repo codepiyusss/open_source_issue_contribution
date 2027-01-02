@@ -562,3 +562,18 @@ def test_convert_without_kind_is_usage_error(capsys):
 
     assert excinfo.value.code == 2
     assert "required" in capsys.readouterr().err
+
+def test_subnet_command(capsys):
+    result = main(["subnet", "192.168.1.0/24"])
+
+    assert result == 0
+    out = capsys.readouterr().out
+    assert "network=192.168.1.0" in out
+    assert "usable_hosts=254" in out
+
+
+def test_subnet_command_invalid(capsys):
+    result = main(["subnet", "bad"])
+
+    assert result == 1
+    assert "invalid CIDR" in capsys.readouterr().err
