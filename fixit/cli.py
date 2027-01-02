@@ -46,6 +46,7 @@ from fixit import (
     percent,
     playful,
     primes,
+    quotes,
     roman,
     rot13,
     shopping,
@@ -592,6 +593,11 @@ def run_joke(args: argparse.Namespace) -> None:
     """Print a random programming joke."""
     print(jokes.get_random_joke())
 
+def run_quote(args: argparse.Namespace) -> None:
+    """Print a random quote with its author."""
+    text, author = quotes.random_quote()
+    print(f'"{text}" - {author}')
+
 def run_calc(args: argparse.Namespace) -> None:
     """Evaluate a mathematical expression."""
     print(calc.calculate(args.expression))
@@ -691,6 +697,7 @@ COMMAND_DESCRIPTIONS = {
     "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
     "zodiac": "find the Western zodiac sign for a birth date",
+    "quote": "print an inspiring quote with its author"
 }
 
 
@@ -842,6 +849,7 @@ COMMAND_TABLE = {
     "calc": run_calc,
     "batch_execute" : run_batch_execute,
     "zodiac": run_zodiac,
+    "quote": run_quote
 }
 
 def finite_float(value: str) -> float:
@@ -1416,6 +1424,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("joke", help="print a random programming joke")
 
+    sub.add_parser("quote", help="print an inspiring quote with its author")
+    
     calc_parser = sub.add_parser("calc", help="evaluate a mathematical expression")
     calc_parser.add_argument("expression", help="mathematical expression to evaluate")
 
