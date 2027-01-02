@@ -166,6 +166,12 @@ def run_percent(args: argparse.Namespace) -> None:
     print(percent.percent_of(args.part, args.whole))
 
 
+def run_percent_change(args: argparse.Namespace) -> None:
+    """Print the percentage change from old to new."""
+    result = percent.percent_change(args.old, args.new)
+    print(f"{result:+}%")
+
+
 def run_stats(args: argparse.Namespace) -> None:
     """Print the mean, median and mode of the given numbers."""
     result = stats.describe(args.numbers)
@@ -243,8 +249,8 @@ def run_ip_check(args: argparse.Namespace) -> None:
     """Print the version and kind (private/loopback/public) of an IP."""
     info = network.ip_check(args.address)
     print(f"{info['version']} {info['kind']}")
-    
-    
+
+
 def run_subnet(args: argparse.Namespace) -> None:
     """Print network, netmask, broadcast and usable hosts for a CIDR."""
     info = network.subnet_info(args.cidr)
@@ -253,7 +259,7 @@ def run_subnet(args: argparse.Namespace) -> None:
     print(f"broadcast={info['broadcast']}")
     print(f"usable_hosts={info['usable_hosts']}")
 
-    
+
 def run_quadratic(args: argparse.Namespace) -> None:
     """Print the roots of a*x^2 + b*x + c = 0 as x1=... x2=..."""
     x1, x2 = equations.solve_quadratic(args.a, args.b, args.c)
@@ -470,7 +476,7 @@ def run_factorial(args: argparse.Namespace) -> None:
 def run_collatz(args: argparse.Namespace) -> None:
     """Print the Collatz sequence of a positive integer."""
     print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
-    
+
 def run_divisors(args: argparse.Namespace) -> None:
     """Print all divisors of a positive integer."""
     print(" ".join(str(value) for value in numbers.divisors(args.n)))
@@ -737,6 +743,7 @@ COMMAND_TABLE = {
     "convert": run_convert,
     "password": run_password,
     "percent": run_percent,
+    "percent-change": run_percent_change,
     "stats": run_stats,
     "vowels": run_vowels,
     "strength": run_strength,
@@ -919,6 +926,12 @@ def build_parser() -> argparse.ArgumentParser:
     pc.add_argument("part", type=finite_float, help="percentage to take, such as 15 for 15%%")
     pc.add_argument("whole", type=finite_float, help="number to take the percentage of")
 
+    percent_change_parser = sub.add_parser(
+        "percent-change", help="calculate the percentage change between two values"
+    )
+    percent_change_parser.add_argument("old", type=finite_float, help="original value")
+    percent_change_parser.add_argument("new", type=finite_float, help="updated value")
+
     stats_parser = sub.add_parser(
         "stats", help="calculate the mean, median and mode of numbers"
     )
@@ -1082,12 +1095,12 @@ def build_parser() -> argparse.ArgumentParser:
         "ip-check", help="validate an IP address and describe it"
     )
     ip_check.add_argument("address", help="IP address, e.g. 192.168.1.1")
-    
+
     subnet = sub.add_parser(
         "subnet", help="show details of a network in CIDR notation"
     )
     subnet.add_argument("cidr", help="network in CIDR notation, e.g. 192.168.1.0/24")
-    
+
     quadratic = sub.add_parser(
         "quadratic", help="solve a quadratic equation a*x^2 + b*x + c = 0"
     )
@@ -1372,7 +1385,7 @@ def build_parser() -> argparse.ArgumentParser:
         "mask-number", help="mask all but the last four digits of a number"
     )
     mask_number_parser.add_argument("number", help="number to mask")
-    
+
     sub.add_parser("joke", help="print a random programming joke")
 
     calc_parser = sub.add_parser("calc", help="evaluate a mathematical expression")
