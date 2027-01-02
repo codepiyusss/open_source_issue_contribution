@@ -156,3 +156,52 @@ def calculate_sip(
         "value": value_rounded,
         "gain": gain_rounded,
     }
+def calculate_fd(
+    principal: float,
+    rate: float,
+    years: float,
+) -> dict:
+    """Calculate fixed deposit maturity using quarterly compounding.
+
+    Args:
+        principal: Starting amount, which must be greater than zero.
+        rate: Annual interest rate as a percent, which must not be negative.
+        years: Investment duration in years, which must be greater than zero.
+
+    Returns:
+        A dict with ``maturity`` and ``interest`` rounded to two decimal places.
+
+    Raises:
+        ValueError: If an input is invalid or the result overflows.
+
+    Example:
+        calculate_fd(10000, 4, 0.25) returns
+        {"maturity": 10100.0, "interest": 100.0}.
+    """
+    for name, value in (("principal", principal), ("rate", rate), ("years", years)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"Error: {name} must be a number, got {value!r}")
+        if not math.isfinite(value):
+            raise ValueError(f"Error: {name} must be finite, got {value!r}")
+        if value < 0:
+            raise ValueError(f"Error: {name} must not be negative")
+
+    if principal == 0:
+        raise ValueError("Error: principal must be greater than zero")
+
+    if years == 0:
+        raise ValueError("Error: years must be greater than zero")
+
+    try:
+        maturity = principal * (1 + (rate / 400)) ** (4 * years)
+        interest = maturity - principal
+    except OverflowError:
+        raise ValueError("Error: result is too large to calculate") from None
+
+    if not math.isfinite(maturity) or not math.isfinite(interest):
+        raise ValueError("Error: result is too large to calculate")
+
+    return {
+        "maturity": round(maturity, 2),
+        "interest": round(interest, 2)
+    }
