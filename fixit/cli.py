@@ -78,6 +78,18 @@ CONVERSIONS = {
     "kmh2mph": convert.kmh_to_mph,
 }
 
+CONVERSION_DESCRIPTIONS = {
+    "c2f": "Celsius to Fahrenheit",
+    "f2c": "Fahrenheit to Celsius",
+    "c2k": "Celsius to Kelvin",
+    "k2c": "Kelvin to Celsius",
+    "km2mi": "kilometres to miles",
+    "mi2km": "miles to kilometres",
+    "kmh2ms": "kilometres per hour to metres per second",
+    "ms2kmh": "metres per second to kilometres per hour",
+    "kmh2mph": "kilometres per hour to miles per hour",
+}
+
 
 def run_wc(args: argparse.Namespace) -> None:
     if args.file is not None:
@@ -105,6 +117,10 @@ def run_wc(args: argparse.Namespace) -> None:
 
 
 def run_convert(args: argparse.Namespace) -> None:
+    if args.list:
+        for kind in sorted(CONVERSIONS):
+            print(f"{kind}: {CONVERSION_DESCRIPTIONS[kind]}")
+        return
     try:
         result = CONVERSIONS[args.kind](args.value)
         print(round(result, args.decimals))
@@ -845,8 +861,11 @@ def build_parser() -> argparse.ArgumentParser:
     wc.add_argument("--chars", action="store_true", help="show only the character count")
 
     cv = sub.add_parser("convert", help="convert units")
-    cv.add_argument("value", type=finite_float)
-    cv.add_argument("kind", choices=sorted(CONVERSIONS))
+    cv.add_argument("value", nargs="?", type=finite_float)
+    cv.add_argument("kind", nargs="?", choices=sorted(CONVERSIONS))
+    cv.add_argument(
+        "--list", action="store_true", help="list all conversion types"
+    )
     cv.add_argument(
         "--decimals", type=int, default=2, help="digits after the decimal point (default: 2)"
     )
@@ -1357,6 +1376,13 @@ def main(
                 run_shell()
                 return 0
 
+            if args.command == "convert" and not args.list and (
+                args.value is None or args.kind is None
+            ):
+                parser.error(
+                    "the following arguments are required: value, kind "
+                    "(or use --list)"
+                )
             if args.command == "password" and args.length is None:
                 try:
                     config = load_config(config_path)
