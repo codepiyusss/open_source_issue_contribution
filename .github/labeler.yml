@@ -1,0 +1,6 @@
+documentation:
+  - "docs/**"
+  - "*.md"
+
+tests:
+  - "tests/**"
