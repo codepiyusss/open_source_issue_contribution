@@ -547,6 +547,14 @@ def run_interest(args: argparse.Namespace) -> None:
     print(f"interest={result['interest']} total={result['total']}")
 
 
+def run_inflation(args: argparse.Namespace) -> None:
+    """Print the future cost after inflation."""
+    result = finance.calculate_future_cost(
+        args.amount, args.rate, args.years
+    )
+    print(result)
+
+
 def run_emi(args: argparse.Namespace) -> None:
     """Print the monthly loan EMI."""
     emi = finance.calculate_emi(args.principal, args.rate, args.years)
@@ -787,6 +795,7 @@ COMMAND_TABLE = {
     "vowels": run_vowels,
     "strength": run_strength,
     "uuid": run_uuid,
+    "inflation": run_inflation,
     "json": run_json,
     "palindrome": run_palindrome,
     "anagram": run_anagram,
@@ -1004,6 +1013,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     uid = sub.add_parser("uuid", help="generate UUIDs")
     uid.add_argument("--count", type=int, default=1)
+
+    inflation = sub.add_parser("inflation", help="calculate future cost after inflation")
+    inflation.add_argument("amount", type=float)
+    inflation.add_argument("--rate", type=float, required=True)
+    inflation.add_argument("--years", type=float, required=True)
 
     js = sub.add_parser("json", help="pretty-print JSON")
     js.add_argument("raw")

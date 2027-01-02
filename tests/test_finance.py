@@ -3,7 +3,14 @@
 import pytest
 
 from fixit.cli import main
-from fixit.finance import calculate_emi, calculate_interest, calculate_sip,calculate_fd
+from fixit.finance import (
+    calculate_emi,
+    calculate_fd,
+    calculate_future_cost,
+    calculate_interest,
+    calculate_sip,
+)
+
 
 
 def test_calculate_interest_simple_normal_input():
@@ -226,6 +233,7 @@ def test_cli_sip_missing_rate_is_usage_error(capsys):
     assert "--rate" in capsys.readouterr().err
 
 
+
 def test_calculate_fd_normal_input():
     assert calculate_fd(10000, 4, 0.25) == {
         "maturity": 10100.0,
@@ -306,3 +314,18 @@ def test_cli_fd_missing_rate_is_usage_error(capsys):
 
     assert exc.value.code == 2
     assert "--rate" in capsys.readouterr().err
+
+def test_calculate_future_cost():
+    result = calculate_future_cost(100000, 6, 10)
+
+    assert result == 179084.77
+
+def test_calculate_future_cost_zero_rate():
+    result = calculate_future_cost(1000, 0, 5)
+
+    assert result == 1000.0
+
+
+def test_calculate_future_cost_negative_amount():
+    with pytest.raises(ValueError):
+        calculate_future_cost(-1000, 6, 5)
