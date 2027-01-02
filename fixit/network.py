@@ -29,7 +29,7 @@ def ip_check(address: str) -> Dict[str, Union[str, bool]]:
 
 def subnet_info(cidr: str) -> Dict[str, Union[str, int]]:
        """Return details of a network in CIDR notation.
-
+    
        Raises ValueError for invalid input.
        """
         try:
