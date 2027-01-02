@@ -79,3 +79,27 @@ def apply_discount(price: float, discount_percent: float) -> dict:
     saved = price * discount_percent / 100
     final = price - saved
     return {"final": round(final, 2), "saved": round(saved, 2)}
+def calculate_fuel_cost(
+    distance: float, mileage: float, price: float
+) -> dict:
+    """Return the fuel required and estimated fuel cost.
+
+    Raises ValueError if any input is not a positive finite number.
+    """
+    for name, value in (
+        ("distance", distance),
+        ("mileage", mileage),
+        ("price", price),
+    ):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"Error: {name} must be a number")
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{name.capitalize()} must be greater than zero")
+
+    liters = distance / mileage
+    cost = liters * price
+
+    return {
+        "liters": round(liters, 2),
+        "cost": round(cost, 2),
+    }

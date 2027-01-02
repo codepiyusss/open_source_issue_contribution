@@ -1,7 +1,7 @@
 """Tests for the bill splitter, GST and discount calculators."""
 
 import pytest
-
+from fixit import shopping
 from fixit.cli import main
 from fixit.shopping import apply_discount, calculate_gst, split_bill
 
@@ -179,3 +179,31 @@ def test_cli_discount_rejects_non_numeric(capsys):
 
     assert exc.value.code == 2
     assert "invalid finite_float value" in capsys.readouterr().err
+def test_calculate_fuel_cost():
+    result = shopping.calculate_fuel_cost(300, 15, 100)
+
+    assert result == {"liters": 20.0, "cost": 2000.0}
+
+
+def test_calculate_fuel_cost_fractional():
+    result = shopping.calculate_fuel_cost(100, 20, 90)
+
+    assert result == {"liters": 5.0, "cost": 450.0}
+
+
+@pytest.mark.parametrize(
+    "distance, mileage, price",
+    [
+        (0, 15, 100),
+        (-300, 15, 100),
+        (300, 0, 100),
+        (300, -15, 100),
+        (300, 15, 0),
+        (300, 15, -100),
+    ],
+)
+def test_calculate_fuel_cost_rejects_invalid_inputs(
+    distance, mileage, price
+):
+    with pytest.raises(ValueError):
+        shopping.calculate_fuel_cost(distance, mileage, price)
