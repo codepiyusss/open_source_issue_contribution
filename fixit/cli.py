@@ -39,6 +39,7 @@ from fixit import (
     lorem,
     masking,
     morse,
+    network,
     numbers,
     password,
     percent,
@@ -235,6 +236,12 @@ def run_prime(args: argparse.Namespace) -> None:
         print(f"{number} is prime")
     else:
         print(f"{number} is not prime")
+
+
+def run_ip_check(args: argparse.Namespace) -> None:
+    """Print the version and kind (private/loopback/public) of an IP."""
+    info = network.ip_check(args.address)
+    print(f"{info['version']} {info['kind']}")
 
 
 def run_roman(args: argparse.Namespace) -> None:
@@ -611,6 +618,7 @@ COMMAND_DESCRIPTIONS = {
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
+    "ip-check": "validate an IP address and describe it",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
@@ -736,6 +744,7 @@ COMMAND_TABLE = {
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
     "prime": run_prime,
+    "ip-check": run_ip_check,
     "lorem": run_lorem,
     "coin": run_coin,
     "eightball": run_eightball,
@@ -1042,6 +1051,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
+
+    ip_check = sub.add_parser(
+        "ip-check", help="validate an IP address and describe it"
+    )
+    ip_check.add_argument("address", help="IP address, e.g. 192.168.1.1")
 
 
     digit_sum_parser = sub.add_parser(
