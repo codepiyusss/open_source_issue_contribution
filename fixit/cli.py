@@ -39,6 +39,7 @@ from fixit import (
     lorem,
     masking,
     morse,
+    network,
     numbers,
     password,
     percent,
@@ -235,6 +236,15 @@ def run_prime(args: argparse.Namespace) -> None:
         print(f"{number} is prime")
     else:
         print(f"{number} is not prime")
+
+
+def run_subnet(args: argparse.Namespace) -> None:
+    """Print network, netmask, broadcast and usable hosts for a CIDR."""
+    info = network.subnet_info(args.cidr)
+    print(f"network={info['network']}")
+    print(f"netmask={info['netmask']}")
+    print(f"broadcast={info['broadcast']}")
+    print(f"usable_hosts={info['usable_hosts']}")
 
 
 def run_roman(args: argparse.Namespace) -> None:
@@ -611,6 +621,7 @@ COMMAND_DESCRIPTIONS = {
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
+    "subnet": "show details of a network in CIDR notation",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
@@ -736,6 +747,7 @@ COMMAND_TABLE = {
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
     "prime": run_prime,
+    "subnet": run_subnet,
     "lorem": run_lorem,
     "coin": run_coin,
     "eightball": run_eightball,
@@ -1042,6 +1054,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
+
+    subnet = sub.add_parser(
+        "subnet", help="show details of a network in CIDR notation"
+    )
+    subnet.add_argument("cidr", help="network in CIDR notation, e.g. 192.168.1.0/24")
 
 
     digit_sum_parser = sub.add_parser(
