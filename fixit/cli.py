@@ -58,6 +58,7 @@ from fixit import (
     timestamps,
     urls,
     validators,
+    versions,
     vowels,
     wordcount,
     words,
@@ -287,6 +288,11 @@ def run_roman(args: argparse.Namespace) -> None:
 def run_add_days(args: argparse.Namespace) -> None:
     """Add or subtract days from a date."""
     print(dates.add_days(args.date, args.days))
+
+
+def run_semver_compare(args: argparse.Namespace) -> None:
+    """Compare two semantic version numbers."""
+    print(versions.compare_versions(args.first, args.second))
 
 def run_words(args: argparse.Namespace) -> None:
     """Print a number as words"""
@@ -704,7 +710,8 @@ COMMAND_DESCRIPTIONS = {
     "batch_execute" : "executes fixit commands from a .txt file",
     "weekday": "show the day of the week for a date",
     "zodiac": "find the Western zodiac sign for a birth date",
-    "quote": "print an inspiring quote with its author"
+    "quote": "print an inspiring quote with its author",
+    "semver-compare": "compare two semantic version numbers",
 }
 
 
@@ -857,7 +864,8 @@ COMMAND_TABLE = {
     "calc": run_calc,
     "batch_execute" : run_batch_execute,
     "zodiac": run_zodiac,
-    "quote": run_quote
+    "quote": run_quote,
+    "semver-compare": run_semver_compare,
 }
 
 def finite_float(value: str) -> float:
@@ -1446,6 +1454,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     zodiac_parser = sub.add_parser("zodiac", help="find the Western zodiac sign for a birth date")
     zodiac_parser.add_argument("date", help="birth date in YYYY-MM-DD format")
+
+    semver_parser = sub.add_parser(
+        "semver-compare", help="compare two semantic version numbers"
+    )
+    semver_parser.add_argument("first", help="first version in MAJOR.MINOR.PATCH format")
+    semver_parser.add_argument("second", help="second version in MAJOR.MINOR.PATCH format")
 
     return parser
 
