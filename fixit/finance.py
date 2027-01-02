@@ -156,3 +156,20 @@ def calculate_sip(
         "value": value_rounded,
         "gain": gain_rounded,
     }
+def calculate_cagr(start: float, end: float, years: float) -> float:
+    """Calculate compound annual growth rate as a decimal."""
+    for name, value in (("start", start), ("end", end), ("years", years)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"Error: {name} must be a number")
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"Error: {name} must be finite and greater than zero")
+
+    try:
+        result = math.expm1((math.log(end) - math.log(start)) / years)
+    except OverflowError:
+        raise ValueError("Error: result is too large to calculate") from None
+
+    if not math.isfinite(result):
+        raise ValueError("Error: result is too large to calculate")
+
+    return result

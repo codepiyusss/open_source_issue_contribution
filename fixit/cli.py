@@ -537,6 +537,17 @@ def run_sip(args: argparse.Namespace) -> None:
     )
 
 
+def run_cagr(args: argparse.Namespace) -> None:
+    """Print the compound annual growth rate as a percentage."""
+    result = finance.calculate_cagr(args.start, args.end, args.years)
+    print(f"{result:.2%}")
+    print(
+        f"invested={result['invested']:.2f} "
+        f"value={result['value']:.2f} "
+        f"gain={result['gain']:.2f}"
+    )
+
+
 def run_discount(args: argparse.Namespace) -> None:
     """Print the final price and the amount saved after a discount."""
     result = shopping.apply_discount(args.price, args.discount)
@@ -803,6 +814,7 @@ COMMAND_TABLE = {
     "interest": run_interest,
     "emi": run_emi,
     "sip": run_sip,
+    "cagr": run_cagr,
     "discount": run_discount,
     "fuel-cost": run_fuel_cost,
     "list": run_list,
