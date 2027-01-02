@@ -10,7 +10,7 @@ from fixit.numbers import digit_sum
 
 from fixit.numbers import pascal_triangle
 
-from fixit.numbers import divisors
+from fixit.numbers import divisors, prime_factors
 
 
 def test_digit_sum_normal():
@@ -130,3 +130,20 @@ def test_divisors_of_prime():
 def test_divisors_rejects_zero():
     with pytest.raises(ValueError):
         divisors(0)
+
+def test_prime_factors_of_84():
+    assert prime_factors(84) == [2, 2, 3, 7]
+
+
+def test_prime_factors_of_prime():
+    assert prime_factors(13) == [13]
+
+
+def test_prime_factors_of_two():
+    assert prime_factors(2) == [2]
+
+
+@pytest.mark.parametrize("n", [0, 1, -12])
+def test_prime_factors_rejects_below_two(n):
+    with pytest.raises(ValueError):
+        prime_factors(n)
