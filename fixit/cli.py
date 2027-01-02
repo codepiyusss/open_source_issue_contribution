@@ -27,6 +27,7 @@ from fixit import (
     dates,
     dice,
     doctor,
+    equations,
     finance,
     fizzbuzz,
     formatting,
@@ -235,6 +236,12 @@ def run_prime(args: argparse.Namespace) -> None:
         print(f"{number} is prime")
     else:
         print(f"{number} is not prime")
+
+
+def run_quadratic(args: argparse.Namespace) -> None:
+    """Print the roots of a*x^2 + b*x + c = 0 as x1=... x2=..."""
+    x1, x2 = equations.solve_quadratic(args.a, args.b, args.c)
+    print(f"x1={x1} x2={x2}")
 
 
 def run_roman(args: argparse.Namespace) -> None:
@@ -611,6 +618,7 @@ COMMAND_DESCRIPTIONS = {
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
+    "quadratic": "solve a quadratic equation a*x^2 + b*x + c = 0",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
@@ -736,6 +744,7 @@ COMMAND_TABLE = {
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
     "prime": run_prime,
+    "quadratic": run_quadratic,
     "lorem": run_lorem,
     "coin": run_coin,
     "eightball": run_eightball,
@@ -1042,6 +1051,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
+
+    quadratic = sub.add_parser(
+        "quadratic", help="solve a quadratic equation a*x^2 + b*x + c = 0"
+    )
+    quadratic.add_argument("a", type=finite_float, help="coefficient of x^2")
+    quadratic.add_argument("b", type=finite_float, help="coefficient of x")
+    quadratic.add_argument("c", type=finite_float, help="constant term")
 
 
     digit_sum_parser = sub.add_parser(
