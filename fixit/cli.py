@@ -2,6 +2,7 @@
 
 import argparse
 import difflib
+import json
 import logging
 import math
 import platform
@@ -38,6 +39,7 @@ from fixit import (
     htmltools,
     jokes,
     jsonfmt,
+    jsontools,
     lorem,
     masking,
     morse,
@@ -190,6 +192,12 @@ def run_json(args: argparse.Namespace) -> None:
     except ValueError as e:
         raise ValueError(f"Error: invalid JSON - {e}")
 
+
+def run_json_get(args: argparse.Namespace) -> None:
+    result = jsontools.json_get(args.raw, args.path)
+    print(json.dumps(result))
+
+
 def run_vowels(args: argparse.Namespace) -> None:
     vowel_count, consonant_count = vowels.count_vowels_consonants(args.text)
 
@@ -252,8 +260,8 @@ def run_prime_factors(args: argparse.Namespace) -> None:
     """Print the prime factors of a number, separated by spaces."""
     factors = numbers.prime_factors(args.number)
     print(" ".join(map(str, factors)))
-    
-    
+
+
 def run_ip_check(args: argparse.Namespace) -> None:
     """Print the version and kind (private/loopback/public) of an IP."""
     info = network.ip_check(args.address)
@@ -669,6 +677,7 @@ COMMAND_DESCRIPTIONS = {
     "sip": "estimate the value of a monthly investment (SIP)",
     "fd": "calculate fixed deposit maturity and interest",
     "json": "pretty-print JSON",
+    "json-get": "retrieve a JSON value by path",
     "leap-year": "check if a year is a leap year",
     "list": "list every command with a short description",
     "lorem": "generate lorem ipsum text",
@@ -788,6 +797,7 @@ COMMAND_TABLE = {
     "strength": run_strength,
     "uuid": run_uuid,
     "json": run_json,
+    "json-get": run_json_get,
     "palindrome": run_palindrome,
     "anagram": run_anagram,
     "acronym": run_acronym,
@@ -1013,6 +1023,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="print compact JSON without indentation or spaces between items",
     )
 
+    json_get_parser = sub.add_parser(
+        "json-get", help="retrieve a JSON value by path"
+    )
+    json_get_parser.add_argument("raw", help="JSON document")
+    json_get_parser.add_argument("path", help="dot-separated path")
+
     pal = sub.add_parser("palindrome", help="check if text is a palindrome")
     pal.add_argument("text")
 
@@ -1161,7 +1177,7 @@ def build_parser() -> argparse.ArgumentParser:
     prime_factors.add_argument(
         "number", type=int, help="integer of at least 2"
     )
-    
+
     ip_check = sub.add_parser(
         "ip-check", help="validate an IP address and describe it"
     )
@@ -1475,7 +1491,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("joke", help="print a random programming joke")
 
     sub.add_parser("quote", help="print an inspiring quote with its author")
-    
+
     calc_parser = sub.add_parser("calc", help="evaluate a mathematical expression")
     calc_parser.add_argument("expression", help="mathematical expression to evaluate")
 
