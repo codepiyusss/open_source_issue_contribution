@@ -551,8 +551,8 @@ def test_prime_factors_command_invalid_input(capsys):
     assert result == 1
     assert "at least 2" in capsys.readouterr().err
 
-    
-    def test_convert_list_shows_all_conversion_types(capsys):
+
+def test_convert_list_shows_all_conversion_types(capsys):
     result = main(["convert", "--list"])
 
     assert result == 0
