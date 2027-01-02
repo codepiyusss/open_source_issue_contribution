@@ -1,6 +1,7 @@
 """Command line entry point: `fixit <command>`."""
 
 import argparse
+import difflib
 import logging
 import math
 import platform
@@ -883,6 +884,22 @@ def finite_float(value: str) -> float:
 
     return number
 
+class CommandParser(argparse.ArgumentParser):
+    """Suggest a close command when a subcommand name is invalid."""
+
+    def _check_value(self, action, value):
+        try:
+            super()._check_value(action, value)
+        except argparse.ArgumentError as exc:
+            if isinstance(action, argparse._SubParsersAction):
+                matches = difflib.get_close_matches(value, action.choices, n=1)
+                if matches:
+                    raise argparse.ArgumentError(
+                        action, f"{exc.message}\nDid you mean {matches[0]}?"
+                    ) from exc
+            raise
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the fixit command-line interface.
 
@@ -891,7 +908,7 @@ def build_parser() -> argparse.ArgumentParser:
         args = parser.parse_args(["wc", "hello world"])
         assert args.command == "wc"
     """
-    parser = argparse.ArgumentParser(
+    parser = CommandParser(
         prog="fixit",
         description="A tiny toolbox to practice open source.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
