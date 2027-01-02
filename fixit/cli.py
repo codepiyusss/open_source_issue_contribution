@@ -1,6 +1,7 @@
 """Command line entry point: `fixit <command>`."""
 
 import argparse
+import difflib
 import json
 import logging
 import math
@@ -168,6 +169,12 @@ def run_zodiac(args: argparse.Namespace) -> None:
 def run_percent(args: argparse.Namespace) -> None:
     """Print what percent one number is of another."""
     print(percent.percent_of(args.part, args.whole))
+
+
+def run_percent_change(args: argparse.Namespace) -> None:
+    """Print the percentage change from old to new."""
+    result = percent.percent_change(args.old, args.new)
+    print(f"{result:+}%")
 
 
 def run_stats(args: argparse.Namespace) -> None:
@@ -784,6 +791,7 @@ COMMAND_TABLE = {
     "convert": run_convert,
     "password": run_password,
     "percent": run_percent,
+    "percent-change": run_percent_change,
     "stats": run_stats,
     "vowels": run_vowels,
     "strength": run_strength,
@@ -886,6 +894,22 @@ def finite_float(value: str) -> float:
 
     return number
 
+class CommandParser(argparse.ArgumentParser):
+    """Suggest a close command when a subcommand name is invalid."""
+
+    def _check_value(self, action, value):
+        try:
+            super()._check_value(action, value)
+        except argparse.ArgumentError as exc:
+            if isinstance(action, argparse._SubParsersAction):
+                matches = difflib.get_close_matches(value, action.choices, n=1)
+                if matches:
+                    raise argparse.ArgumentError(
+                        action, f"{exc.message}\nDid you mean {matches[0]}?"
+                    ) from exc
+            raise
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the fixit command-line interface.
 
@@ -894,7 +918,7 @@ def build_parser() -> argparse.ArgumentParser:
         args = parser.parse_args(["wc", "hello world"])
         assert args.command == "wc"
     """
-    parser = argparse.ArgumentParser(
+    parser = CommandParser(
         prog="fixit",
         description="A tiny toolbox to practice open source.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -971,6 +995,12 @@ def build_parser() -> argparse.ArgumentParser:
     pc = sub.add_parser("percent", help="calculate a percentage of a number")
     pc.add_argument("part", type=finite_float, help="percentage to take, such as 15 for 15%%")
     pc.add_argument("whole", type=finite_float, help="number to take the percentage of")
+
+    percent_change_parser = sub.add_parser(
+        "percent-change", help="calculate the percentage change between two values"
+    )
+    percent_change_parser.add_argument("old", type=finite_float, help="original value")
+    percent_change_parser.add_argument("new", type=finite_float, help="updated value")
 
     stats_parser = sub.add_parser(
         "stats", help="calculate the mean, median and mode of numbers"

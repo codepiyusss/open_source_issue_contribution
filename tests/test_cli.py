@@ -397,7 +397,28 @@ def test_unknown_command_shows_usage_error(capsys):
 
     captured = capsys.readouterr()
     assert "usage" in captured.err.lower()
+    assert "Did you mean" not in captured.err
     assert captured.out == ""
+
+
+@pytest.mark.parametrize("prefix", [[], ["--verbose"]])
+def test_mistyped_command_suggests_closest_command(capsys, prefix):
+    with pytest.raises(SystemExit) as exc_info:
+        main(prefix + ["pallindrome", "level"])
+
+    assert exc_info.value.code == 2
+    captured = capsys.readouterr()
+    assert "usage:" in captured.err
+    assert "invalid choice" in captured.err
+    assert "Did you mean palindrome?" in captured.err
+    assert captured.out == ""
+
+
+def test_invalid_argument_choice_does_not_suggest_a_command(capsys):
+    with pytest.raises(SystemExit):
+        main(["case", "pallindrome", "text"])
+
+    assert "Did you mean" not in capsys.readouterr().err
 
 
 def test_help_shows_examples(capsys):
