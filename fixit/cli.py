@@ -239,6 +239,12 @@ def run_prime(args: argparse.Namespace) -> None:
         print(f"{number} is not prime")
 
 
+def run_ip_check(args: argparse.Namespace) -> None:
+    """Print the version and kind (private/loopback/public) of an IP."""
+    info = network.ip_check(args.address)
+    print(f"{info['version']} {info['kind']}")
+    
+    
 def run_subnet(args: argparse.Namespace) -> None:
     """Print network, netmask, broadcast and usable hosts for a CIDR."""
     info = network.subnet_info(args.cidr)
@@ -633,6 +639,7 @@ COMMAND_DESCRIPTIONS = {
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
+    "ip-check": "validate an IP address and describe it",
     "subnet": "show details of a network in CIDR notation",
     "quadratic": "solve a quadratic equation a*x^2 + b*x + c = 0",
     "reverse": "reverse the words in a sentence",
@@ -760,6 +767,7 @@ COMMAND_TABLE = {
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
     "prime": run_prime,
+    "ip-check": run_ip_check,
     "subnet": run_subnet,
     "quadratic": run_quadratic,
     "lorem": run_lorem,
@@ -1070,6 +1078,11 @@ def build_parser() -> argparse.ArgumentParser:
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
 
+    ip_check = sub.add_parser(
+        "ip-check", help="validate an IP address and describe it"
+    )
+    ip_check.add_argument("address", help="IP address, e.g. 192.168.1.1")
+    
     subnet = sub.add_parser(
         "subnet", help="show details of a network in CIDR notation"
     )

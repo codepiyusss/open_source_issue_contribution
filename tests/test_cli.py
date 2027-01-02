@@ -563,6 +563,20 @@ def test_convert_without_kind_is_usage_error(capsys):
     assert excinfo.value.code == 2
     assert "required" in capsys.readouterr().err
 
+def test_ip_check_command(capsys):
+    result = main(["ip-check", "192.168.1.1"])
+
+    assert result == 0
+    assert capsys.readouterr().out.strip() == "IPv4 private"
+
+
+def test_ip_check_command_invalid(capsys):
+    result = main(["ip-check", "not-an-ip"])
+
+    assert result == 1
+    assert "invalid IP address" in capsys.readouterr().err
+    
+    
 def test_subnet_command(capsys):
     result = main(["subnet", "192.168.1.0/24"])
 
