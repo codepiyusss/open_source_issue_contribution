@@ -221,6 +221,12 @@ def run_prime(args: argparse.Namespace) -> None:
         print(f"{number} is not prime")
 
 
+def run_prime_factors(args: argparse.Namespace) -> None:
+    """Print the prime factors of a number, separated by spaces."""
+    factors = numbers.prime_factors(args.number)
+    print(" ".join(map(str, factors)))
+
+
 def run_roman(args: argparse.Namespace) -> None:
     value = args.value
 
@@ -589,6 +595,7 @@ COMMAND_DESCRIPTIONS = {
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
+    "prime-factors": "print the prime factors of a number",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
@@ -714,6 +721,7 @@ COMMAND_TABLE = {
     "fibonacci": run_fibonacci,
     "factorial": run_factorial,
     "prime": run_prime,
+    "prime-factors": run_prime_factors,
     "lorem": run_lorem,
     "coin": run_coin,
     "eightball": run_eightball,
@@ -1016,6 +1024,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     prime = sub.add_parser("prime", help="check whether a number is prime")
     prime.add_argument("number", type=int)
+
+    prime_factors = sub.add_parser(
+        "prime-factors", help="print the prime factors of a number"
+    )
+    prime_factors.add_argument(
+        "number", type=int, help="integer of at least 2"
+    )
 
 
     digit_sum_parser = sub.add_parser(
