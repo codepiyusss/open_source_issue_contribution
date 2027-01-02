@@ -27,6 +27,7 @@ from fixit import (
     dates,
     dice,
     doctor,
+    equations,
     finance,
     fizzbuzz,
     formatting,
@@ -39,6 +40,7 @@ from fixit import (
     lorem,
     masking,
     morse,
+    network,
     numbers,
     password,
     percent,
@@ -241,6 +243,27 @@ def run_prime_factors(args: argparse.Namespace) -> None:
     """Print the prime factors of a number, separated by spaces."""
     factors = numbers.prime_factors(args.number)
     print(" ".join(map(str, factors)))
+    
+    
+def run_ip_check(args: argparse.Namespace) -> None:
+    """Print the version and kind (private/loopback/public) of an IP."""
+    info = network.ip_check(args.address)
+    print(f"{info['version']} {info['kind']}")
+    
+    
+def run_subnet(args: argparse.Namespace) -> None:
+    """Print network, netmask, broadcast and usable hosts for a CIDR."""
+    info = network.subnet_info(args.cidr)
+    print(f"network={info['network']}")
+    print(f"netmask={info['netmask']}")
+    print(f"broadcast={info['broadcast']}")
+    print(f"usable_hosts={info['usable_hosts']}")
+
+    
+def run_quadratic(args: argparse.Namespace) -> None:
+    """Print the roots of a*x^2 + b*x + c = 0 as x1=... x2=..."""
+    x1, x2 = equations.solve_quadratic(args.a, args.b, args.c)
+    print(f"x1={x1} x2={x2}")
 
 
 def run_roman(args: argparse.Namespace) -> None:
@@ -411,6 +434,11 @@ def run_age(args: argparse.Namespace) -> None:
     """Print the age in completed years for a birth date."""
     print(dates.age_in_years(args.birth))
 
+def run_next_birthday(args: argparse.Namespace) -> None:
+    """Print the number of days until the next birthday."""
+    # Delegate the calculation to fixit.dates.next_birthday and print the result.
+    print(dates.next_birthday(args.birth))
+
 def run_weekday(args: argparse.Namespace) -> None:
     """Print the day of the week for a date."""
     print(weekday_name(args.date))
@@ -520,7 +548,12 @@ def run_discount(args: argparse.Namespace) -> None:
     result = shopping.apply_discount(args.price, args.discount)
     print(f"final={result['final']} saved={result['saved']}")
 
-
+def run_fuel_cost(args: argparse.Namespace) -> None:
+    """Print the fuel required and estimated fuel cost."""
+    result = shopping.calculate_fuel_cost(
+        args.distance, args.mileage, args.price
+    )
+    print(f"liters={result['liters']} cost={result['cost']}")
 def run_url_encode(args: argparse.Namespace) -> None:
     """Print the text percent-encoded for use in a URL."""
     print(urls.url_encode(args.text))
@@ -607,11 +640,15 @@ COMMAND_DESCRIPTIONS = {
     "morse": "encode or decode Morse code",
     "nato": "spell text with the NATO phonetic alphabet",
     "mobile": "validate an Indian mobile number",
+    "next-birthday": "count the days until the next birthday",
     "palindrome": "check if text is a palindrome",
     "password": "generate a password",
     "percent": "calculate a percentage of a number",
     "prime": "check whether a number is prime",
     "prime-factors": "print the prime factors of a number",
+    "ip-check": "validate an IP address and describe it",
+    "subnet": "show details of a network in CIDR notation",
+    "quadratic": "solve a quadratic equation a*x^2 + b*x + c = 0",
     "reverse": "reverse the words in a sentence",
     "tip": "split a bill with a tip between people",
     "color": "convert between hex colors and RGB",
@@ -738,6 +775,9 @@ COMMAND_TABLE = {
     "factorial": run_factorial,
     "prime": run_prime,
     "prime-factors": run_prime_factors,
+    "ip-check": run_ip_check,
+    "subnet": run_subnet,
+    "quadratic": run_quadratic,
     "lorem": run_lorem,
     "coin": run_coin,
     "eightball": run_eightball,
@@ -759,6 +799,7 @@ COMMAND_TABLE = {
     "working-days": run_working_days,
     "add-days": run_add_days,
     "age": run_age,
+    "next-birthday": run_next_birthday,
     "weekday": run_weekday,
     "timestamp": run_timestamp,
     "morse": run_morse,
@@ -771,6 +812,7 @@ COMMAND_TABLE = {
     "emi": run_emi,
     "sip": run_sip,
     "discount": run_discount,
+    "fuel-cost": run_fuel_cost,
     "list": run_list,
     "about": run_about,
     "doctor": run_doctor,
@@ -1050,6 +1092,23 @@ def build_parser() -> argparse.ArgumentParser:
     prime_factors.add_argument(
         "number", type=int, help="integer of at least 2"
     )
+    
+    ip_check = sub.add_parser(
+        "ip-check", help="validate an IP address and describe it"
+    )
+    ip_check.add_argument("address", help="IP address, e.g. 192.168.1.1")
+    
+    subnet = sub.add_parser(
+        "subnet", help="show details of a network in CIDR notation"
+    )
+    subnet.add_argument("cidr", help="network in CIDR notation, e.g. 192.168.1.0/24")
+    
+    quadratic = sub.add_parser(
+        "quadratic", help="solve a quadratic equation a*x^2 + b*x + c = 0"
+    )
+    quadratic.add_argument("a", type=finite_float, help="coefficient of x^2")
+    quadratic.add_argument("b", type=finite_float, help="coefficient of x")
+    quadratic.add_argument("c", type=finite_float, help="constant term")
 
 
     digit_sum_parser = sub.add_parser(
@@ -1167,6 +1226,11 @@ def build_parser() -> argparse.ArgumentParser:
     add_days_parser.add_argument("days", type=int, help="number of days to add (negative to subtract)")
     age_parser = sub.add_parser("age", help="calculate age from a birth date")
     age_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
+    # Register the `next-birthday` subcommand matching the `age` command pattern.
+    next_birthday_parser = sub.add_parser(
+        "next-birthday", help="count the days until the next birthday"
+    )
+    next_birthday_parser.add_argument("birth", help="birth date in YYYY-MM-DD format")
     weekday_parser = sub.add_parser("weekday", help="show the day of the week for a date")
     weekday_parser.add_argument("date", help="date in YYYY-MM-DD format")
     ts = sub.add_parser(
@@ -1285,6 +1349,21 @@ def build_parser() -> argparse.ArgumentParser:
     discount.add_argument("price", type=finite_float, help="original price (0 or more)")
     discount.add_argument(
         "discount", type=finite_float, help="discount percentage (0-100)"
+    )
+    fuel_cost = sub.add_parser(
+    "fuel-cost",
+    help="calculate fuel required and estimated fuel cost",
+    )
+    fuel_cost.add_argument(
+        "distance", type=finite_float, help="travel distance in kilometers"
+    )
+    fuel_cost.add_argument(
+        "--mileage", type=finite_float, required=True,
+        help="vehicle mileage in kilometers per liter",
+    )
+    fuel_cost.add_argument(
+        "--price", type=finite_float, required=True,
+        help="fuel price per liter",
     )
 
     sub.add_parser("list", help="list every command with a short description")
