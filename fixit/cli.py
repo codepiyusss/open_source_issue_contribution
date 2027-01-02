@@ -625,6 +625,9 @@ def run_batch_execute(args: argparse.Namespace) -> None:
     """Execute commands in bulk"""
     batch.batch_execution(args.filepath)
 
+def run_date_difference(args: argparse.Namespace):
+    print(dates.date_difference(args.date_1, args.date_2))
+
 
 COMMAND_DESCRIPTIONS = {
     "tictactoe": "check the state of a Tic-Tac-Toe board",
@@ -715,6 +718,7 @@ COMMAND_DESCRIPTIONS = {
     "mask-email": "mask an email address for display",
     "mask-number": "mask all but the last four digits of a number",
     "batch_execute" : "executes fixit commands from a .txt file",
+    "date_difference" : "Finds the difference between two dates",
     "weekday": "show the day of the week for a date",
     "zodiac": "find the Western zodiac sign for a birth date",
     "quote": "print an inspiring quote with its author",
@@ -871,6 +875,7 @@ COMMAND_TABLE = {
     "joke": run_joke,
     "calc": run_calc,
     "batch_execute" : run_batch_execute,
+    "date_difference" : run_date_difference,
     "zodiac": run_zodiac,
     "quote": run_quote,
     "semver-compare": run_semver_compare,
@@ -1481,6 +1486,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     batch_execute_parser = sub.add_parser("batch_execute",help="executes fixit commands from a .txt file")
     batch_execute_parser.add_argument("filepath",help="file to execute commands from")
+
+    date_difference_parser = sub.add_parser("date_difference",help="Find the difference between two dates")
+    date_difference_parser.add_argument("date_1",help="The first date")
+    date_difference_parser.add_argument("date_2",help="The second date")
 
     zodiac_parser = sub.add_parser("zodiac", help="find the Western zodiac sign for a birth date")
     zodiac_parser.add_argument("date", help="birth date in YYYY-MM-DD format")
